@@ -1,10 +1,30 @@
 {{ define "main" }}
-<main class="posts">
-    <h1>{{ .Title }}</h1>
-    <ul class="terms-cloud">
-        {{- range .Data.Terms.Alphabetical }}
-        <li><a href="{{ .Page.RelPermalink }}" class="tech-chip">{{ .Page.LinkTitle }} <span class="term-count">{{ .Count }}</span></a></li>
-        {{- end }}
-    </ul>
+{{- $terms := .Data.Terms -}}
+{{- $articles := where .Site.RegularPages "Section" .Site.Params.contentTypeName -}}
+<main class="posts list-page terms-page">
+    <header class="list-head">
+        <h1>{{ .Title }}</h1>
+        <p class="list-lead">{{ len $terms }} tags across {{ len $articles }} articles. The most used ones are listed first.</p>
+    </header>
+
+    <section aria-labelledby="popular-tags">
+        <h2 id="popular-tags" class="terms-heading">Most used</h2>
+        <ul class="terms-cloud terms-cloud--popular">
+            {{- range $terms.ByCount }}
+            {{- if ge .Count 3 }}
+            <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="term-count">{{ .Count }}</span></a></li>
+            {{- end }}
+            {{- end }}
+        </ul>
+    </section>
+
+    <section aria-labelledby="all-tags">
+        <h2 id="all-tags" class="terms-heading">All tags, A to Z</h2>
+        <ul class="terms-cloud">
+            {{- range $terms.Alphabetical }}
+            <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="term-count">{{ .Count }}</span></a></li>
+            {{- end }}
+        </ul>
+    </section>
 </main>
 {{ end }}
