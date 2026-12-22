@@ -4,6 +4,23 @@
    .dark-theme (on <body>) switches the palette.
    ========================================================================== */
 
+/* Self-hosted fonts (SIL Open Font License 1.1, see static/fonts/LICENSE.md). */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/fira-code-latin-var.woff2") format("woff2");
+}
+
 :root {
   --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-code: 'Fira Code', Consolas, Monaco, monospace;
@@ -20,6 +37,9 @@
   --color-accent: #1d4ed8;
   --color-accent-hover: #1e40af;
   --color-accent-bg: #eff6ff;
+  /* Filled buttons with white text (WCAG AA >= 4.5:1 against #fff). */
+  --color-accent-solid: #1d4ed8;
+  --color-accent-solid-hover: #1e40af;
 
   --color-code-bg: #f1f5f9;
   --color-pre-bg: #0f172a;
@@ -42,6 +62,8 @@
   --color-accent: #388bfd;
   --color-accent-hover: #58a6ff;
   --color-accent-bg: rgba(56, 139, 253, 0.15);
+  --color-accent-solid: #1f6feb;
+  --color-accent-solid-hover: #1158c7;
 
   --color-code-bg: #161b22;
   --color-pre-bg: #090d12;
@@ -57,7 +79,7 @@
   top: 0;
   left: 0;
   height: 3px;
-  background: var(--color-accent);
+  background: var(--color-accent-solid);
   width: 100%;
   transform: scaleX(0);
   transform-origin: 0 50%;
@@ -95,7 +117,7 @@
 }
 
 #back-to-top:hover {
-  background: var(--color-accent);
+  background: var(--color-accent-solid);
   color: #ffffff;
   border-color: var(--color-accent);
   box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
@@ -161,7 +183,7 @@
 }
 
 .doc-tag-btn.active {
-  background: var(--color-accent) !important;
+  background: var(--color-accent-solid) !important;
   color: #ffffff !important;
   border-color: var(--color-accent) !important;
 }
@@ -284,7 +306,7 @@ main,
   display: inline-block;
   width: 8px;
   height: 1.1em;
-  background-color: var(--color-accent) !important;
+  background-color: var(--color-accent-solid) !important;
   vertical-align: middle;
   margin-left: 3px;
   box-shadow: 0 0 6px rgba(29, 78, 216, 0.5);
@@ -346,7 +368,7 @@ main,
   display: inline-block;
   width: 8px;
   height: 8px;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-solid);
   border-radius: 50%;
   margin-right: 6px;
   box-shadow: 0 0 0 3px var(--color-accent-bg);
@@ -566,7 +588,7 @@ a.cv-download-btn,
   justify-content: center !important;
   gap: 8px !important;
   padding: 11px 22px !important;
-  background-color: var(--color-accent) !important;
+  background-color: var(--color-accent-solid) !important;
   color: #ffffff !important;
   font-family: var(--font-main) !important;
   font-weight: 600 !important;
@@ -581,7 +603,7 @@ a.cv-download-btn,
 
 a.cv-download-btn:hover,
 .post-content a.cv-download-btn:hover {
-  background-color: var(--color-accent-hover) !important;
+  background-color: var(--color-accent-solid-hover) !important;
   color: #ffffff !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 5px 16px rgba(29, 78, 216, 0.4) !important;
@@ -699,7 +721,7 @@ a.cv-download-btn svg,
 }
 
 .copy-code-btn.copied {
-  background: var(--color-accent) !important;
+  background: var(--color-accent-solid) !important;
   color: #ffffff !important;
   border-color: var(--color-accent) !important;
 }
@@ -1200,7 +1222,7 @@ a.cv-download-btn svg,
   z-index: 100000;
   padding: 8px 14px;
   border-radius: 6px;
-  background: var(--color-accent);
+  background: var(--color-accent-solid);
   color: #ffffff !important;
   font-weight: 600;
   text-decoration: none;
@@ -1292,13 +1314,13 @@ summary:focus-visible,
 }
 
 .cta-btn.cta-primary {
-  background: var(--color-accent);
+  background: var(--color-accent-solid);
   border-color: var(--color-accent);
   color: #ffffff !important;
 }
 
 .cta-btn.cta-primary:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-accent-solid-hover);
   color: #ffffff !important;
 }
 
@@ -1441,4 +1463,141 @@ summary:focus-visible,
 
 .error-page ul {
   padding-left: 1.2em;
+}
+
+/* The theme dims dates, years and meta text with opacity: .6, which fails WCAG contrast.
+   The colors below already provide a muted look at full opacity. */
+.posts .post-year,
+.posts .post-day,
+.post-info,
+.post-tags {
+  opacity: 1 !important;
+}
+
+.pagination__title-h {
+  color: var(--color-text-muted) !important;
+  background: var(--color-bg) !important;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  margin: 0 0 0.8em;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.breadcrumbs ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.breadcrumbs li {
+  margin: 0;
+  min-width: 0;
+}
+
+.breadcrumbs li::before {
+  content: none !important;
+}
+
+.breadcrumbs li + li::before {
+  content: "/" !important;
+  margin-right: 4px;
+  color: var(--color-border);
+}
+
+.breadcrumbs a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* Long article titles are truncated in the trail; the full title is the h1 right below. */
+.breadcrumbs [aria-current] {
+  display: inline-block;
+  max-width: 32ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* Author box */
+.author-box {
+  margin: 2em 0 0;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.author-box p {
+  margin: 0 !important;
+}
+
+.author-box__name {
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.author-box__bio {
+  margin-top: 6px !important;
+  font-size: 0.95rem;
+  color: var(--color-text-body);
+  line-height: 1.6;
+}
+
+.author-box__links {
+  margin-top: 8px !important;
+  font-size: 0.9rem;
+}
+
+.author-box a {
+  color: var(--color-accent);
+}
+
+kbd {
+  font-family: var(--font-code);
+  font-size: 0.8em;
+  padding: 1px 6px;
+  border: 1px solid var(--color-border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+@media print {
+  .breadcrumbs,
+  .author-box {
+    display: none !important;
+  }
+}
+
+.search-hint {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* Keyboard shortcuts are irrelevant on touch screens. */
+@media (hover: none) {
+  .search-hint {
+    display: none;
+  }
+}
+
+/* The theme adds an absolutely positioned "”" to every blockquote. Blockquotes are not
+   positioned, so the mark floated to the top-left of the article. The accent border
+   already marks quotes, so drop it. */
+blockquote::before {
+  content: none !important;
 }

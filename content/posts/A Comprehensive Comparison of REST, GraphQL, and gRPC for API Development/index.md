@@ -2,6 +2,7 @@
 title: 'A Comprehensive Comparison of REST, GraphQL, and gRPC for API Development'
 description: "REST, GraphQL and gRPC compared: how each works, their pros and cons, and which use cases suit each API style."
 date: 2023-06-27
+lastmod: 2026-12-22
 weight: 14
 tags:
     - API

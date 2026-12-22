@@ -62,6 +62,11 @@ disableAliases = true
     delimiter = ""
 
 [outputFormats]
+  [outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
   [outputFormats.REDIRECTS]
     mediaType = "text/netlify"
     baseName = "_redirects"
@@ -69,7 +74,7 @@ disableAliases = true
     notAlternative = true
 
 [outputs]
-  home = ["HTML", "RSS", "REDIRECTS"]
+  home = ["HTML", "RSS", "REDIRECTS", "LLMS"]
   section = ["HTML", "RSS"]
 
 [params]
@@ -81,6 +86,8 @@ disableAliases = true
   description = "Lead System Engineer specializing in Infrastructure & Platform Engineering, Kubernetes, DevOps / SRE, and DevSecOps."
   images = ["/og-image.png"]
 
+  # <title> of the home page; keep it under ~60 characters so search results do not truncate it.
+  homeTitle = "Syarip Muhammad Abdillah | Lead System Engineer, DevOps & SRE"
   homeSubtitle = "Lead System Engineer | Infrastructure & Platform Engineering | DevOps / SRE"
   homeIntro = "I run production infrastructure for banking, payment and enterprise systems. I write about Kubernetes, observability, CI/CD and DevSecOps."
   homeRecentPosts = 5
@@ -90,12 +97,24 @@ disableAliases = true
   # Fallback theme when the visitor has no saved choice and the browser reports no preference.
   defaultTheme = "light"
 
+  # Search engine ownership verification. Paste the token from Google Search Console /
+  # Bing Webmaster Tools (the content="..." value only); empty values output nothing.
+  [params.verification]
+    google = ""
+    bing = ""
+
   # Used by JSON-LD structured data, meta author and Twitter cards.
   [params.author]
     name = "Syarip Muhammad Abdillah"
     jobTitle = "Lead System Engineer"
     worksFor = "PT Bringin Inti Teknologi (bitcorp.)"
     twitter = "@_syarifabdillah"
+    bio = "Lead System Engineer with 6+ years of experience running infrastructure and platforms for banking, payment and enterprise production environments: Kubernetes, observability, CI/CD and DevSecOps."
+    profiles = [
+      { name = "LinkedIn", url = "https://www.linkedin.com/in/syarifabdillah/" },
+      { name = "GitHub", url = "https://github.com/sectenzorg" },
+      { name = "Credly", url = "https://credly.com/users/syarifabdillah" },
+    ]
     alumniOf = ["Universitas Budi Luhur", "Universitas Terbuka", "SMK Wikrama Bogor"]
     sameAs = [
       "https://github.com/sectenzorg",

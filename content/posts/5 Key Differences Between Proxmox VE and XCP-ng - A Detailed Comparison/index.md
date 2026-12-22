@@ -2,6 +2,7 @@
 title: '5 Key Differences Between Proxmox VE and XCP-ng: A Detailed Comparison'
 description: "Proxmox VE and XCP-ng compared: features, system requirements, installation, management, vGPU support and where each hypervisor fits."
 date: 2024-10-01
+lastmod: 2026-12-22
 slug: 5-key-differences-between-proxmox-ve-and-xcp-ng-a-detailed-comparison
 aliases:
     - /posts/5-key-differences-between-proxmox-ve-and-xcp-ng---a-detailed-comparison/

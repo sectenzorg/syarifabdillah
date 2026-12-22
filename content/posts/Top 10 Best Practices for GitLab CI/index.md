@@ -2,6 +2,7 @@
 title: 'Top 10 Best Practices for GitLab CI'
 description: "Ten GitLab CI practices: versioned public images, mono-repos, local YAML, raw script commands, workflow rules, YAML anchors, artifacts, cache and job splitting."
 date: '2024-10-02'
+lastmod: 2026-12-22
 weight: 27
 tags:
     - GitLab CI

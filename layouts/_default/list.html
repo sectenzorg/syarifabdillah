@@ -11,7 +11,9 @@
         <div class="search-container" role="search">
             <label for="post-search-input" class="visually-hidden">Search articles</label>
             <input type="search" id="post-search-input" autocomplete="off"
-                   placeholder="Search articles (e.g. GitLab, Kubernetes, Docker)" />
+                   placeholder="Search articles (e.g. GitLab, Kubernetes, Docker)"
+                   aria-describedby="search-hint" />
+            <p class="search-hint" id="search-hint">Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear.</p>
         </div>
 
         <div class="doc-tags-filter" role="group" aria-label="Filter by topic">

@@ -163,6 +163,32 @@
       });
     });
 
+    // Press "/" anywhere on the page to jump to the search box (like GitHub, MDN).
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      e.preventDefault();
+      input.focus();
+      input.select();
+    });
+
+    // Escape clears the search.
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && input.value) {
+        input.value = "";
+        apply();
+      }
+    });
+
+    // Keep the query in the URL so a filtered list can be shared or bookmarked.
+    input.addEventListener("input", function () {
+      var url = new URL(location.href);
+      if (input.value.trim()) url.searchParams.set("q", input.value.trim());
+      else url.searchParams.delete("q");
+      history.replaceState(null, "", url);
+    });
+
     // Support /posts/?q=kubernetes deep links.
     var q = new URLSearchParams(location.search).get("q");
     if (q) { input.value = q; apply(); }

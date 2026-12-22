@@ -2,6 +2,7 @@
 title: 'Understanding Observability in IT: Concepts, Benefits, and Challenges'
 description: "What observability is, how it differs from monitoring, its core signals, benefits, challenges, its link to DevOps and how to get started."
 date: 2023-12-03
+lastmod: 2026-12-22
 slug: understanding-observability-in-it-concepts-benefits-and-challenges
 aliases:
     - /posts/understanding-observability-in-it---concepts-benefits-and-challenges/

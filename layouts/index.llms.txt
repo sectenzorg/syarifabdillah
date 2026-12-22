@@ -1,0 +1,14 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}
+
+{{ .Site.Params.author.bio }}
+
+- [About]({{ "about/" | absURL }}): background, skills and contact details
+- [Resume]({{ "resume/" | absURL }}): experience, projects and certifications
+- [CV (PDF)]({{ "Syarip_Muhammad_Abdillah_CV_ATS.pdf" | absURL }})
+
+## Articles
+{{ range (where .Site.RegularPages "Section" .Site.Params.contentTypeName).ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Params.description | default (.Summary | plainify) }}
+{{- end }}

@@ -1,6 +1,7 @@
 ---
 title: '9 Key Actions for Tech Leaders to Thrive and Empower Their Teams'
 date: 2023-06-23
+lastmod: 2026-12-22
 weight: 10
 description: "Nine things tech leads can do for their teams: listen, share the vision, recognize good work, communicate, decide, delegate, build trust, keep momentum."
 tags:

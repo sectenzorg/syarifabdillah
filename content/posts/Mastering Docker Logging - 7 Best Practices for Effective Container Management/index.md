@@ -1,6 +1,7 @@
 ---
 title: 'Mastering Docker Logging: 7 Best Practices for Effective Container Management'
 date: 2023-06-22
+lastmod: 2026-12-22
 slug: mastering-docker-logging-7-best-practices-for-effective-container-management
 aliases:
     - /posts/mastering-docker-logging---7-best-practices-for-effective-container-management/

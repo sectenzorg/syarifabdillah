@@ -2,6 +2,7 @@
 title: 'The Essential Guide to SLA, SLO, and SLI for Service Providers'
 description: "SLA, SLO and SLI explained: definitions, key components, how they relate, and practices for setting and measuring each."
 date: '2024-10-03'
+lastmod: 2026-12-22
 weight: 29
 tags:
     - Service Level Agreements

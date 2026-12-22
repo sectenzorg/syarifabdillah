@@ -1,6 +1,7 @@
 ---
 title: '5 Scalable Deployment Options for Microservices: Choose the Right Approach'
 date: 2023-06-23
+lastmod: 2026-12-22
 slug: 5-scalable-deployment-options-for-microservices-choose-the-right-approach
 aliases:
     - /posts/5-scalable-deployment-options-for-microservices---choose-the-right-approach/
