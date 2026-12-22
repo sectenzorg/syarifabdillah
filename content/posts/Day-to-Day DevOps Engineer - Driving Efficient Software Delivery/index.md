@@ -1,8 +1,10 @@
 ---
 title: 'Day-to-Day DevOps Engineer: Driving Efficient Software Delivery'
 date: 2023-07-24
+slug: day-to-day-devops-engineer-driving-efficient-software-delivery
+aliases:
+    - /posts/day-to-day-devops-engineer---driving-efficient-software-delivery/
 weight: 16
-layout: 'list'
 tags:
     - Communication
     - Collaboration

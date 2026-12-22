@@ -1,8 +1,10 @@
 ---
 title: 'Comparing Docker and Podman: Key Considerations in Containerization'
 date: 2024-10-01
+slug: comparing-docker-and-podman-key-considerations-in-containerization
+aliases:
+    - /posts/comparing-docker-and-podman---key-considerations-in-containerization/
 weight: 24
-layout: 'list'
 tags:
     - Containerization
     - Docker

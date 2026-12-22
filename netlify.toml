@@ -2,29 +2,24 @@
 publish = "public"
 command = "hugo --gc --minify"
 
-[context.production.environment]
-HUGO_VERSION = "0.125.0"
+[build.environment]
+# Keep in sync with the local Hugo version (see README).
+HUGO_VERSION = "0.164.0"
 HUGO_ENV = "production"
 HUGO_ENABLEGITINFO = "false"
 
-[context.split1]
-command = "hugo --gc --minify --enableGitInfo"
-
-[context.split1.environment]
-HUGO_VERSION = "0.125.0"
+[context.production.environment]
 HUGO_ENV = "production"
 
 [context.deploy-preview]
 command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
 
-[context.deploy-preview.environment]
-HUGO_VERSION = "0.125.0"
-
 [context.branch-deploy]
 command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
 
-[context.branch-deploy.environment]
-HUGO_VERSION = "0.125.0"
+# Cache Hugo's processed images between builds (WebP variants of post images).
+[[plugins]]
+package = "netlify-plugin-hugo-cache-resources"
 
-[context.next.environment]
-HUGO_ENABLEGITINFO = "false"
+[plugins.inputs]
+debug = false

@@ -1,8 +1,10 @@
 ---
 title: 'Messaging Brokers Compared: RabbitMQ vs. Kafka vs. ActiveMQ'
 date: 2023-06-27
+slug: messaging-brokers-compared-rabbitmq-vs-kafka-vs-activemq
+aliases:
+    - /posts/messaging-brokers-compared---rabbitmq-vs.-kafka-vs.-activemq/
 weight: 13
-layout: 'list'
 tags:
     - Message Broker
     - Microservices

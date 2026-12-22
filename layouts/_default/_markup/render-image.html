@@ -1,0 +1,28 @@
+{{- /* Responsive, lazy-loaded WebP images for page-bundle resources.
+     Falls back to a plain <img> for remote or non-resource images. */ -}}
+{{- $src := .Destination | safeURL -}}
+{{- $alt := .PlainText | default .Page.Title -}}
+{{- $res := .Page.Resources.Get (strings.TrimPrefix "./" .Destination) -}}
+{{- $first := eq .Ordinal 0 -}}
+{{- if and $res (in (slice "image/png" "image/jpeg" "image/webp") $res.MediaType.Type) -}}
+  {{- $widths := slice 480 800 1200 1600 -}}
+  {{- $srcset := slice -}}
+  {{- $fallback := false -}}
+  {{- range $widths -}}
+    {{- if le . $res.Width -}}
+      {{- $r := $res.Resize (printf "%dx webp q78" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink .) -}}
+      {{- if eq . 1200 }}{{ $fallback = $r }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $fallback -}}{{- $fallback = $res.Resize (printf "%dx webp q78" (math.Min $res.Width 1200 | int)) -}}{{- end -}}
+  {{- if not $srcset }}{{ $srcset = slice (printf "%s %dw" $fallback.RelPermalink $fallback.Width) }}{{ end -}}
+  <img src="{{ $fallback.RelPermalink }}"
+       srcset="{{ delimit $srcset ", " }}"
+       sizes="(max-width: 860px) 100vw, 800px"
+       width="{{ $fallback.Width }}" height="{{ $fallback.Height }}"
+       alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }}
+       {{ if $first }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+{{- else -}}
+  <img src="{{ $src }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

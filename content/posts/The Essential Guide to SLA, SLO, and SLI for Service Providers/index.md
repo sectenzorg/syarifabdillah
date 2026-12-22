@@ -2,7 +2,6 @@
 title: 'The Essential Guide to SLA, SLO, and SLI for Service Providers'
 date: '2024-10-03'
 weight: 29
-layout: 'list'
 tags:
     - Service Level Agreements
     - Site Reliability Engineering

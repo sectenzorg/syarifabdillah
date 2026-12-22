@@ -1,0 +1,9 @@
+<nav class="menu" id="main-menu" aria-label="Main navigation">
+    <ul class="menu__inner">
+        {{- $current := . -}}
+        {{ range .Site.Menus.main -}}
+            {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (hasPrefix $current.RelPermalink .URL) -}}
+            <li><a href="{{ .URL | relLangURL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+    </ul>
+</nav>

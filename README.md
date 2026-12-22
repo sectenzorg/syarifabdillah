@@ -2,62 +2,78 @@
 
 > **Live Website:** [https://syarifabdillah.my.id](https://syarifabdillah.my.id)
 
-A minimalist, high-precision, and responsive **Top-Global Engineering Portfolio** built with [Hugo](https://gohugo.io/). Designed specifically for a Senior Lead System Engineer / Platform & DevOps Specialist.
+A minimalist, responsive engineering portfolio and technical blog built with [Hugo](https://gohugo.io/) for a Lead System Engineer / Platform & DevOps specialist.
 
 ---
 
-## ⚡ Key Highlights & Features
+## ⚡ Features
 
-- **Futuristic Editorial Design System:** A clean, high-contrast Pure White & Electric Blue palette (`#2563eb` / `#388bfd`) featuring typography powered by `Inter` and `Fira Code`.
-- **Dynamic Dark/Light Mode:** Seamless theme toggle with automatic CLI logo color switching (Black on Light Mode, White on Dark Mode).
-- **Interactive CLI Terminal Cursor:** Animated blinking blue prompt cursor (`> $ cd ~`).
-- **Instant Documentation Search:** Client-side real-time filtering for technical articles on `/posts/`.
-- **Table of Contents (TOC):** Collapsible accordion dropdown for long technical documentation.
-- **Copy Code Buttons:** One-click code snippet copying with visual feedback.
-- **Social Share Bar:** Quick sharing to LinkedIn, X/Twitter, WhatsApp, and Copy Link on all articles.
-- **Clean ATS Resume Print Support:** Custom `@media print` rules for clean, ATS-compliant CV exports when printing (`Ctrl + P`).
-- **Reading Progress Indicator:** Top floating blue progress bar for reading experience.
-- **100% Mobile & Desktop Responsive:** Fully optimized layout for mobile, tablet, and desktop viewports.
-- **100% SEO Compliance:** Includes OpenGraph, Twitter Cards, and JSON-LD Structured Data for search engine discoverability.
+- **Editorial design system:** high-contrast white and electric-blue palette (`#1d4ed8` / `#388bfd`), Inter and Fira Code typography.
+- **Dark/light mode without flash:** follows the visitor's system preference until they pick a theme; the choice is applied before first paint.
+- **Home page:** intro, calls to action and the latest articles.
+- **Documentation search:** instant client-side search over titles, tags and summaries, with topic filters (configured in `params.docFilters`) and `?q=` deep links (e.g. `/posts/?q=kubernetes`).
+- **Articles:** table of contents, copy-code buttons, heading anchor links, share bar, tags, related articles and previous/next navigation.
+- **Optimized images:** post images are served as responsive, lazy-loaded WebP (`srcset`, explicit `width`/`height`) by a Markdown render hook.
+- **SEO:** canonical URLs, Open Graph and Twitter cards with per-article preview images, JSON-LD (`Person`, `WebSite`, `TechArticle`, `BreadcrumbList`), sitemap, `robots.txt` and RSS with full content.
+- **Security headers:** HSTS, CSP, Permissions-Policy and others via Netlify `_headers`.
+- **Accessibility:** skip link, keyboard-operable controls, visible focus styles, `prefers-reduced-motion` support.
+- **Print-friendly resume:** `@media print` rules for clean, ATS-friendly CV printing.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Static Site Generator:** Hugo (Extended v0.164.0+)
-- **Theme Base:** Hello Friend NG (Customized)
-- **Styling:** Custom CSS Grid & Flexbox (`static/custom.css`)
-- **Fonts:** Inter & Fira Code (via Google Fonts)
-- **Icons:** SVG Icons & Custom Terminal SVG Favicon
+- **Static site generator:** Hugo Extended **v0.164.0** (same version locally, on Netlify and in CI)
+- **Theme base:** Hello Friend NG, vendored in `themes/` and customized through project-level overrides in `layouts/` and `assets/`
+- **Styling:** `assets/css/custom.css` (minified and inlined at build time)
+- **Hosting:** Netlify (`netlify.toml`)
+
+---
+
+## 📁 Project Layout
+
+| Path | Purpose |
+| --- | --- |
+| `content/posts/<Article>/index.md` | Articles as page bundles; images live in the bundle's `images/` folder |
+| `layouts/partials/head.html` | Meta tags, Open Graph, fonts, inlined CSS |
+| `layouts/partials/structured-data.html` | JSON-LD |
+| `layouts/partials/single-main.html` | Article and page layout (meta, TOC, share bar, tags, related, nav) |
+| `layouts/_default/_markup/render-image.html` | Responsive WebP images |
+| `layouts/index.redirects` | Generates Netlify `_redirects` (301) from front-matter `aliases` |
+| `assets/js/` | Site scripts (bundled, minified and fingerprinted) |
+| `static/_headers` | Security and cache headers |
+
+---
+
+## ✍️ Writing a New Article
+
+```bash
+hugo new content "posts/My New Article/index.md"
+```
+
+Fill in `title`, `description` (about 150 characters), `tags` and optionally `cover`, then put images in the bundle's `images/` folder and reference them with `![alt text](./images/file.png)`. Keep source images at most about 1600 px wide; Hugo generates the WebP sizes. When you update a published article, set `lastmod`.
+
+If you rename an article's URL, add the old path under `aliases:` so it is redirected with a 301.
 
 ---
 
 ## 🚀 Local Development
 
-To run the site locally for development:
-
 ```bash
-# Clone the repository
 git clone https://github.com/sectenzorg/personal-website.git
 cd personal-website
-
-# Start Hugo local server
 hugo server -D
 ```
 
-Open [http://localhost:1313](http://localhost:1313) in your browser.
-
----
+Open [http://localhost:1313](http://localhost:1313).
 
 ## 📦 Production Build
-
-To build the static site for production deployment:
 
 ```bash
 hugo --gc --minify
 ```
 
-The optimized static files will be generated in the `public/` directory, ready to be deployed to Netlify, Vercel, GitHub Pages, or any web server.
+The site is generated in `public/`. Pull requests are built and link-checked by GitHub Actions (`.github/workflows/build.yml`).
 
 ---
 

@@ -1,8 +1,10 @@
 ---
 title: 'Comparative Analysis of Time-Series Monitoring Tools: Prometheus vs. Graphite'
 date: 2024-01-04
+slug: comparative-analysis-of-time-series-monitoring-tools-prometheus-vs-graphite
+aliases:
+    - /posts/comparative-analysis-of-time-series-monitoring-tools---prometheus-vs.-graphite/
 weight: 21
-layout: 'list'
 tags:
     - Time Series
     - Monitoring Tools

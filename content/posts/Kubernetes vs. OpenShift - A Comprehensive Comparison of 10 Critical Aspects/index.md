@@ -1,8 +1,10 @@
 ---
 title: 'Kubernetes vs. OpenShift: A Comprehensive Comparison of 10 Critical Aspects'
 date: 2024-10-02
+slug: kubernetes-vs-openshift-a-comprehensive-comparison-of-10-critical-aspects
+aliases:
+    - /posts/kubernetes-vs.-openshift---a-comprehensive-comparison-of-10-critical-aspects/
 weight: 27
-layout: 'list'
 tags:
     - Containerization
     - Kubernetes

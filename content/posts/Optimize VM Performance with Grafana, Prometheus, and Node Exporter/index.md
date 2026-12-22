@@ -2,7 +2,6 @@
 title: 'Optimize VM Performance with Grafana, Prometheus, and Node Exporter'
 date: 2023-06-15
 weight: 2
-layout: 'list'
 tags:
     - Monitoring
     - Virtual Machine

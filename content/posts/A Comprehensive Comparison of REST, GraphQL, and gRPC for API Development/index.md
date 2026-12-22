@@ -2,7 +2,6 @@
 title: 'A Comprehensive Comparison of REST, GraphQL, and gRPC for API Development'
 date: 2023-06-27
 weight: 14
-layout: 'list'
 tags:
     - API
     - REST

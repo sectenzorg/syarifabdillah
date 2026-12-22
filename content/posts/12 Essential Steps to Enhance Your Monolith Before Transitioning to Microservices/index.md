@@ -2,7 +2,6 @@
 title: '12 Essential Steps to Enhance Your Monolith Before Transitioning to Microservices'
 date: 2023-06-23
 weight: 12
-layout: 'list'
 tags:
     - Microservices
     - Transitioning

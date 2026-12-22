@@ -1,8 +1,10 @@
 ---
 title: '5 Key Differences Between Proxmox VE and XCP-ng: A Detailed Comparison'
 date: 2024-10-01
+slug: 5-key-differences-between-proxmox-ve-and-xcp-ng-a-detailed-comparison
+aliases:
+    - /posts/5-key-differences-between-proxmox-ve-and-xcp-ng---a-detailed-comparison/
 weight: 26
-layout: 'list'
 tags:
     - Virtualization
     - Proxmox VE

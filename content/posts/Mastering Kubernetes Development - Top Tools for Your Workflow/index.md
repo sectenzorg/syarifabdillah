@@ -1,8 +1,10 @@
 ---
 title: 'Mastering Kubernetes Development: Top Tools for Your Workflow'
 date: 2024-05-19
+slug: mastering-kubernetes-development-top-tools-for-your-workflow
+aliases:
+    - /posts/mastering-kubernetes-development---top-tools-for-your-workflow/
 weight: 22
-layout: 'list'
 tags:
     - Kubernetes
     - Development Tools

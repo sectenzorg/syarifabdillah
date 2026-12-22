@@ -1,8 +1,10 @@
 ---
 title: 'Understanding High-Availability Configurations: Active-Active vs. Active-Passive'
 date: 2024-10-01
+slug: understanding-high-availability-configurations-active-active-vs-active-passive
+aliases:
+    - /posts/understanding-high-availability-configurations---active-active-vs.-active-passive/
 weight: 23
-layout: 'list'
 tags:
     - High Availability
     - Database Systems

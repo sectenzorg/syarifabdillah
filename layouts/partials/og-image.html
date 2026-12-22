@@ -1,0 +1,19 @@
+{{- /* Returns a dict {url, width, height} for social previews.
+     Order: front matter `cover`/`images`, first image in the page bundle, site default. */ -}}
+{{- $img := false -}}
+{{- $result := dict -}}
+{{- if .IsPage -}}
+  {{- with .Params.cover -}}{{- $img = $.Resources.GetMatch . -}}{{- end -}}
+  {{- if not $img -}}{{- with .Params.images -}}{{- $img = $.Resources.GetMatch (index . 0) -}}{{- end -}}{{- end -}}
+  {{- if not $img -}}{{- $img = .Resources.GetMatch "{*.png,*.jpg,*.jpeg,*.webp,images/*.png,images/*.jpg,images/*.jpeg,images/*.webp}" -}}{{- end -}}
+{{- end -}}
+{{- if $img -}}
+  {{- $og := $img -}}
+  {{- if gt $img.Width 1200 -}}{{- $og = $img.Resize "1200x jpg q82" -}}{{- else -}}{{- $og = $img.Process "jpg q82" -}}{{- end -}}
+  {{- $result = dict "url" $og.Permalink "width" $og.Width "height" $og.Height -}}
+{{- else -}}
+  {{- with .Site.Params.images -}}
+    {{- $result = dict "url" (index . 0 | absURL) "width" 1200 "height" 630 -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

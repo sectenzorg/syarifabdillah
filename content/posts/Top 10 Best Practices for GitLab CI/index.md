@@ -2,7 +2,6 @@
 title: 'Top 10 Best Practices for GitLab CI'
 date: '2024-10-02'
 weight: 27
-layout: 'list'
 tags:
     - GitLab CI
 ---

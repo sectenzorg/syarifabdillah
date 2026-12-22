@@ -1,0 +1,10 @@
+{{ define "main" }}
+<main class="posts">
+    <h1>{{ .Title }}</h1>
+    <ul class="terms-cloud">
+        {{- range .Data.Terms.Alphabetical }}
+        <li><a href="{{ .Page.RelPermalink }}" class="tech-chip">{{ .Page.LinkTitle }} <span class="term-count">{{ .Count }}</span></a></li>
+        {{- end }}
+    </ul>
+</main>
+{{ end }}

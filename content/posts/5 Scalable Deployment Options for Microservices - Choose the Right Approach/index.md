@@ -1,9 +1,11 @@
 ---
 title: '5 Scalable Deployment Options for Microservices: Choose the Right Approach'
 date: 2023-06-23
+slug: 5-scalable-deployment-options-for-microservices-choose-the-right-approach
+aliases:
+    - /posts/5-scalable-deployment-options-for-microservices---choose-the-right-approach/
 weight: 11
-layout: 'list'
-description: Effective communication is vital for the success of development teams. Discover six practical tips to improve communication and collaboration among developers, testers, and other team members.
+description: Compare five scalable deployment options for microservices, from single-host and multi-host deployments to containers, orchestration, and serverless, and learn how to choose the right approach for your workload.
 tags:
     - Microservices
     - Scalable

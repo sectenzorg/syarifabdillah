@@ -1,0 +1,40 @@
+    {{- $isPost := eq .Section .Site.Params.contentTypeName -}}
+    <main class="post">
+        <article>
+            <h1 class="post-title">
+                <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+            </h1>
+
+            {{- if and $isPost (not .Params.hideMeta) }}
+                {{ partial "post-meta.html" . }}
+            {{- end }}
+
+            {{- with .Params.cover }}
+                {{- with $.Resources.GetMatch . }}
+                    {{- $c := .Resize "1200x webp q78" }}
+                    <img src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" class="post-cover" alt="{{ $.Title }}" fetchpriority="high">
+                {{- else }}
+                    <img src="{{ . | absURL }}" class="post-cover" alt="{{ $.Title }}">
+                {{- end }}
+            {{- end }}
+
+            {{- if $isPost }}
+                {{ partial "toc.html" . }}
+            {{- end }}
+
+            <div class="post-content">
+                {{ .Content }}
+
+                {{- if $isPost }}
+                    {{ partial "share-bar.html" . }}
+                {{- end }}
+            </div>
+        </article>
+
+        {{- if $isPost }}
+            <hr />
+            {{ partial "post-tags.html" . }}
+            {{ partial "related-posts.html" . }}
+            {{ partial "post-nav.html" . }}
+        {{- end }}
+    </main>

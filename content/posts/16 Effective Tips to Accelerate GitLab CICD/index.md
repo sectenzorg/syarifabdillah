@@ -2,7 +2,6 @@
 title: '16 Effective Tips to Accelerate GitLab CI/CD'
 date: '2024-10-02'
 weight: 28
-layout: 'list'
 tags:
     - GitLab CI
 ---

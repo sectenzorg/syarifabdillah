@@ -1,8 +1,10 @@
 ---
 title: 'Navigating the Hosting Dilemma: On-Premises vs. Cloud Solutions'
 date: '2024-10-03'
+slug: navigating-the-hosting-dilemma-on-premises-vs-cloud-solutions
+aliases:
+    - /posts/navigating-the-hosting-dilemma---on-premises-vs.-cloud-solutions/
 weight: 32
-layout: 'list'
 tags:
     - cloud hosting
     - on-premises hosting

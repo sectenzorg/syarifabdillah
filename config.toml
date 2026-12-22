@@ -1,48 +1,136 @@
-baseurl = "https://syarifabdillah.my.id/"
+baseURL = "https://syarifabdillah.my.id/"
 theme = "hello-friend-ng"
 locale = "en-us"
+defaultContentLanguage = "en"
 
 title = "Syarip Muhammad Abdillah"
+copyright = "© Syarip Muhammad Abdillah"
 
-paginate = 100
 enableRobotsTXT = true
 enableGitInfo   = false
 enableEmoji     = true
 enableMissingTranslationPlaceholders = false
-disableRSS     = false
-disableSitemap = false
-disable404     = false
 disableHugoGeneratorInject = false
+# Old URLs are redirected with real 301s via the generated Netlify _redirects file (layouts/index.redirects).
+disableAliases = true
+
+[pagination]
+  pagerSize = 100
 
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[frontmatter]
+  # Use an explicit `lastmod` when a post is updated; otherwise fall back to `date`.
+  lastmod = ["lastmod", "date", "publishDate"]
 
 [taxonomies]
   tag = "tags"
-  
+
+[related]
+  includeNewer = true
+  threshold = 60
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "keywords"
+    weight = 80
+
+[imaging]
+  quality = 78
+  resampleFilter = "Lanczos"
+  anchor = "Smart"
+  [imaging.exif]
+    disableDate = true
+    disableLatLong = true
+
+[sitemap]
+  changeFreq = "monthly"
+  priority = 0.5
+
+[mediaTypes]
+  [mediaTypes."text/netlify"]
+    delimiter = ""
+
+[outputFormats]
+  [outputFormats.REDIRECTS]
+    mediaType = "text/netlify"
+    baseName = "_redirects"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "REDIRECTS"]
+  section = ["HTML", "RSS"]
+
 [params]
   dateform = "Jan 2, 2006"
-  dateformShor = "Jan 2"
+  dateformShort = "Jan 2"
   dateformNum = "2006-01-02"
   dateformNumTime = "2006-01-02 15:04 -0700"
 
-  # Metadata mostly used in document's head
-  DefaultContentLanguage = "en"
   description = "Lead System Engineer specializing in Infrastructure & Platform Engineering, Kubernetes, DevOps / SRE, and DevSecOps."
-  keywords = "Lead System Engineer, Platform Engineering, DevOps, SRE, DevSecOps, Kubernetes, Docker, GCP, AWS, Syarip Muhammad Abdillah"
   images = ["/og-image.png"]
 
-  customCSS = ["/custom.css"]
-
   homeSubtitle = "Lead System Engineer | Infrastructure & Platform Engineering | DevOps / SRE"
-  feedUrl = ""
+  homeIntro = "I design, run and secure production platforms for banking, payment and enterprise systems: Kubernetes, observability, CI/CD and DevSecOps. Here I document what works."
+  homeRecentPosts = 5
 
   # Directory name of your blog content (default is `content/posts`)
   contentTypeName = "posts"
-  # Default theme "light" or "dark"
+  # Fallback theme when the visitor has no saved choice and the browser reports no preference.
   defaultTheme = "light"
+
+  # Used by JSON-LD structured data, meta author and Twitter cards.
+  [params.author]
+    name = "Syarip Muhammad Abdillah"
+    jobTitle = "Lead System Engineer"
+    worksFor = "PT Bringin Inti Teknologi (bitcorp.)"
+    twitter = "@_syarifabdillah"
+    alumniOf = ["Universitas Budi Luhur", "Universitas Terbuka", "SMK Wikrama Bogor"]
+    sameAs = [
+      "https://github.com/sectenzorg",
+      "https://www.linkedin.com/in/syarifabdillah/",
+      "https://credly.com/users/syarifabdillah",
+      "https://twitter.com/_syarifabdillah",
+    ]
+    knowsAbout = [
+      "Kubernetes", "Docker", "DevOps", "SRE", "DevSecOps",
+      "Infrastructure Engineering", "Platform Engineering", "Observability",
+      "Prometheus", "Grafana", "Grafana Alloy", "Loki", "Linux", "GCP", "AWS",
+    ]
+
+  # Topic filter buttons on /posts/. Each matches any keyword in an article's title, tags or summary.
+  [[params.docFilters]]
+    name = "All"
+  [[params.docFilters]]
+    name = "Kubernetes"
+    keywords = ["kubernetes", "openshift", "k8s"]
+  [[params.docFilters]]
+    name = "Containers"
+    keywords = ["docker", "podman", "lxc", "container"]
+  [[params.docFilters]]
+    name = "CI/CD"
+    keywords = ["gitlab", "ci/cd", "pipeline", "devops"]
+  [[params.docFilters]]
+    name = "Observability"
+    keywords = ["observability", "prometheus", "grafana", "monitoring", "logging", "time-series"]
+  [[params.docFilters]]
+    name = "Architecture"
+    keywords = ["microservice", "monolith", "api", "architecture", "load balancer", "messaging", "stream processing"]
+  [[params.docFilters]]
+    name = "Infrastructure"
+    keywords = ["virtualization", "proxmox", "bare metal", "storage", "high-availability", "high availability", "disaster recovery", "hosting", "cloud"]
+  [[params.docFilters]]
+    name = "Security & Reliability"
+    keywords = ["security", "dast", "sla", "slo", "load testing", "reliability"]
 
   [params.logo]
     logoText = "> $ cd ~"
@@ -51,32 +139,45 @@ disableHugoGeneratorInject = false
   # Social icons
   [[params.social]]
     name = "email"
+    title = "Email"
     url = "mailto:abdillahsyarip@gmail.com"
 
   [[params.social]]
     name = "github"
+    title = "GitHub"
     url = "https://github.com/sectenzorg"
 
   [[params.social]]
     name = "linkedin"
+    title = "LinkedIn"
     url = "https://www.linkedin.com/in/syarifabdillah/"
 
   [[params.social]]
     name = "twitter"
+    title = "X / Twitter"
     url = "https://twitter.com/_syarifabdillah"
+
+  [[params.social]]
+    name = "credly"
+    title = "Credly certifications"
+    url = "https://credly.com/users/syarifabdillah"
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>'
 
 [menu]
   [[menu.main]]
     identifier = "docs"
     name = "Documentation"
-    url = "/posts"
+    url = "/posts/"
+    weight = 10
 
   [[menu.main]]
     identifier = "resume"
     name = "Resume"
-    url = "/resume"
+    url = "/resume/"
+    weight = 20
 
   [[menu.main]]
     identifier = "about"
     name = "About"
-    url = "/about"
+    url = "/about/"
+    weight = 30

@@ -1,8 +1,10 @@
 ---
 title: 'Docker vs. LXC: Selecting the Optimal Containerization Solution'
 date: 2024-10-01
+slug: docker-vs-lxc-selecting-the-optimal-containerization-solution
+aliases:
+    - /posts/docker-vs.-lxc---selecting-the-optimal-containerization-solution/
 weight: 25
-layout: 'list'
 tags:
     - Containerization
     - Docker

@@ -1,0 +1,170 @@
+// Site enhancements: reading progress, back-to-top, copy buttons, heading anchors, search.
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Clipboard with a fallback for older browsers and non-secure contexts.
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+      } catch (e) {
+        reject(e);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  function flash(el, labelEl, text, original, ms) {
+    labelEl.textContent = text;
+    el.classList.add("copied");
+    setTimeout(function () {
+      labelEl.textContent = original;
+      el.classList.remove("copied");
+    }, ms || 2000);
+  }
+
+  // 1. Reading progress bar + back-to-top, driven by one rAF-throttled passive listener.
+  var isArticle = !!document.querySelector(".post-content");
+  var progressBar = null;
+  if (isArticle) {
+    progressBar = document.createElement("div");
+    progressBar.id = "reading-progress-bar";
+    progressBar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(progressBar);
+  }
+
+  var backToTop = document.createElement("button");
+  backToTop.type = "button";
+  backToTop.id = "back-to-top";
+  backToTop.setAttribute("aria-label", "Back to top");
+  backToTop.textContent = "↑ Top";
+  document.body.appendChild(backToTop);
+  backToTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  var ticking = false;
+  function onScroll() {
+    var doc = document.documentElement;
+    var top = window.scrollY || doc.scrollTop;
+    if (progressBar) {
+      var height = doc.scrollHeight - doc.clientHeight;
+      progressBar.style.transform = "scaleX(" + (height > 0 ? top / height : 0) + ")";
+    }
+    backToTop.classList.toggle("show", top > 300);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  // 2. Copy buttons on code blocks.
+  document.querySelectorAll(".post-content pre").forEach(function (pre) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-code-btn";
+    btn.setAttribute("aria-label", "Copy code to clipboard");
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () {
+      var code = pre.querySelector("code") || pre;
+      copyText(code.innerText).then(
+        function () { flash(btn, btn, "Copied!", "Copy"); },
+        function () { flash(btn, btn, "Failed", "Copy"); }
+      );
+    });
+    pre.appendChild(btn);
+  });
+
+  // 3. Heading anchor links (click copies the section URL).
+  document.querySelectorAll(".post-content h2[id], .post-content h3[id]").forEach(function (h) {
+    var a = document.createElement("a");
+    a.className = "heading-anchor";
+    a.href = "#" + h.id;
+    a.textContent = " #";
+    a.setAttribute("aria-label", "Copy link to section: " + h.textContent.trim());
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var url = location.origin + location.pathname + "#" + h.id;
+      history.replaceState(null, "", "#" + h.id);
+      copyText(url).then(function () { flash(a, a, " ✓", " #", 1500); }, function () {});
+    });
+    h.appendChild(a);
+  });
+
+  // 4. Share bar "Copy Link".
+  document.querySelectorAll(".copy-share-url-btn").forEach(function (btn) {
+    var label = btn.querySelector(".copy-label") || btn;
+    var original = label.textContent;
+    btn.addEventListener("click", function () {
+      copyText(btn.getAttribute("data-url") || location.href).then(
+        function () { flash(btn, label, "Copied!", original); },
+        function () { flash(btn, label, "Failed", original); }
+      );
+    });
+  });
+
+  // 5. Article search + topic filters (matches title, tags and summary).
+  var input = document.getElementById("post-search-input");
+  if (input) {
+    var items = Array.prototype.slice.call(document.querySelectorAll(".post-item"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".posts-group"));
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".doc-tag-btn"));
+    var status = document.getElementById("post-search-status");
+    var activeKeywords = [];
+
+    function apply() {
+      var terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      items.forEach(function (item) {
+        var hay = item.getAttribute("data-search") || "";
+        var matchText = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        var matchTopic = !activeKeywords.length || activeKeywords.some(function (k) { return hay.indexOf(k) !== -1; });
+        var visible = matchText && matchTopic;
+        item.hidden = !visible;
+        if (visible) shown++;
+      });
+      groups.forEach(function (g) {
+        g.hidden = !g.querySelector(".post-item:not([hidden])");
+      });
+      if (status) {
+        var filtered = terms.length || activeKeywords.length;
+        status.textContent = filtered ? (shown ? shown + " article" + (shown === 1 ? "" : "s") + " found" : "No articles match your search.") : "";
+      }
+    }
+
+    input.addEventListener("input", apply);
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var kw = btn.getAttribute("data-keywords") || "";
+        activeKeywords = kw ? kw.toLowerCase().split(",") : [];
+        buttons.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        apply();
+      });
+    });
+
+    // Support /posts/?q=kubernetes deep links.
+    var q = new URLSearchParams(location.search).get("q");
+    if (q) { input.value = q; apply(); }
+  }
+})();

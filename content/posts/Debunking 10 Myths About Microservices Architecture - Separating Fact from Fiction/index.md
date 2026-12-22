@@ -1,8 +1,10 @@
 ---
 title: 'Debunking 10 Myths About Microservices Architecture: Separating Fact from Fiction'
 date: 2023-06-15
+slug: debunking-10-myths-about-microservices-architecture-separating-fact-from-fiction
+aliases:
+    - /posts/debunking-10-myths-about-microservices-architecture---separating-fact-from-fiction/
 weight: 1
-layout: 'list'
 tags:
     - Microservices
     - High Availability

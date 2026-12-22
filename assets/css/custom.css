@@ -4,8 +4,6 @@
    Production-Grade Ready for syarifabdillah.my.id
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 :root {
   --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-code: 'Fira Code', Consolas, Monaco, monospace;
@@ -60,10 +58,12 @@
   left: 0;
   height: 3px;
   background: var(--color-accent);
-  width: 0%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
   z-index: 99999;
   box-shadow: 0 0 8px var(--color-accent-bg);
-  transition: width 0.1s ease-out;
 }
 
 /* Back to Top Floating Action Button */
@@ -1164,5 +1164,268 @@ a.cv-download-btn svg,
 
   li {
     margin-bottom: 2pt !important;
+  }
+}
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+/* Header controls are real <button>s now: reset native button styling. */
+.theme-toggle,
+.menu-trigger {
+  background: none;
+  border: 0;
+  padding: 4px;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.menu-trigger svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.menu-trigger.hidden {
+  display: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100000;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--color-accent);
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 2px !important;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.menu__inner li a.active {
+  color: var(--color-accent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Home page
+   ========================================================================== */
+
+.index-intro {
+  max-width: 640px;
+  margin: 0.8em 0 0;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.index-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 1.6em 0 1em;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-main) !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.cta-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent) !important;
+}
+
+.cta-btn.cta-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff !important;
+}
+
+.cta-btn.cta-primary:hover {
+  background: var(--color-accent-hover);
+  color: #ffffff !important;
+}
+
+.home-recent {
+  max-width: 800px;
+  margin: 3em auto 0;
+  width: 100%;
+}
+
+.home-section-title {
+  font-family: var(--font-code);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.home-recent .posts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.home-more {
+  text-align: right;
+  margin-top: 1em;
+  font-weight: 600;
+}
+
+.home-more a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Articles: related posts, tags, search status, terms
+   ========================================================================== */
+
+.post-updated {
+  margin-left: 6px;
+  color: var(--color-text-muted);
+}
+
+.related-posts {
+  margin: 2.4em 0 1em;
+}
+
+.related-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 0.8em;
+}
+
+.related-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.related-list a {
+  display: block;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  background: var(--color-surface);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.related-list a:hover {
+  border-color: var(--color-accent);
+}
+
+.related-post-title {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.related-post-meta {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.search-status {
+  min-height: 1.4em;
+  margin: 0 0 0.8em;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+#post-search-input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.terms-cloud {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.terms-cloud a {
+  text-decoration: none;
+}
+
+.term-count {
+  margin-left: 4px;
+  font-size: 0.8em;
+  color: var(--color-text-muted);
+}
+
+@media print {
+  .skip-link,
+  .related-posts,
+  .toc-container,
+  .copy-code-btn,
+  .heading-anchor,
+  .theme-toggle,
+  .menu-trigger {
+    display: none !important;
   }
 }
