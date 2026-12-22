@@ -37,8 +37,6 @@ In other words, scale-up makes one machine more powerful. Many organizations hav
 
 2. **Potential Downtime**: Upgrades can mean significant downtime. Migrating data during an upgrade is labor-intensive, and organizations have to plan maintenance windows that affect productivity and service availability.
 
-&nbsp;
-
 ## What is Scale-Out?
 
 Scale-out, or horizontal scaling, uses software-defined storage (SDS) to separate the hardware from the software that controls it. Storage runs on a cluster of nodes that can be added or removed, so bandwidth and compute can be adjusted as needed. Instead of making one server more powerful, you add more servers and spread the workload across them.
@@ -59,8 +57,6 @@ This approach is increasingly common in organizations that handle large amounts 
 
 2. **Higher Initial Costs**: Buying new servers up front can be expensive, which matters for smaller or budget-constrained organizations, even if scale-out pays off in the long term.
 
-&nbsp;
-
 ## Choosing Between Scale-Up and Scale-Out
 
 The right choice depends on your requirements. Consider these factors:
@@ -73,15 +69,13 @@ The right choice depends on your requirements. Consider these factors:
 
 - **Traffic Patterns**: Scale-out suits persistent high demand, while scale-up can handle temporary spikes. If your traffic is unpredictable, a flexible scale-out architecture helps.
 
-&nbsp;
-
 ## Conclusion
 
 Scale-up is simple and cheaper up front, which fits moderate growth. Scale-out gives better performance, availability and flexibility for businesses that expect their data to grow significantly.
 
 Pick a strategy that covers both current needs and expected growth, based on your long-term goals, budget and workload requirements.
 
-#### References
+### References
 
 - **Gartner**. (2023). "Storage Scalability: Understanding Scale-Up vs. Scale-Out."
 - **Forrester**. (2024). "Modernizing Data Storage: Scale-Up or Scale-Out?"

@@ -13,11 +13,10 @@ tags:
     - Teams
     - Theory
 ---
-> Specification :  Documentation, Collaboration, Infrastructure Management, Troubleshooting
 
 ![devops-theory](./images/devops.png)
 
-## Introduction:
+## Introduction
 DevOps engineers bridge the gap between development and operations teams. Their main job is building automated processes for continuous integration and continuous delivery (CI/CD). This article walks through what a DevOps engineer does day to day, and the responsibilities and challenges that come with it.
 
 ### 1. Pipeline Management
@@ -50,11 +49,8 @@ DevOps engineers have to keep learning. Organizations encourage time for self-de
 ### 10. Fostering a Culture of Continuous Improvement
 DevOps engineers push for CI/CD practices and for continuous improvement across the organization. By improving existing resources and processes, they aim to raise productivity and quality.
 
-&nbsp;
-
-## Conclusion:
+## Conclusion
 A DevOps engineer's day covers a lot of ground: keeping the CI/CD pipeline healthy, automating repetitive work, managing infrastructure and legacy systems, removing bottlenecks, and pushing for continuous improvement. Automation, collaboration and continuous learning are what let them ship good software quickly.
 
-&nbsp;
-#### Reference:
+### Reference
 - Medium : @AnnAfame

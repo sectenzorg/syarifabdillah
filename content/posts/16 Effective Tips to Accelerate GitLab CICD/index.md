@@ -16,7 +16,6 @@ Slow pipelines slow down every change you ship. This post covers general pipelin
 
 I assume you already know the GitLab CI basics. The tips are grouped into CI YAML, project configuration, and runner configuration.
 
-&nbsp;
 
 ## CI YAML Optimizations
 
@@ -141,7 +140,6 @@ test:
 
 The test job retries up to two times on a runner system failure or a stuck/timeout failure.
 
-&nbsp;
 
 ## Project Configuration Optimizations
 
@@ -154,7 +152,6 @@ Use fast-forward merges to bring changes from one branch into another without re
 ### 12. Establish Push Rules
 Use push rules to control when pipelines are created, so they run only when needed. This takes load off your runners.
 
-&nbsp;
 
 ## Runner Configuration Optimizations
 
@@ -208,13 +205,12 @@ runners:
 
 A limit on concurrent jobs spreads the load across your runners so no single runner is overloaded.
 
-&nbsp;
 
 ## Conclusion
 Shorter pipelines mean faster feedback on every change. Parallel jobs, small images, good caching, and targeted rules usually give the biggest gains.
 
 Don't trade away readability for speed, though. A pipeline that is fast but hard to follow is hard to maintain, so keep the configuration as simple as you can.
 
-#### References
+### References
 - GitLab CI/CD Documentation: [GitLab CI/CD](https://docs.gitlab.com/ee/ci/)
 - Docker Official Documentation: [Docker Documentation](https://docs.docker.com/)

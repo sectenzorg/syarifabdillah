@@ -12,15 +12,13 @@ tags:
     - Monitoring Tools
     - Theory
 ---
-> Specification : Time Series, Monitoring Tools
 
 ![ts-theory](./images/ts.png)
 
-## Introduction:
+## Introduction
 Time-series analysis is how we track trends, anomalies and performance metrics of systems and applications over time. This article covers why time-series monitoring matters, where it is used, and then compares two common tools for it: Prometheus and Graphite.
 
 ---
-&nbsp;
 ### Time-series Monitoring: Importance and Applications
 Time-series monitoring means continuously collecting and analyzing sequential data to spot the patterns, deviations and trends that tell you whether a system or application is healthy. It goes beyond catching an error at a single point in time: with the history available, you can trace where a problem started and how it spread to other processes.
 
@@ -51,13 +49,10 @@ Prometheus is widely used for Kubernetes monitoring and observability through th
 
 Graphite is used by major companies like Pinterest, Airbnb, and Shopify for monitoring various metrics across their infrastructure, applications, and user experiences.
 
-&nbsp;
-
-## Conclusion:
+## Conclusion
 The choice between Prometheus and Graphite depends on what your organization needs. Prometheus has richer querying, built-in alerting and native integration with cloud-native tools, which suits dynamic environments. Graphite is simpler and more flexible about storage, which suits teams with narrower needs or an existing Graphite deployment.
 
 In short: pick Prometheus for full monitoring with shorter-term data retention, and Graphite when you mainly need metric storage and graphing.
 
-&nbsp;
-#### Reference:
+### Reference
 - atatus : https://www.atatus.com/blog/prometheus-vs-graphite/

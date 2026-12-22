@@ -13,11 +13,10 @@ tags:
     - Microservices
     - Theory
 ---
-> Specification : Docker, Microservices, Logging, Cloud Computing
 
 ![docker-theory](./images/docker.png)
 
-## Introduction:
+## Introduction
 Good logging is how you find out what your containers are doing in production. This article covers seven Docker logging practices, from where containers write logs to how long you keep them, that make it easier to track, troubleshoot, and tune your applications.
 
 ### 1. Configure Logging to the Standard Output Stream
@@ -48,11 +47,8 @@ Monitor logs regularly so you catch and fix issues quickly. Automated tools like
 
 Keep logs long enough for compliance, auditing, and troubleshooting. Retained logs let you look back at past incidents and spot trends. Set the retention period based on your organization's requirements and check compliance rules with your legal advisors.
 
-&nbsp;
-
-## Conclusion:
+## Conclusion
 Log to standard output, cap log size, rotate logs, centralize them, tag messages, monitor them, and keep them as long as compliance requires. Together these practices keep disk usage under control, make troubleshooting faster, and improve the security of your Docker environment.
 
-&nbsp;
-#### Reference:
+### Reference
 - semaphore : https://semaphoreci.com/blog/docker-logging-best-practices

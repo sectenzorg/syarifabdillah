@@ -10,8 +10,8 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 
 - **Design:** white and blue palette (`#1d4ed8` light, `#388bfd` dark), WCAG AA color contrast, self-hosted Inter and Fira Code variable fonts (no third-party requests).
 - **Dark/light mode without flash:** follows the visitor's system preference until they pick a theme; the choice is applied before first paint.
-- **Home page:** intro, calls to action and the latest articles.
-- **Documentation search:** press `/` to focus; instant client-side search over titles, tags and summaries, with topic filters (configured in `params.docFilters`) and `?q=` deep links (e.g. `/posts/?q=kubernetes`).
+- **Home page:** hero with key facts (`params.homeStats`), topic cards that open a filtered documentation list (`params.homeFocus`) and the latest articles as cards.
+- **Documentation search:** press `/` to focus; instant client-side search over titles, tags and summaries, with topic filters (configured in `params.docFilters`) and deep links: `/posts/?q=kubernetes` for a search, `/posts/?topic=Kubernetes` for a topic filter.
 - **Articles:** breadcrumbs, table of contents, copy-code buttons, heading anchor links, share bar, author box, tags, related articles and previous/next navigation.
 - **Optimized images:** post images are served as responsive, lazy-loaded WebP (`srcset`, explicit `width`/`height`) by a Markdown render hook.
 - **SEO:** canonical URLs, Open Graph and Twitter cards with per-article preview images, JSON-LD (`Person`, `WebSite`, `TechArticle`, `BreadcrumbList`), sitemap, `robots.txt`, RSS with full content and `llms.txt`. Tag pages with a single article are `noindex` and left out of the sitemap.

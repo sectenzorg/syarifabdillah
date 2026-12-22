@@ -10,11 +10,10 @@ tags:
     - GraphQL
     - Theory
 ---
-> Specification : API Development, REST, GraphQL, gRPC
 
 ![api-theory](./images/api.png)
 
-## Introduction:
+## Introduction
 REST, GraphQL, and gRPC are three popular ways to build an API, and each makes different tradeoffs. This post compares them on performance, pros and cons, and use cases, to help you pick one for your project.
 
 - **REST: Representational State Transfer**
@@ -27,9 +26,8 @@ GraphQL is a query language for APIs developed by Facebook. The client describes
 gRPC is a high-performance RPC framework from Google that serializes structured data with Protocol Buffers. It uses HTTP/2 for transport, which makes it fast. Its core principles are Protocol Buffers serialization, strongly-typed contracts, bi-directional streaming, and support for many languages.
 
 ---
-&nbsp;
 
-## Pros and Cons of REST, GraphQL, and gRPC:
+## Pros and Cons of REST, GraphQL, and gRPC
 ### **- REST**
 **Pros:**
 - Easy to learn and widely used
@@ -40,8 +38,6 @@ gRPC is a high-performance RPC framework from Google that serializes structured 
 - Slower performance for large data sets
 - Lack of a clear understanding of data requirements
 
-&nbsp;
-
 ### **- GraphQL**
 **Pros:**
 - Flexible and efficient for complex data requirements
@@ -51,8 +47,6 @@ gRPC is a high-performance RPC framework from Google that serializes structured 
 **Cons:**
 - More complex than REST with a learning curve
 - Limited community support compared to REST
-
-&nbsp;
 
 ### **- gRPC**
 **Pros:**
@@ -66,17 +60,14 @@ gRPC is a high-performance RPC framework from Google that serializes structured 
 - Not as widely used as REST and GraphQL
 
 ---
-&nbsp;
 
-## Use Cases for REST, GraphQL, and gRPC:
+## Use Cases for REST, GraphQL, and gRPC
 ### **- REST**
 - Simple CRUD operations
 - Large data sets with infrequent updates
 - Web applications requiring caching
 
 **Famous Uses: Twitter API, GitHub API, Stripe API**
-
-&nbsp;
 
 ### **- GraphQL**
 - Complex data requirements
@@ -85,8 +76,6 @@ gRPC is a high-performance RPC framework from Google that serializes structured 
 
 **Famous Uses: Facebook API, Shopify API, GitHub API v4**
 
-&nbsp;
-
 ### **- gRPC**
 - High-performance applications
 - Microservices architecture
@@ -94,11 +83,8 @@ gRPC is a high-performance RPC framework from Google that serializes structured 
 
 **Famous Uses: Google APIs, Netflix APIs, Cisco APIs**
 
-&nbsp;
-
-## Conclusion:
+## Conclusion
 There is no single best choice. REST is the simple, well-supported default for CRUD and cacheable web APIs. GraphQL fits clients with complex or bandwidth-sensitive data needs. gRPC fits high-performance service-to-service calls, such as inside a microservices architecture. Weigh data transfer, performance, flexibility, and your project's own requirements before deciding.
 
-&nbsp;
-#### Reference:
+### Reference
 - Design Gurus : https://www.designgurus.io/blog/REST-GraphQL-gRPC-system-design

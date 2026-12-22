@@ -15,21 +15,18 @@ tags:
     - Cloud Computing
     - Bare Metal
 ---
-> Specification : Kubernetes, Microservices, Cloud Computing
 
 ![k8s-theory](./images/bare-metal-k8s.png)
 
-## Introduction:
+## Introduction
 Most Kubernetes clusters run on virtual machines, so running Kubernetes on bare metal may seem unusual. There are good reasons to do it, though. This post covers the benefits and drawbacks of using bare-metal servers as Kubernetes control plane and worker nodes, when that makes sense, and when virtual machines are the better fit.
 
-### Section 1: What Is Kubernetes on Bare Metal?
+### What Is Kubernetes on Bare Metal?
 - Definition of bare-metal Kubernetes
 - Contrasting it with virtual machine-based nodes
 - The elimination of virtualization in bare-metal Kubernetes
 
-&nbsp;
-
-### Section 2: Benefits of Bare-Metal Kubernetes
+### Benefits of Bare-Metal Kubernetes
 1. Performance
 - Exploring how bare-metal Kubernetes improves workload performance
 - Resource allocation advantages due to the absence of hypervisors and guest operating systems
@@ -42,9 +39,7 @@ Most Kubernetes clusters run on virtual machines, so running Kubernetes on bare 
 - Simplified administration and management with a reduced number of nodes
 - Lower provisioning, monitoring, and security risks associated with bare-metal Kubernetes
 
-&nbsp;
-
-### Section 3: Why Not to Run Kubernetes on Bare Metal
+### Why Not to Run Kubernetes on Bare Metal
 1. Resilience
 - Enhanced cluster resilience with virtual machines in case of single-node failures
 - Potential impact of bare-metal server failures on overall cluster health
@@ -61,12 +56,8 @@ Most Kubernetes clusters run on virtual machines, so running Kubernetes on bare 
 - Challenges in achieving consistent configurations with bare-metal servers
 - Simplified provisioning and uniform settings with VM-based nodes
 
-
-&nbsp;
-
-## Conclusion:
+## Conclusion
 Bare-metal Kubernetes makes sense when performance matters most, when you want fewer nodes to manage, or when workloads need direct GPU access. For most other cases, virtual machines give more flexibility and resilience.
 
-&nbsp;
-#### Reference:
+### Reference
 - ITProToday : https://www.itprotoday.com/hybrid-cloud-and-multicloud/pros-and-cons-kubernetes-bare-metal
