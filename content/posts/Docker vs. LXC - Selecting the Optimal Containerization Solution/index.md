@@ -40,18 +40,18 @@ Docker is an open-source platform for building, deploying and managing container
 &nbsp;
 
 ### Understanding LXC
-LXC, or Linux Containers, is another container technology that creates isolated environments on Linux systems. Unlike Docker, which primarily relies on the host kernel, LXC operates at the kernel level, which gives it different features and use cases.
+LXC, or Linux Containers, is another container technology that creates isolated environments on Linux systems. Docker usually runs one application per container. LXC runs system containers: each one holds a full Linux distribution with its own init system and services, which gives it different features and use cases.
 
-LXC uses Linux kernel features such as namespaces and cgroups to build containers that hold a complete Linux environment, with their own user space and potentially a separate kernel. Important features of LXC include:
+LXC uses Linux kernel features such as namespaces and cgroups to build containers that hold a complete Linux environment, with their own user space. Like Docker containers, LXC containers share the host kernel. Important features of LXC include:
 
 - **Flexibility**: LXC gives fine-grained control over the container environment, including resource allocation, networking and root filesystem configuration.
-- **Security**: LXC can reach higher isolation by using separate kernels, which suits security-sensitive applications.
+- **Security**: LXC supports unprivileged containers, where root inside the container maps to an unprivileged user on the host, along with AppArmor, SELinux and seccomp profiles.
 - **Resource Management**: LXC lets you set exact resource limits for each container.
 
 ### Benefits of LXC
 1. **Support for Legacy Applications**: LXC can isolate and run legacy applications that need specific system configurations.
 2. **Optimized for High-Performance Computing**: LXC's control and isolation make it a good fit for high-performance computing workloads.
-3. **Security-Focused Deployments**: Because it can run containers with separate kernels, LXC suits environments that need maximum isolation.
+3. **Security-Focused Deployments**: Unprivileged LXC containers suit hosts where container root must not be host root. Workloads that need their own kernel still need a virtual machine.
 
 &nbsp;
 
@@ -60,11 +60,11 @@ The choice between Docker and LXC usually comes down to whether you value speed 
 
 #### Resource Usage and Efficiency
 - **Docker**: Because they share the host kernel, Docker containers usually start faster and use fewer resources, which suits rapid deployments and scaling.
-- **LXC**: LXC can use more resources when it runs separate kernels, but it gives fine-grained control over resource allocation, which helps some workloads.
+- **LXC**: Each LXC container runs a full OS user space (init and system services), so it uses more memory than a single-process Docker container, but it gives fine-grained control over resource allocation, which helps some workloads.
 
 #### Speed
 - **Docker**: Docker containers are lightweight and usually start faster, which suits frequent deployments.
-- **LXC**: LXC containers may take longer to boot, especially with separate kernels, which hurts when you need quick restarts.
+- **LXC**: LXC containers boot a full init system, so they take longer to start than a single-process Docker container, which hurts when you need quick restarts.
 
 &nbsp;
 
@@ -93,8 +93,8 @@ How easy each tool is to use has a large effect on adoption and day-to-day opera
 Isolation and security work differently in the two tools.
 
 #### Isolation Mechanisms
-- **Docker**: Employs namespaces and cgroups for isolation, sharing the host kernel, which could pose risks if the host kernel is compromised.
-- **LXC**: Provides additional isolation by using separate kernels, creating a stronger barrier between the containers and the host system.
+- **Docker**: Uses namespaces and cgroups and shares the host kernel, so a kernel vulnerability can affect every container. By default, root in a container is root on the host unless rootless mode or user namespace remapping is enabled.
+- **LXC**: Uses the same kernel features and also shares the host kernel, so kernel vulnerabilities affect it the same way. Its unprivileged containers map container root to an unprivileged host user, which limits the damage of a container escape. For a separate kernel per workload, use a VM or a VM-based runtime such as Kata Containers.
 
 #### Security Vulnerabilities and Concerns
 - **Docker**: Its popularity makes it a bigger target for attackers, and security misconfigurations can lead to vulnerabilities.
@@ -120,7 +120,7 @@ The ecosystem and community around each tool affect how easy it is to use in pra
 &nbsp;
 
 ### Conclusion
-Docker and LXC each have strengths and weaknesses. Docker is easier to use, portable and fast, which suits rapid deployments and microservices. LXC gives more control and isolation, which makes it the better choice for legacy applications, high-performance computing, and environments with strict security requirements. Pick Docker if you need fast scaling, and LXC if you need detailed control over the container environment.
+Docker and LXC each have strengths and weaknesses. Docker is easier to use, portable and fast, which suits rapid deployments and microservices. LXC gives full system containers and finer control, which makes it the better choice for legacy applications that expect a complete OS, high-performance computing, and hosts that require unprivileged containers. Pick Docker if you need fast scaling, and LXC if you need detailed control over the container environment.
 
 #### References
 - Docker Official Documentation: [Docker Docs](https://docs.docker.com/)
