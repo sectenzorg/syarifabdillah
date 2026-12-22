@@ -14,6 +14,15 @@
 }
 
 @font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;
+  /* Preloaded; "optional" avoids a layout shift when headings reflow on a late swap. */
+  font-display: optional;
+  src: url("/fonts/space-grotesk-latin-var.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "Fira Code";
   font-style: normal;
   font-weight: 400 600;
@@ -24,6 +33,7 @@
 :root {
   --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-code: 'Fira Code', Consolas, Monaco, monospace;
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --color-bg: #ffffff;
   --color-surface: #f8fafc;
@@ -2175,4 +2185,39 @@ time,
   .row__title {
     font-size: 1.05rem;
   }
+}
+
+
+/* ==========================================================================
+   Headings: Space Grotesk
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4,
+.index-title,
+.post-title,
+.section-title,
+.row__title,
+.focus-name,
+.related-title,
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+}
+
+.index-title,
+.post-title {
+  letter-spacing: -0.035em !important;
+}
+
+.row__title {
+  font-size: 1.18rem;
+  letter-spacing: -0.015em;
+}
+
+.focus-name {
+  font-size: 1.08rem;
 }
