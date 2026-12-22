@@ -4,9 +4,7 @@
             {{- if $isPost }}
                 {{ partial "breadcrumbs.html" . }}
             {{- end }}
-            <h1 class="post-title">
-                <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
-            </h1>
+            <h1 class="post-title">{{ .Title | markdownify }}</h1>
 
             {{- if and $isPost (not .Params.hideMeta) }}
                 {{ partial "post-meta.html" . }}
@@ -36,7 +34,6 @@
         </article>
 
         {{- if $isPost }}
-            <hr />
             {{ partial "post-tags.html" . }}
             {{ partial "related-posts.html" . }}
             {{ partial "post-nav.html" . }}

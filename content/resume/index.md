@@ -26,13 +26,11 @@ description: "Resume of Syarip Muhammad Abdillah - Lead System Engineer speciali
 </p>
 
 ---
-&nbsp;
 
 ## Professional Profile
 
 Lead System Engineer specializing in infrastructure and platform engineering, with 6+ years of experience supporting mission-critical banking, payment, and enterprise production environments. Strong background in Kubernetes, Linux, CI/CD, Harbor, observability, DevSecOps, hybrid cloud, high availability, incident response, and infrastructure automation. Experienced in improving infrastructure reliability, operating cloud-native platforms, strengthening secure operations, and driving continuous improvement across production services. Contributed to a national-scale platform from initial setup to production-ready operations and supported successful scale testing for 1,000,000 users through Kubernetes, GitLab CI/CD, Harbor, monitoring, log management, and DevSecOps controls.
 
-&nbsp;
 
 ## Key Achievements
 
@@ -43,7 +41,6 @@ Lead System Engineer specializing in infrastructure and platform engineering, wi
 - **High Availability & Reliability:** Improved production reliability through high availability patterns using HAProxy, NGINX, Traefik, Kong API Gateway, DMZ architecture, WAF, and structured operational coordination.
 - **Enterprise Support:** Supported banking, payment, AML, EDC, SOC, and customer-facing platforms across cloud, on-premise, VM, bare-metal, and hybrid infrastructure environments.
 
-&nbsp;
 
 ## Core Skills
 

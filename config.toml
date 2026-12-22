@@ -88,10 +88,10 @@ disableAliases = true
 
   # <title> of the home page; keep it under ~60 characters so search results do not truncate it.
   homeTitle = "Syarip Muhammad Abdillah | Lead System Engineer, DevOps & SRE"
-  homeKicker = "Lead System Engineer · DevOps / SRE"
-  homeSubtitle = "Infrastructure and platform engineering for banking, payment and enterprise production."
-  homeIntro = "I build and run Kubernetes platforms, observability stacks and CI/CD pipelines. The documentation section collects my notes on these topics."
-  homeRecentPosts = 4
+  homeKicker = "Lead System Engineer · Jakarta, Indonesia"
+  homeIntro = "I run production infrastructure for banking, payment and enterprise systems: Kubernetes platforms, observability and CI/CD."
+  contactEmail = "abdillahsyarip@gmail.com"
+  homeRecentPosts = 5
 
   # Directory name of your blog content (default is `content/posts`)
   contentTypeName = "posts"
@@ -131,14 +131,14 @@ disableAliases = true
 
   # Home page: facts under the hero (value "articles" is replaced by the article count) and topic cards.
   [[params.homeStats]]
-    label = "Experience"
-    value = "6+ years"
+    value = "6+"
+    label = "years running production infrastructure"
   [[params.homeStats]]
-    label = "Industries"
-    value = "Banking, payment, enterprise"
-  [[params.homeStats]]
-    label = "Articles"
     value = "articles"
+    label = "articles on infrastructure and delivery"
+  [[params.homeStats]]
+    value = "3"
+    label = "sectors: banking, payment and enterprise"
 
   [[params.homeFocus]]
     name = "Kubernetes"
@@ -191,7 +191,7 @@ disableAliases = true
     keywords = ["security", "dast", "sla", "slo", "load testing", "reliability"]
 
   [params.logo]
-    logoText = "> $ cd ~"
+    logoText = "Syarip Abdillah"
     logoHomeLink = "/"
 
   # Social icons
