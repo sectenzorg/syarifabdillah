@@ -85,7 +85,7 @@
     btn.addEventListener("click", function () {
       var code = pre.querySelector("code") || pre;
       copyText(code.innerText).then(
-        function () { flash(btn, btn, "Copied", "Copy"); },
+        function () { flash(btn, btn, "Copied!", "Copy"); },
         function () { flash(btn, btn, "Failed", "Copy"); }
       );
     });
@@ -114,7 +114,7 @@
     var original = label.textContent;
     btn.addEventListener("click", function () {
       copyText(btn.getAttribute("data-url") || location.href).then(
-        function () { flash(btn, label, "Copied", original); },
+        function () { flash(btn, label, "Copied!", original); },
         function () { flash(btn, label, "Failed", original); }
       );
     });
