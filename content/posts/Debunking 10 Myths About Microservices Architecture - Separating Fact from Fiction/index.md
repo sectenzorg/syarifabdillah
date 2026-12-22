@@ -2,6 +2,7 @@
 title: 'Debunking 10 Myths About Microservices Architecture: Separating Fact from Fiction'
 description: "Ten common misconceptions about microservices, from \"they suit every project\" to \"they cut costs\", and what actually holds in practice."
 date: 2023-06-15
+lastmod: 2026-12-22
 slug: debunking-10-myths-about-microservices-architecture-separating-fact-from-fiction
 aliases:
     - /posts/debunking-10-myths-about-microservices-architecture---separating-fact-from-fiction/

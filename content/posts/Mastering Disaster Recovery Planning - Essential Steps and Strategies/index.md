@@ -2,6 +2,7 @@
 title: 'Mastering Disaster Recovery Planning: Essential Steps and Strategies'
 description: "How to build a disaster recovery plan: risk assessment, recovery procedures, backups, communication, testing, application inventory and tiering."
 date: '2024-10-03'
+lastmod: 2026-12-22
 slug: mastering-disaster-recovery-planning-essential-steps-and-strategies
 aliases:
     - /posts/mastering-disaster-recovery-planning---essential-steps-and-strategies/

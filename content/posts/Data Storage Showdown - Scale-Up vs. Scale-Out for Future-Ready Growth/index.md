@@ -2,6 +2,7 @@
 title: 'Data Storage Showdown: Scale-Up vs. Scale-Out for Future-Ready Growth'
 description: "Scale-up and scale-out storage compared: how each works, advantages, drawbacks, and how to choose based on workload, budget and growth."
 date: '2024-10-03'
+lastmod: 2026-12-22
 slug: data-storage-showdown-scale-up-vs-scale-out-for-future-ready-growth
 aliases:
     - /posts/data-storage-showdown---scale-up-vs.-scale-out-for-future-ready-growth/

@@ -12,11 +12,19 @@
 {{- else -}}
   {{- $description = printf "%s by %s." .Title .Site.Params.author.name -}}
 {{- end -}}
-{{- $title := cond .IsHome (printf "%s — %s" .Site.Title .Site.Params.homeSubtitle) (printf "%s :: %s" .Title .Site.Title) -}}
+{{- $title := cond .IsHome (.Site.Params.homeTitle | default .Site.Title) (printf "%s | %s" .Title .Site.Title) -}}
+{{- /* Thin pages (404, tags with a single article) stay out of the index but keep link equity. */ -}}
+{{- $noindex := or (eq .Kind "404") (and (eq .Kind "term") (lt (len .Pages) 2)) -}}
 {{- $ogImage := partial "og-image.html" . -}}
 <meta name="author" content="{{ .Params.author | default .Site.Params.author.name | default .Site.Title }}">
 <meta name="description" content="{{ $description }}">
-<meta name="robots" content="{{ if eq .Kind "404" }}noindex, follow{{ else }}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{{ end }}">
+<meta name="robots" content="{{ if $noindex }}noindex, follow{{ else }}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{{ end }}">
+{{- with .Site.Params.verification.google }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+{{- with .Site.Params.verification.bing }}
+<meta name="msvalidate.01" content="{{ . }}">
+{{- end }}
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{{ .Permalink }}">
 <title>{{ $title }}</title>
@@ -60,12 +68,8 @@
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
 {{- end }}
 
-<!-- Fonts (non-render-blocking) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{- $fonts := "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" }}
-<link rel="stylesheet" href="{{ $fonts }}" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="{{ $fonts }}"></noscript>
+<!-- Fonts: self-hosted variable fonts (latin subset); Inter is used above the fold, so preload it. -->
+<link rel="preload" href="{{ "fonts/inter-latin-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
 <!-- Styles: inlined to avoid a render-blocking request -->
 {{- $theme := resources.Get "scss/main.scss" | toCSS (dict "outputStyle" "compressed") }}

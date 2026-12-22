@@ -1,6 +1,7 @@
 ---
 title: '6 Essential Tips for Enhancing Communication and Collaboration within Development Teams'
 date: 2023-06-23
+lastmod: 2026-12-22
 weight: 9
 description: "Six habits that improve communication in development teams: shorter meetings, open questions, better estimates, remote agile practices and better code reviews."
 tags:

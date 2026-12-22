@@ -1,6 +1,7 @@
 ---
 title: 'Kubernetes on Bare Metal: Pros, Cons, and Choosing Right'
 date: 2023-06-17
+lastmod: 2026-12-22
 slug: kubernetes-on-bare-metal-pros-cons-and-choosing-right
 aliases:
     - /posts/kubernetes-on-bare-metal---pros-cons-and-choosing-right/

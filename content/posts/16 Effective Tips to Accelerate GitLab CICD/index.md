@@ -2,6 +2,7 @@
 title: '16 Effective Tips to Accelerate GitLab CI/CD'
 description: "Sixteen ways to speed up GitLab CI/CD: parallel jobs, smaller images, better caching, targeted rules, interruptible pipelines and project settings."
 date: '2024-10-02'
+lastmod: 2026-12-22
 weight: 28
 tags:
     - GitLab CI

@@ -2,6 +2,7 @@
 title: 'Unleashing Business Potential with Cloud Computing'
 description: "An introduction to cloud computing: what it is, its history, its main characteristics and the benefits for businesses."
 date: 2023-06-19
+lastmod: 2026-12-22
 weight: 5
 tags:
     - Cloud Computing

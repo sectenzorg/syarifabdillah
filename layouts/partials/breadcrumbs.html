@@ -1,0 +1,10 @@
+{{- /* Visible breadcrumb trail; mirrors the BreadcrumbList in structured-data.html. */ -}}
+{{- if and .IsPage .Parent (not .Parent.IsHome) }}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+        <li><a href="{{ "" | relURL }}">Home</a></li>
+        <li><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></li>
+        <li><span aria-current="page">{{ .Title }}</span></li>
+    </ol>
+</nav>
+{{- end }}

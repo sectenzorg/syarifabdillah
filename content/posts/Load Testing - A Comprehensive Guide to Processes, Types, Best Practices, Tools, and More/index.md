@@ -2,6 +2,7 @@
 title: 'Load Testing: A Comprehensive Guide to Processes, Types, Best Practices, Tools, and More'
 description: "Load testing explained: architecture, process, types, best practices, how to pick a tool, recommended tools and how it differs from stress testing."
 date: 2023-07-11
+lastmod: 2026-12-22
 slug: load-testing-a-comprehensive-guide-to-processes-types-best-practices-tools-and-more
 aliases:
     - /posts/load-testing---a-comprehensive-guide-to-processes-types-best-practices-tools-and-more/

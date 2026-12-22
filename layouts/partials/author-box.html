@@ -1,0 +1,10 @@
+{{- with .Site.Params.author }}
+<aside class="author-box" aria-label="About the author">
+    <p class="author-box__name">Written by <a href="{{ "about/" | relURL }}" rel="author">{{ .name }}</a></p>
+    <p class="author-box__bio">{{ .bio }}</p>
+    <p class="author-box__links">
+        <a href="{{ "resume/" | relURL }}">Resume</a>
+        {{- range .profiles }} · <a href="{{ .url }}" target="_blank" rel="noopener me">{{ .name }}</a>{{ end }}
+    </p>
+</aside>
+{{- end }}

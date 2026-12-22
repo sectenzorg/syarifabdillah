@@ -2,6 +2,7 @@
 title: 'Comparing Docker and Podman: Key Considerations in Containerization'
 description: "Docker and Podman compared: architecture, rootless containers, performance, resource use, startup time, ecosystem and when to choose each."
 date: 2024-10-01
+lastmod: 2026-12-22
 slug: comparing-docker-and-podman-key-considerations-in-containerization
 aliases:
     - /posts/comparing-docker-and-podman---key-considerations-in-containerization/

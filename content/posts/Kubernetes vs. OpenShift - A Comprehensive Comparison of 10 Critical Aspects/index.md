@@ -2,6 +2,7 @@
 title: 'Kubernetes vs. OpenShift: A Comprehensive Comparison of 10 Critical Aspects'
 description: "Kubernetes and Red Hat OpenShift compared: core features, deployment and management, scalability, security, ecosystem and typical use cases."
 date: 2024-10-02
+lastmod: 2026-12-22
 slug: kubernetes-vs-openshift-a-comprehensive-comparison-of-10-critical-aspects
 aliases:
     - /posts/kubernetes-vs.-openshift---a-comprehensive-comparison-of-10-critical-aspects/
