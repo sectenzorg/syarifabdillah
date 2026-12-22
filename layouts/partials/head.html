@@ -70,6 +70,7 @@
 
 <!-- Fonts: self-hosted variable fonts (latin subset); Inter is used above the fold, so preload it. -->
 <link rel="preload" href="{{ "fonts/inter-latin-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/space-grotesk-latin-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
 <!-- Styles: inlined to avoid a render-blocking request -->
 {{- $theme := resources.Get "scss/main.scss" | toCSS (dict "outputStyle" "compressed") }}
