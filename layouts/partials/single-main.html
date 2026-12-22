@@ -1,5 +1,5 @@
     {{- $isPost := eq .Section .Site.Params.contentTypeName -}}
-    <main class="post">
+    <main class="post{{ with .Params.pageClass }} page-{{ . }}{{ end }}">
         <article>
             {{- if $isPost }}
                 {{ partial "breadcrumbs.html" . }}

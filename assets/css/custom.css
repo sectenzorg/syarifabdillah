@@ -578,7 +578,7 @@ main,
 }
 
 /* Links */
-.post-content a:not(.cv-download-btn):not(.button):not(.tag a):not(.share-btn) {
+.post-content a:not(.cv-download-btn):not(.btn-secondary):not(.button):not(.tag a):not(.share-btn) {
   color: var(--color-accent) !important;
   text-decoration: underline !important;
   text-underline-offset: 3px !important;
@@ -586,7 +586,7 @@ main,
   transition: color 0.15s ease !important;
 }
 
-.post-content a:not(.cv-download-btn):not(.button):not(.tag a):not(.share-btn):hover {
+.post-content a:not(.cv-download-btn):not(.btn-secondary):not(.button):not(.tag a):not(.share-btn):hover {
   color: var(--color-accent-hover) !important;
 }
 
@@ -2515,4 +2515,246 @@ h4,
 
 .post .post-content {
   margin-top: 0 !important;
+}
+
+/* ==========================================================================
+   Resume and About
+   ========================================================================== */
+.resume-head {
+  margin: 8px 0 8px;
+  padding: 24px 26px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.post-content .resume-name {
+  margin: 0 !important;
+  color: var(--color-text-main);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.post-content .resume-role {
+  margin: 6px 0 0 !important;
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.post-content .resume-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 28px;
+  margin: 20px 0 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.post-content .resume-contact li {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.post-content .resume-contact li::before,
+.post-content .timeline li::before {
+  content: none !important;
+}
+
+.resume-contact span {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.post-content .resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0 !important;
+}
+
+.post-content .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-main) !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none !important;
+}
+
+.post-content .btn-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent) !important;
+}
+
+/* Bold item titles sit on their own line in achievements, skills and projects. */
+.page-resume :is(#key-achievements, #core-skills, #selected-project-experience) + ul > li > strong:first-child {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--color-text-main);
+}
+
+.page-resume :is(#key-achievements, #core-skills, #selected-project-experience) + ul > li {
+  margin: 0 0 14px !important;
+}
+
+/* Experience */
+.page-resume .post-content h3 {
+  margin-top: 1.8em !important;
+  margin-bottom: 0 !important;
+}
+
+.post-content .job-place {
+  margin: 2px 0 0 !important;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+.post-content .job-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin: 18px 0 6px !important;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border-subtle);
+}
+
+.post-content .job-place + .job-role {
+  padding-top: 0;
+  border-top: 0;
+  margin-top: 12px !important;
+}
+
+.job-role strong {
+  color: var(--color-text-main);
+}
+
+.job-role span {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Certification lists in two columns */
+.page-resume .post-content h3 + ul {
+  columns: 2;
+  column-gap: 32px;
+}
+
+.page-resume .post-content h3 + ul li {
+  break-inside: avoid;
+}
+
+/* About */
+.post-content .about-lead {
+  margin-top: 0 !important;
+  color: var(--color-text-main);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.page-about .tech-chip {
+  padding: 6px 13px !important;
+  border-radius: 999px !important;
+  font-family: var(--font-main) !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  cursor: default;
+}
+
+.page-about .tech-chip:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.post-content .timeline {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.post-content .timeline li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
+  margin: 0 !important;
+  padding: 14px 0 !important;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.timeline__when {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.timeline__what {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.timeline__what strong {
+  display: block;
+  color: var(--color-text-main);
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  .resume-head {
+    padding: 20px;
+  }
+
+  .post-content .resume-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-resume .post-content h3 + ul {
+    columns: 1;
+  }
+
+  .post-content .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+@media print {
+  .resume-head {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .resume-actions {
+    display: none !important;
+  }
+}
+
+.post-content .about-lead {
+  margin-top: 20px !important;
+}
+
+.post-content a.btn-secondary,
+.post-content a.btn-secondary:hover {
+  text-decoration: none !important;
+}
+
+.post-content h2 + .timeline {
+  border-top: 0;
 }
