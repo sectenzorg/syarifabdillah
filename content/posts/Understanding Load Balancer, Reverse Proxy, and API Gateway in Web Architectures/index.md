@@ -1,5 +1,6 @@
 ---
 title: 'Understanding Load Balancer, Reverse Proxy, and API Gateway in Web Architectures'
+description: "The differences between a load balancer, a reverse proxy and an API gateway, what each is for, and how to choose between them."
 date: 2023-12-07
 weight: 20
 tags:

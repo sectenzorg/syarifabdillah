@@ -2,13 +2,13 @@
 
 > **Live Website:** [https://syarifabdillah.my.id](https://syarifabdillah.my.id)
 
-A minimalist, responsive engineering portfolio and technical blog built with [Hugo](https://gohugo.io/) for a Lead System Engineer / Platform & DevOps specialist.
+Personal site, resume and technical articles of Syarip Muhammad Abdillah, built with [Hugo](https://gohugo.io/).
 
 ---
 
-## ⚡ Features
+## Features
 
-- **Editorial design system:** high-contrast white and electric-blue palette (`#1d4ed8` / `#388bfd`), Inter and Fira Code typography.
+- **Design:** white and blue palette (`#1d4ed8` light, `#388bfd` dark), Inter and Fira Code fonts.
 - **Dark/light mode without flash:** follows the visitor's system preference until they pick a theme; the choice is applied before first paint.
 - **Home page:** intro, calls to action and the latest articles.
 - **Documentation search:** instant client-side search over titles, tags and summaries, with topic filters (configured in `params.docFilters`) and `?q=` deep links (e.g. `/posts/?q=kubernetes`).
@@ -17,11 +17,11 @@ A minimalist, responsive engineering portfolio and technical blog built with [Hu
 - **SEO:** canonical URLs, Open Graph and Twitter cards with per-article preview images, JSON-LD (`Person`, `WebSite`, `TechArticle`, `BreadcrumbList`), sitemap, `robots.txt` and RSS with full content.
 - **Security headers:** HSTS, CSP, Permissions-Policy and others via Netlify `_headers`.
 - **Accessibility:** skip link, keyboard-operable controls, visible focus styles, `prefers-reduced-motion` support.
-- **Print-friendly resume:** `@media print` rules for clean, ATS-friendly CV printing.
+- **Printable resume:** `@media print` rules hide navigation and other page chrome.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Static site generator:** Hugo Extended **v0.164.0** (same version locally, on Netlify and in CI)
 - **Theme base:** Hello Friend NG, vendored in `themes/` and customized through project-level overrides in `layouts/` and `assets/`
@@ -30,7 +30,7 @@ A minimalist, responsive engineering portfolio and technical blog built with [Hu
 
 ---
 
-## 📁 Project Layout
+## Project Layout
 
 | Path | Purpose |
 | --- | --- |
@@ -45,7 +45,7 @@ A minimalist, responsive engineering portfolio and technical blog built with [Hu
 
 ---
 
-## ✍️ Writing a New Article
+## Writing a New Article
 
 ```bash
 hugo new content "posts/My New Article/index.md"
@@ -57,7 +57,7 @@ If you rename an article's URL, add the old path under `aliases:` so it is redir
 
 ---
 
-## 🚀 Local Development
+## Local Development
 
 ```bash
 git clone https://github.com/sectenzorg/personal-website.git
@@ -67,7 +67,7 @@ hugo server -D
 
 Open [http://localhost:1313](http://localhost:1313).
 
-## 📦 Production Build
+## Production Build
 
 ```bash
 hugo --gc --minify
@@ -77,6 +77,6 @@ The site is generated in `public/`. Pull requests are built and link-checked by 
 
 ---
 
-## 📄 License
+## License
 
 Content © [Syarip Muhammad Abdillah](https://syarifabdillah.my.id). Theme based on Hello Friend NG.

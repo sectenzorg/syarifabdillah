@@ -1,5 +1,6 @@
 ---
 title: 'Messaging Brokers Compared: RabbitMQ vs. Kafka vs. ActiveMQ'
+description: "RabbitMQ, Apache Kafka and ActiveMQ compared on messaging model, throughput, durability, ordering and typical use cases."
 date: 2023-06-27
 slug: messaging-brokers-compared-rabbitmq-vs-kafka-vs-activemq
 aliases:

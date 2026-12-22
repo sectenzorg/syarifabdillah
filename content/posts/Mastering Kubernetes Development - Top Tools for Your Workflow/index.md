@@ -1,5 +1,6 @@
 ---
 title: 'Mastering Kubernetes Development: Top Tools for Your Workflow'
+description: "Tools for the inner development loop on Kubernetes: Skaffold, Tilt, Telepresence, Okteto, Docker Compose and Garden."
 date: 2024-05-19
 slug: mastering-kubernetes-development-top-tools-for-your-workflow
 aliases:

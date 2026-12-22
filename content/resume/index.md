@@ -45,7 +45,7 @@ Lead System Engineer specializing in infrastructure and platform engineering, wi
 
 &nbsp;
 
-## Core Skills & ATS Keywords
+## Core Skills
 
 - **Infrastructure & Platform Engineering:** Linux, Windows Server, Kubernetes, Docker, VMware, Proxmox, Nutanix, HPE SimpliVity, Bare Metal, HCI, Server Maintenance, Platform Operations, High Availability
 - **DevOps, CI/CD & Automation:** GitLab CI/CD, GitHub Actions, Harbor, Jenkins, Ansible, Bash, Git, Release Support, Pipeline Improvement, Infrastructure Automation, GitOps Exposure

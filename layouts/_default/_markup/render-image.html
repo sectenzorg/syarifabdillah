@@ -1,7 +1,9 @@
 {{- /* Responsive, lazy-loaded WebP images for page-bundle resources.
      Falls back to a plain <img> for remote or non-resource images. */ -}}
 {{- $src := .Destination | safeURL -}}
-{{- $alt := .PlainText | default .Page.Title -}}
+{{- /* Use the page title when the alt text is missing or just a file-name-like slug (e.g. "ms-theory"). */ -}}
+{{- $alt := .PlainText -}}
+{{- if or (not $alt) (not (strings.Contains $alt " ")) }}{{ $alt = .Page.Title }}{{ end -}}
 {{- $res := .Page.Resources.Get (strings.TrimPrefix "./" .Destination) -}}
 {{- $first := eq .Ordinal 0 -}}
 {{- if and $res (in (slice "image/png" "image/jpeg" "image/webp") $res.MediaType.Type) -}}

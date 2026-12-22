@@ -1,5 +1,6 @@
 ---
 title: 'Stream Processing Showdown: Kafka Streams vs. Apache Flink vs. Apache Storm'
+description: "Kafka Streams, Apache Flink and Apache Storm compared: processing model, state, latency, fault tolerance and when to use each."
 date: 2023-12-01
 slug: stream-processing-showdown-kafka-streams-vs-apache-flink-vs-apache-storm
 aliases:

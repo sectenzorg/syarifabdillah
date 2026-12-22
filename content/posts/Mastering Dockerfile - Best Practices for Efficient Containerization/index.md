@@ -1,5 +1,6 @@
 ---
 title: 'Mastering Dockerfile: Best Practices for Efficient Containerization'
+description: "Dockerfile practices with examples: small base images, fewer layers, build cache, step ordering, COPY over ADD, minimal packages and pinned tags."
 date: 2023-06-16
 slug: mastering-dockerfile-best-practices-for-efficient-containerization
 aliases:

@@ -5,7 +5,7 @@ slug: mastering-docker-logging-7-best-practices-for-effective-container-manageme
 aliases:
     - /posts/mastering-docker-logging---7-best-practices-for-effective-container-management/
 weight: 8
-description: Discover the top 7 best practices for Docker logging to optimize your container management and troubleshoot applications effectively. Learn how to configure Docker logging, limit log size, rotate logs, leverage centralized logging, tag log messages, monitor logs, and store logs for compliance and analysis.
+description: "Seven Docker logging practices: log to stdout, limit log size, rotate logs, centralize, tag messages, monitor logs and retain them for compliance."
 tags:
     - Docker
     - Logging

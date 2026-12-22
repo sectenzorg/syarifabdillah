@@ -11,7 +11,7 @@
         <div class="search-container" role="search">
             <label for="post-search-input" class="visually-hidden">Search articles</label>
             <input type="search" id="post-search-input" autocomplete="off"
-                   placeholder="🔍 Search articles by title, tag or topic (e.g. GitLab, Kubernetes, Docker)..." />
+                   placeholder="Search articles (e.g. GitLab, Kubernetes, Docker)" />
         </div>
 
         <div class="doc-tags-filter" role="group" aria-label="Filter by topic">
@@ -34,7 +34,7 @@
                             <a href="{{ .RelPermalink }}">
                                 <span class="post-title">{{ .Title }}</span>
                                 <span class="post-day">
-                                    <span class="post-reading-time">⚡ {{ .ReadingTime }}m</span>
+                                    <span class="post-reading-time">{{ .ReadingTime }} min</span>
                                     &nbsp;•&nbsp;
                                     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format ($.Site.Params.dateformShort | default "Jan 2") }}</time>
                                 </span>

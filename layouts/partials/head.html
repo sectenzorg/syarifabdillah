@@ -7,14 +7,16 @@
   {{- $description = .Site.Params.description -}}
 {{- else if .IsPage -}}
   {{- $description = .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
+{{- else if eq .Kind "term" -}}
+  {{- $description = printf "Articles tagged %s by %s." .Title .Site.Params.author.name -}}
 {{- else -}}
-  {{- $description = printf "%s on %s" .Title .Site.Title -}}
+  {{- $description = printf "%s by %s." .Title .Site.Params.author.name -}}
 {{- end -}}
 {{- $title := cond .IsHome (printf "%s — %s" .Site.Title .Site.Params.homeSubtitle) (printf "%s :: %s" .Title .Site.Title) -}}
 {{- $ogImage := partial "og-image.html" . -}}
 <meta name="author" content="{{ .Params.author | default .Site.Params.author.name | default .Site.Title }}">
 <meta name="description" content="{{ $description }}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="robots" content="{{ if eq .Kind "404" }}noindex, follow{{ else }}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{{ end }}">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{{ .Permalink }}">
 <title>{{ $title }}</title>

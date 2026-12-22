@@ -11,19 +11,19 @@ Hello, I'm **Syarip** (**Syarip Muhammad Abdillah**).
 I am a **Lead System Engineer** specializing in infrastructure and platform engineering with 6+ years of experience supporting mission-critical banking, payment, and enterprise production environments.
 
 <div class="tech-chips-wrapper">
-  <span class="tech-chip">⚡ Kubernetes</span>
-  <span class="tech-chip">🛠️ Grafana Alloy</span>
-  <span class="tech-chip">📊 Prometheus & Loki</span>
-  <span class="tech-chip">🚀 GitLab CI/CD</span>
-  <span class="tech-chip">🛡️ DevSecOps</span>
-  <span class="tech-chip">🐧 Linux & Bare Metal</span>
-  <span class="tech-chip">☁️ GCP & AWS</span>
+  <span class="tech-chip">Kubernetes</span>
+  <span class="tech-chip">Grafana Alloy</span>
+  <span class="tech-chip">Prometheus & Loki</span>
+  <span class="tech-chip">GitLab CI/CD</span>
+  <span class="tech-chip">DevSecOps</span>
+  <span class="tech-chip">Linux & Bare Metal</span>
+  <span class="tech-chip">GCP & AWS</span>
 </div>
 
-- 📧 **Email:** [abdillahsyarip@gmail.com](mailto:abdillahsyarip@gmail.com)
-- 📍 **Location:** Jakarta, Indonesia
-- 💼 **LinkedIn:** [linkedin.com/in/syarifabdillah](https://linkedin.com/in/syarifabdillah)
-- 🎖️ **Credly:** [credly.com/users/syarifabdillah](https://credly.com/users/syarifabdillah)
+- **Email:** [abdillahsyarip@gmail.com](mailto:abdillahsyarip@gmail.com)
+- **Location:** Jakarta, Indonesia
+- **LinkedIn:** [linkedin.com/in/syarifabdillah](https://linkedin.com/in/syarifabdillah)
+- **Credly:** [credly.com/users/syarifabdillah](https://credly.com/users/syarifabdillah)
 
 
 <p style="margin-top: 1.2em;">

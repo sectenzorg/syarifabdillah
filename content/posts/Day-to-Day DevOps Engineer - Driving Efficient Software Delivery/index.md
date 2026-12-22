@@ -1,5 +1,6 @@
 ---
 title: 'Day-to-Day DevOps Engineer: Driving Efficient Software Delivery'
+description: "What a DevOps engineer does day to day: pipelines, cross-team work, automation, infrastructure, legacy systems, bottlenecks, documentation and learning."
 date: 2023-07-24
 slug: day-to-day-devops-engineer-driving-efficient-software-delivery
 aliases:

@@ -1,5 +1,6 @@
 ---
 title: 'Dynamic Application Security Testing (DAST): Enhancing Application Security'
+description: "What DAST is, the types of DAST tools, popular open-source and commercial scanners, and practices for running them in a delivery pipeline."
 date: 2023-06-22
 slug: dynamic-application-security-testing-dast-enhancing-application-security
 aliases:

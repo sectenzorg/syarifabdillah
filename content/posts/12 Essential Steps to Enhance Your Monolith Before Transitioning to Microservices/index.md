@@ -1,5 +1,6 @@
 ---
 title: '12 Essential Steps to Enhance Your Monolith Before Transitioning to Microservices'
+description: "Twelve things to fix in a monolith before splitting it, from a migration plan, monorepo and shared CI to feature flags, modularization and data decoupling."
 date: 2023-06-23
 weight: 12
 tags:

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   MINIMALIST EDITORIAL TECH DESIGN SYSTEM
-   Ultra-Clean, High-Precision, Pure Blue & White, 100% Mobile/Desktop Responsive
-   Production-Grade Ready for syarifabdillah.my.id
+   Site styles for syarifabdillah.my.id
+   Overrides the hello-friend-ng theme. Colors are CSS variables below;
+   .dark-theme (on <body>) switches the palette.
    ========================================================================== */
 
 :root {
@@ -51,7 +51,7 @@
   --color-quote-border: #388bfd;
 }
 
-/* Reading Progress Bar (Pure Blue) */
+/* Reading progress bar */
 #reading-progress-bar {
   position: fixed;
   top: 0;
@@ -66,7 +66,7 @@
   box-shadow: 0 0 8px var(--color-accent-bg);
 }
 
-/* Back to Top Floating Action Button */
+/* Back-to-top button */
 #back-to-top {
   position: fixed;
   bottom: 16px;
@@ -101,7 +101,7 @@
   box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
 }
 
-/* ATS CV Download Button Styling */
+/* CV download button */
 .cv-download-btn {
   display: inline-flex !important;
   align-items: center !important;
@@ -133,7 +133,7 @@
   color: #0f172a !important;
 }
 
-/* Category Filter Chips for Documentation Page */
+/* Topic filter buttons on /posts/ */
 .doc-tags-filter {
   display: flex !important;
   align-items: center !important;
@@ -166,7 +166,7 @@
   border-color: var(--color-accent) !important;
 }
 
-/* Global Reset & Entrance Animation */
+/* Base */
 html {
   box-sizing: border-box;
   font-size: 16px;
@@ -193,7 +193,7 @@ body {
   overflow-x: hidden !important;
 }
 
-/* Entrance Fade In */
+/* Page fade-in */
 main,
 .content {
   animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -243,7 +243,7 @@ main,
   box-sizing: border-box !important;
 }
 
-/* Clean Solid Header (No Glassmorphism) */
+/* Header */
 .header {
   position: sticky !important;
   top: 0 !important;
@@ -266,7 +266,7 @@ main,
   gap: 12px !important;
 }
 
-/* LOGO TEXT: Black in Light Mode, White in Dark Mode */
+/* Logo text */
 .logo__text {
   font-family: var(--font-code) !important;
   font-weight: 600 !important;
@@ -279,7 +279,7 @@ main,
   color: #f8fafc !important;
 }
 
-/* BLINKING PURE BLUE TERMINAL CURSOR */
+/* Blinking logo cursor */
 .logo__cursor {
   display: inline-block;
   width: 8px;
@@ -303,7 +303,7 @@ main,
   }
 }
 
-/* Clean Navigation (No Glassmorphism / No Floating Card Box) */
+/* Navigation */
 .menu {
   background: transparent !important;
   border: none !important;
@@ -341,7 +341,7 @@ main,
   background-color: var(--color-accent-bg) !important;
 }
 
-/* Status Indicator Dot (Pure Blue) */
+/* Status dot */
 .status-dot {
   display: inline-block;
   width: 8px;
@@ -468,7 +468,7 @@ main,
   font-size: 1.08rem !important;
 }
 
-/* Heading Anchor Links (Pure Blue) */
+/* Heading anchor links */
 .heading-anchor {
   opacity: 0;
   color: var(--color-accent) !important;
@@ -483,7 +483,7 @@ main,
   opacity: 1;
 }
 
-/* Table of Contents (TOC) Styling */
+/* Table of contents */
 .toc-container {
   margin: 1.2em 0 1.8em 0 !important;
   padding: 12px 16px !important;
@@ -545,7 +545,7 @@ main,
   color: var(--color-text-main) !important;
 }
 
-/* Links (Pure Blue) */
+/* Links */
 .post-content a:not(.cv-download-btn):not(.button):not(.tag a):not(.share-btn) {
   color: var(--color-accent) !important;
   text-decoration: underline !important;
@@ -593,7 +593,7 @@ a.cv-download-btn svg,
   fill: none !important;
 }
 
-/* Social Share Bar Styling (Inside Posts) */
+/* Share bar */
 .share-bar {
   margin: 2.5em 0 1.5em 0 !important;
   padding: 16px 20px !important;
@@ -646,7 +646,7 @@ a.cv-download-btn svg,
   transform: translateY(-1px) !important;
 }
 
-/* Code Snippets & Copy Code Button */
+/* Code blocks and copy button */
 .post-content code {
   font-family: var(--font-code) !important;
   font-size: 0.88em !important;
@@ -719,7 +719,7 @@ a.cv-download-btn svg,
   margin: 0 !important;
 }
 
-/* Documentation Instant Search */
+/* Article search */
 .search-container {
   margin-bottom: 24px !important;
   width: 100% !important;
@@ -779,7 +779,7 @@ a.cv-download-btn svg,
   display: block !important;
 }
 
-/* Posts List (Documentation) Styling with Glowing Blue Hover Accent */
+/* Article lists */
 .posts-group {
   margin-bottom: 2.2em !important;
 }
@@ -838,7 +838,7 @@ a.cv-download-btn svg,
   font-weight: 600;
 }
 
-/* Footer Styling (100% WCAG AAA Color Contrast Compliance) */
+/* Footer */
 .footer {
   flex: 0 0 auto !important;
   border-top: 1px solid var(--color-border) !important;
@@ -876,7 +876,7 @@ a.cv-download-btn svg,
   color: inherit !important;
 }
 
-/* Completely disable theme pseudo-element bullets to eliminate orphan dot */
+/* Remove the theme's separator dots between footer items */
 .footer__content>*::after,
 .footer__content span::after,
 .footer__content>*:not(:last-child)::after {
@@ -912,7 +912,7 @@ a.cv-download-btn svg,
 
 
 /* ==========================================================================
-   MINIMAL HOMEPAGE INDEX DESIGN SYSTEM (LEFT ALIGNED)
+   Home page header
    ========================================================================== */
 .index-content {
   display: flex !important;
@@ -957,7 +957,7 @@ a.cv-download-btn svg,
   margin-top: 4px !important;
 }
 
-/* Mobile Responsive Adjustments */
+/* Small screens */
 @media (max-width: 768px) {
   html {
     font-size: 15px;
@@ -1007,7 +1007,7 @@ a.cv-download-btn svg,
     gap: 6px !important;
   }
 
-  /* Mobile Dropdown Menu Left Alignment (Matching Screenshot) */
+  /* Mobile menu */
   .menu {
     background-color: var(--color-surface) !important;
     border: 1px solid var(--color-border) !important;
@@ -1105,7 +1105,7 @@ a.cv-download-btn svg,
 
 
 
-/* Clean ATS Resume Print Stylesheet */
+/* Print (used for the resume) */
 @media print {
   body {
     background: #ffffff !important;
@@ -1170,7 +1170,7 @@ a.cv-download-btn svg,
    Accessibility
    ========================================================================== */
 
-/* Header controls are real <button>s now: reset native button styling. */
+/* Header controls are <button>s: reset native button styling. */
 .theme-toggle,
 .menu-trigger {
   background: none;
@@ -1254,7 +1254,7 @@ summary:focus-visible,
 }
 
 /* ==========================================================================
-   Home page
+   Home page: intro, buttons, latest articles
    ========================================================================== */
 
 .index-intro {
@@ -1428,4 +1428,17 @@ summary:focus-visible,
   .menu-trigger {
     display: none !important;
   }
+}
+
+.terms-cloud {
+  margin: 1em 0 0 !important;
+  padding: 0 !important;
+}
+
+.terms-cloud li::before {
+  content: none !important;
+}
+
+.error-page ul {
+  padding-left: 1.2em;
 }

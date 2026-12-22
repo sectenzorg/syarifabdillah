@@ -1,5 +1,6 @@
 ---
 title: 'Optimize VM Performance with Grafana, Prometheus, and Node Exporter'
+description: "Step-by-step setup of Prometheus, Node Exporter and Grafana to collect and visualize Linux VM metrics such as CPU, memory, disk and network."
 date: 2023-06-15
 weight: 2
 tags:
