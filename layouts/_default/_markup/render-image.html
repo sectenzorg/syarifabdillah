@@ -21,9 +21,9 @@
   {{- if not $srcset }}{{ $srcset = slice (printf "%s %dw" $fallback.RelPermalink $fallback.Width) }}{{ end -}}
   <img src="{{ $fallback.RelPermalink }}"
        srcset="{{ delimit $srcset ", " }}"
-       sizes="(max-width: 860px) 100vw, 800px"
+       sizes="{{ if $first }}(max-width: 600px) 100vw, 560px{{ else }}(max-width: 860px) 100vw, 800px{{ end }}"
        width="{{ $fallback.Width }}" height="{{ $fallback.Height }}"
-       alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }}
+       alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $first }} class="post-lead-img"{{ end }}
        {{ if $first }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
 {{- else -}}
   <img src="{{ $src }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">

@@ -12,11 +12,10 @@ tags:
     - Scalable
     - Theory
 ---
-> Specification : Microservices, Architecture
 
 ![ms-theory](./images/ms.png)
 
-## Introduction:
+## Introduction
 There are five common ways to deploy microservices: plain processes, containers, managed container services, orchestrators like Kubernetes, and serverless functions. Which one fits depends mostly on how far your application needs to scale.
 
 ### Option 1: Single Machine, Multiple Processes
@@ -34,11 +33,8 @@ Orchestrators like Kubernetes or Nomad are built to manage containers at large s
 ### Option 5: Deploying Microservices as Serverless Functions
 Serverless platforms such as AWS Lambda and Google Cloud Functions run your code on demand in the cloud, so there are no servers to manage. Scaling is automatic and billing is pay-per-use. Serverless is handy for prototypes and scales almost without limit. The downsides are vendor lock-in, cold start delays, limited resources and runtimes, and billing that is hard to predict.
 
-&nbsp;
-
-## Conclusion:
+## Conclusion
 The right deployment method depends on application size, how much you need to scale, how much infrastructure you want to manage, and what your team knows. The options go from a single machine up to orchestrators and serverless. Many organizations mix them, running parts of the system on bare-metal servers, virtual machines, Kubernetes, and serverless functions. Pick the option that fits each part of the application rather than one for everything.
 
-&nbsp;
-#### Reference:
+### Reference
 - semaphore : https://semaphoreci.com/blog/deploy-microservices

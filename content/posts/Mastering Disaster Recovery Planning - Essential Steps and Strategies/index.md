@@ -18,8 +18,6 @@ tags:
 ## Introduction
 A disaster recovery plan (DRP) is a document that describes what to do during a disaster so the business can keep operating. Its main goal is to limit disruption and get back to normal quickly. This article covers the components of a DRP and the steps to write, test, and carry one out.
 
-&nbsp;
-
 ## What Is a Disaster Recovery Plan?
 
 A disaster recovery plan is a structured strategy that lists the actions to take when a disaster occurs. It keeps downtime short and lets business functions continue or resume as quickly as possible. The key elements of a DRP include:
@@ -27,8 +25,6 @@ A disaster recovery plan is a structured strategy that lists the actions to take
 - **Documented Procedures**: Detailed but flexible guidelines, because disasters rarely go as expected.
 - **Crisis Management**: The plan is built for major crises that disrupt business operations.
 - **Operational Continuity**: It focuses on keeping and restoring the business functions that matter most.
-
-&nbsp;
 
 ## Key Components of a Disaster Recovery Plan
 
@@ -52,8 +48,6 @@ Test the disaster recovery plan regularly so everyone knows their role and gaps 
 ### 6. Maintenance
 Maintain backups and recovery infrastructure so they are available when needed. Update the plan when the business or its technology changes.
 
-&nbsp;
-
 ## Creating a Disaster Recovery Plan
 
 Building a disaster recovery plan involves these steps:
@@ -73,8 +67,6 @@ Develop communication strategies and templates, usually owned by the communicati
 ### 5. Training
 Make sure all employees know the disaster recovery plan and their roles in it. Regular training sessions and drills keep that knowledge fresh.
 
-&nbsp;
-
 ## Testing and Maintaining the Disaster Recovery Plan
 
 A plan that is not tested and maintained will not work when needed. This work has four objectives:
@@ -90,8 +82,6 @@ Feed test findings back into the plan. Regular reviews keep it in line with the 
 
 ### 4. Involve the Business
 Include business partners in testing so they share accountability and the plan matches business objectives. Involving different departments covers parts of the business IT alone would miss.
-
-&nbsp;
 
 ## Implementing the Disaster Recovery Plan
 
@@ -112,13 +102,11 @@ Track the recovery process and adjust as needed so it stays on course and meets 
 ### 5. Review and Improve
 After recovery is complete, review what happened and what could be better. Use this post-mortem to refine the plan for future incidents.
 
-&nbsp;
-
 ## Conclusion
 
 Every organization needs a disaster recovery plan. Assess risks, inventory and tier your applications, document recovery steps and communication plans, train staff, and test and update the plan regularly. A plan maintained this way keeps downtime and losses low and lets the business keep running through unexpected disasters.
 
-#### References
+### References
 - FEMA: [Disaster Recovery Planning](https://www.fema.gov)
 - NIST: [Guide to Business Continuity Planning](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-34r1.pdf)
 - ITIL: [Service Continuity Management](https://www.axelos.com/)

@@ -14,16 +14,15 @@ tags:
     - Apache Storm
     - Theory
 ---
-> Specification : Stream Processing, Kafka Streams, Apache Flink, Apache Storm
 
 ![stream-processing-theory](./images/stream-processing.png)
 
-## Introduction:
+## Introduction
 Processing data streams in real time lets a business act on events as they happen instead of waiting for batch jobs. Kafka Streams, Apache Flink, and Apache Storm are three common choices for this. They differ in processing model, state handling, time semantics and operational cost, and those differences decide which one fits a given use case.
 
 ---
-## Overview and Key Features:
-### 1. Apache Kafka Streams:
+## Overview and Key Features
+### 1. Apache Kafka Streams
 **Description**: A client library for building applications and microservices whose data lives in Kafka clusters. It runs as part of your application rather than as a separate system.
 
 **- Pros:**
@@ -36,8 +35,7 @@ Processing data streams in real time lets a business act on events as they happe
 - Limited language support (Java-only) might restrict certain developers.
 - Lacks native web-based UI or SQL interface.
 
-&nbsp;
-### 2. Apache Flink:
+### 2. Apache Flink
 **Description:** An open-source framework for high-throughput, fault-tolerant, real-time analytics with strong support for event-time processing and out-of-order event handling.
 
 **- Pros:**
@@ -50,8 +48,7 @@ Processing data streams in real time lets a business act on events as they happe
 - Steeper learning curve compared to Kafka Streams.
 - Higher resource consumption.
 
-&nbsp;
-### 3. Apache Storm:
+### 3. Apache Storm
 **- Description:** A distributed real-time computation system known for its simplicity, language agnosticism, and suitability for processing high-velocity data.
 
 **- Pros:**
@@ -64,7 +61,6 @@ Processing data streams in real time lets a business act on events as they happe
 - Less graceful handling of event-time and out-of-order events compared to Flink.
 - Complex, low-level API.
 
-&nbsp;
 ## **Comparison Across Attributes:**
 
 **(*) Processing Model:**
@@ -91,11 +87,10 @@ Processing data streams in real time lets a business act on events as they happe
 **(*) Deployment:**
 - Kafka Streams runs within the application, requiring less operational overhead. Flink and Storm run as separate clusters, needing more management.
 
-## Conclusion:
+## Conclusion
 The choice between Kafka Streams, Apache Flink, and Apache Storm depends on the use case. Kafka Streams is the simplest option if your data is already in Kafka, Flink is the better fit for complex computations and event-time processing, and Storm suits high-velocity, low-latency processing.
 
 Beyond features, weigh your operational constraints and workload: Kafka Streams runs inside your application, while Flink and Storm need a separate cluster to run and manage.
 
-&nbsp;
-#### Reference:
+### Reference
 - Design Gurus : https://www.designgurus.io/blog/Kafka-Streams-%20Apache-Flink-Apache-Storm

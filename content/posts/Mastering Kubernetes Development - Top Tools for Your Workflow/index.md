@@ -13,14 +13,11 @@ tags:
     - CI/CD
 ---
 
-> Specification: Kubernetes, Development Tools
-
 ![kubernetes-development](./images/kubernetes.png)
 
-## Introduction:
+## Introduction
 Kubernetes is the standard platform for running containerized applications, but the edit-build-deploy loop against a cluster is slow if you do it by hand. This post looks at six tools that shorten that loop, with their features, benefits, and limitations, to help you pick the right ones for your workflow.
 
-&nbsp;
 ### Skaffold
 **Skaffold** automates the development workflow for Kubernetes applications. It supports continuous development by automating image builds, deployments, and monitoring changes in the source code.
 
@@ -53,7 +50,6 @@ deploy:
 - Handling numerous resource-intensive microservices locally can be challenging.
 - Mocking certain services might deviate from actual production behavior.
 
-&nbsp;
 ### Tilt
 **Tilt** uses a configuration file (Tiltfile) that defines how your application should be built, deployed, and managed during development.
 
@@ -77,7 +73,6 @@ k8s_yaml('k8s/service.yaml')
 - Requires additional learning, especially for those unfamiliar with Starlark.
 - Tiltfile’s language might lack flexibility compared to YAML.
 
-&nbsp;
 ### Telepresence
 **Telepresence** allows you to run a single service locally while connecting it to a remote Kubernetes cluster, eliminating the need for continuous publishing and deployment of new artifacts.
 
@@ -99,7 +94,6 @@ k8s_yaml('k8s/service.yaml')
 - Relies on the availability and connectivity of the remote Kubernetes cluster.
 - May require extra setup in environments with strict network or firewall restrictions.
 
-&nbsp;
 ### Okteto
 **Okteto** shifts the inner development loop to the cluster, defining the development environment in a `okteto.yaml` manifest file.
 
@@ -128,7 +122,6 @@ port_forwarding:
 - Heavy reliance on a remote Kubernetes cluster can disrupt the development workflow if there are connectivity issues.
 - Increased resource consumption and potential cost implications.
 
-&nbsp;
 ### Docker Compose
 **Docker Compose** is widely used for defining and running multi-container applications. With Docker's Kubernetes integration, Compose files can deploy applications to a Kubernetes cluster.
 
@@ -155,7 +148,6 @@ services:
 - Differences between Docker Compose setups and actual Kubernetes environments can complicate debugging.
 - Primarily suited for single-host applications, making it less ideal for production Kubernetes clusters.
 
-&nbsp;
 ### Garden
 **Garden** provides a reproducible local development environment for Kubernetes. It works with popular IDEs and includes hot reloading and service discovery.
 
@@ -178,9 +170,8 @@ services:
 - More complex setup and a steeper learning curve than the other tools.
 - Some features are commercial, requiring payment for full access.
 
-&nbsp;
-## Conclusion:
+## Conclusion
 Each tool fits a different way of working. Skaffold and Tilt automate the build-deploy loop for iterative development. Telepresence and Okteto let you develop against a remote cluster. Docker Compose is the familiar option for multi-container applications, and Garden covers the whole development environment at the cost of a steeper setup. Pick based on whether your services run locally or in a remote cluster and how much setup your team is willing to take on.
 
-#### References:
+### References
 - semaphore: [Simplifying Kubernetes Development: Your Go-To Tools Guide](https://semaphoreci.com/blog/kubernetes-development-tools)

@@ -9,24 +9,19 @@ tags:
     - Business
     - Theory
 ---
-> Specification : Cloud Computing
 
 ![cloud-computing](./images/cloud-computing.png)
 
-## Introduction :
+## Introduction
 Cloud computing runs everything from social media platforms to online banking systems, yet many people are still unsure what it is and how it works. This guide covers its history, its defining characteristics, and how it helps businesses deploy applications faster and more reliably.
-
-&nbsp;
 
 ### What is Cloud Computing?
 Cloud computing is the delivery of computing services, including servers, storage, databases, networking, software, analytics, and intelligence, over the internet ("the cloud"). Users pay for what they use and do not manage the underlying infrastructure. Think of it as a buffet: a business picks the services it needs without owning and maintaining the infrastructure behind them.
 
-### History of Cloud Computing:
+### History of Cloud Computing
 The idea goes back to the 1960s, when computer scientist J.C.R. Licklider described a global network that would connect people to data and applications from any location. Cloud computing as we know it took shape in the early 2000s. The launch of Amazon Web Services (AWS) in 2006 made cloud platforms widely accessible, and Microsoft Azure, Google Cloud, and IBM Cloud followed.
 
-&nbsp;
-
-### Characteristics of Cloud Computing:
+### Characteristics of Cloud Computing
 To count as cloud computing, a system must have these characteristics:
 
 1. On-demand self-service: Users provision and configure resources themselves, without going through the service provider. For instance, a startup can scale up server capacity on AWS for a product launch without buying hardware.
@@ -39,9 +34,7 @@ To count as cloud computing, a system must have these characteristics:
 
 5. Measured service: Users pay only for the resources they consume, like a utility bill, so they do not pay for idle capacity.
 
-&nbsp;
-
-### Benefits of Cloud Computing:
+### Benefits of Cloud Computing
 ![iaas](./images/iaas.png)
 
 source : https://dcloud.co.id/
@@ -58,11 +51,8 @@ Compared with traditional on-premises systems, cloud computing offers these bene
 
 5. Multi-Region Deployment: Applications can be deployed across multiple regions, which improves reliability and reduces latency for users. If one region has a problem, traffic moves to another region with minimal disruption. Spotify uses multi-region deployment to keep music streaming available worldwide during regional outages or maintenance.
 
-&nbsp;
-
-## Conclusion:
+## Conclusion
 Cloud computing changed how businesses deploy and manage applications. On-demand self-service, resource pooling, rapid elasticity, and measured service let companies build and ship applications faster and more reliably than with traditional infrastructure, and pay only for what they use.
 
-&nbsp;
-#### Reference:
+### Reference
 - 8grams : https://8grams.medium.com/cloud-computing-the-fundamental-51b50b84c76a

@@ -8,14 +8,13 @@ tags:
     - Monitoring
     - Virtual Machine
 ---
-> Specification : Monitoring, Grafana, Prometheus, Node Exporter
 
 ![vm-stat](./images/vm-stat-grafana-prom.png)
 
-## Introduction :
+## Introduction
 To tune a virtual machine (VM) you first need to see what it is doing. This guide sets up three tools for that: Node Exporter collects system metrics from the VM, Prometheus scrapes and stores them, and Grafana shows them in dashboards. With these in place you can spot bottlenecks and adjust resource allocation.
 
-## Installation :
+## Installation
 
 #### Grafana Setup
 Set up Grafana before installing Prometheus and Node Exporter. Grafana is the interface you will use to visualize and analyze the data.
@@ -38,7 +37,6 @@ mkdir /var/lib/prometheus
 chown prometheus:prometheus /etc/prometheus
 chown prometheus:prometheus /var/lib/prometheus
 ```
-&nbsp;
 
 ### 1. Download Prometheus
 To download Prometheus, you can visit the [Prometheus](https://github.com/prometheus/prometheus/releases/) releases page on GitHub. From there, you can select the desired version and download the corresponding release package.
@@ -66,7 +64,6 @@ cp -R prometheus-2.48.1.linux-amd64/console_libraries /etc/prometheus/
 chown -R prometheus:prometheus /etc/prometheus/consoles
 chown -R prometheus:prometheus /etc/prometheus/console_libraries
 ```
-&nbsp;
 
 ### 2. Configure Prometheus
 #### Create Configuration file for Prometheus
@@ -87,7 +84,6 @@ Set user and group ownership prometheus.yml
 ```
 chown prometheus:prometheus /etc/prometheus/prometheus.yml
 ```
-&nbsp;
 
 ### 3. Prometheus Service
 Create service for Prometheus
@@ -122,7 +118,6 @@ systemctl enable prometheus
 systemctl start prometheus
 systemctl status prometheus
 ```
-&nbsp;
 
 ### 4. Download Node Exporter
 To download Node Exporter, you can visit the [Node Exporter](https://github.com/prometheus/node_exporter/releases/) releases page on GitHub. From there, you can select the desired version and download the corresponding release package.
@@ -136,7 +131,6 @@ Copy node_exporter. Set user and group ownership node_exporter.
 cp node_exporter-1.7.0.linux-amd64/node_exporter /usr/local/bin/
 chown node_exporter:node_exporter /usr/local/bin/node_exporter
 ```
-&nbsp;
 
 ### 5. Node Exporter Service
 Create service for node_exporter
@@ -166,7 +160,6 @@ systemctl enable node_exporter
 systemctl start node_exporter
 systemctl status node_exporter
 ```
-&nbsp;
 
 ### 6. Prometheus Configuration for Node Exporter
 Open prometheus.yml configuration file
@@ -199,7 +192,6 @@ and then, restart prometheus
 systemctl restart prometheus
 systemctl status prometheus
 ```
-&nbsp;
 
 ### 7. Add Node Exporter (Optional)
 Prometheus can access metrics that are on other servers that have Node Exporter installed by adding the IP address in the prometheus.yml configuration.

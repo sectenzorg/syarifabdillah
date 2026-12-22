@@ -88,9 +88,10 @@ disableAliases = true
 
   # <title> of the home page; keep it under ~60 characters so search results do not truncate it.
   homeTitle = "Syarip Muhammad Abdillah | Lead System Engineer, DevOps & SRE"
-  homeSubtitle = "Lead System Engineer | Infrastructure & Platform Engineering | DevOps / SRE"
-  homeIntro = "I run production infrastructure for banking, payment and enterprise systems. I write about Kubernetes, observability, CI/CD and DevSecOps."
-  homeRecentPosts = 5
+  homeKicker = "Lead System Engineer · DevOps / SRE"
+  homeSubtitle = "Infrastructure and platform engineering for banking, payment and enterprise production."
+  homeIntro = "I build and run Kubernetes platforms, observability stacks and CI/CD pipelines. The documentation section collects my notes on these topics."
+  homeRecentPosts = 4
 
   # Directory name of your blog content (default is `content/posts`)
   contentTypeName = "posts"
@@ -120,13 +121,49 @@ disableAliases = true
       "https://github.com/sectenzorg",
       "https://www.linkedin.com/in/syarifabdillah/",
       "https://credly.com/users/syarifabdillah",
-      "https://twitter.com/_syarifabdillah",
+      "https://x.com/_syarifabdillah",
     ]
     knowsAbout = [
       "Kubernetes", "Docker", "DevOps", "SRE", "DevSecOps",
       "Infrastructure Engineering", "Platform Engineering", "Observability",
       "Prometheus", "Grafana", "Grafana Alloy", "Loki", "Linux", "GCP", "AWS",
     ]
+
+  # Home page: facts under the hero (value "articles" is replaced by the article count) and topic cards.
+  [[params.homeStats]]
+    label = "Experience"
+    value = "6+ years"
+  [[params.homeStats]]
+    label = "Industries"
+    value = "Banking, payment, enterprise"
+  [[params.homeStats]]
+    label = "Articles"
+    value = "articles"
+
+  [[params.homeFocus]]
+    name = "Kubernetes"
+    topic = "Kubernetes"
+    desc = "Bare-metal clusters, OpenShift and developer tooling."
+  [[params.homeFocus]]
+    name = "Observability"
+    topic = "Observability"
+    desc = "Prometheus, Grafana, logging and service levels."
+  [[params.homeFocus]]
+    name = "CI/CD"
+    topic = "CI/CD"
+    desc = "GitLab CI pipelines, runners and build speed."
+  [[params.homeFocus]]
+    name = "Containers"
+    topic = "Containers"
+    desc = "Docker, Podman, LXC and Dockerfile practice."
+  [[params.homeFocus]]
+    name = "Architecture"
+    topic = "Architecture"
+    desc = "Microservices, APIs, messaging and stream processing."
+  [[params.homeFocus]]
+    name = "Infrastructure"
+    topic = "Infrastructure"
+    desc = "Virtualization, storage, high availability and DR."
 
   # Topic filter buttons on /posts/. Each matches any keyword in an article's title, tags or summary.
   [[params.docFilters]]
@@ -174,9 +211,10 @@ disableAliases = true
     url = "https://www.linkedin.com/in/syarifabdillah/"
 
   [[params.social]]
-    name = "twitter"
-    title = "X / Twitter"
-    url = "https://twitter.com/_syarifabdillah"
+    name = "x"
+    title = "X"
+    url = "https://x.com/_syarifabdillah"
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="feather" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45z"/></svg>'
 
   [[params.social]]
     name = "credly"

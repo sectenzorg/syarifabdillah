@@ -14,14 +14,10 @@ tags:
     - Data Management
 ---
 
-> Specification: Active-Active, Active-Passive, High Availability
-
 ![high-availability-systems](./images/high-availability.png)
 
 ## Introduction
 Even brief downtime can cost money and customers, so large-scale data networks need a high-availability setup. This article covers the two common configurations, **Active-Active** and **Active-Passive**: how each works, its advantages, and where it is typically used.
-
-&nbsp;
 
 ### What Is Active-Active?
 An **Active-Active** configuration has multiple nodes that all run at the same time and all handle requests. Because every node processes traffic, the nodes act as redundancy for each other. If one node fails, the others take over its workload without a service interruption.
@@ -49,8 +45,6 @@ Active-Active setups are common wherever both high availability and scalability 
 
 - **Streaming Services:** Active-Active configurations enable streaming platforms to manage high volumes of user requests for audio and video content without interruptions.
 
-&nbsp;
-
 ### What Is Active-Passive?
 An **Active-Passive** configuration has one active node while the others wait in standby mode. The active node handles all incoming requests, and if it fails, a passive node takes over.
 
@@ -76,8 +70,6 @@ Active-Passive setups are typically used where reliability and ease of managemen
 
 - **Online Banking Platforms:** Financial institutions keep their online services available so customers can make transactions without interruptions.
 
-&nbsp;
-
 ### Comparing Active-Active and Active-Passive Configurations
 The main differences:
 
@@ -87,18 +79,14 @@ The main differences:
 
 - **Cost Considerations:** Generally, Active-Passive configurations are more cost-effective due to lower resource requirements, whereas Active-Active setups may incur higher operational costs.
 
-&nbsp;
-
 ### Advantages and Disadvantages of Active-Active and Active-Passive
 | Configuration     | Advantages                                | Disadvantages                                 |
 |-------------------|-------------------------------------------|-----------------------------------------------|
 | **Active-Active**  | High scalability, parallel processing, strong fault tolerance | Complexity in setup, potentially higher costs |
 | **Active-Passive** | Simplified management, cost-effectiveness, quick failover | Limited scalability, underuse of passive nodes |
 
-&nbsp;
-
 ## Conclusion
 Active-Active gives better scalability and fault tolerance, at the cost of a more complex setup and higher running costs, so it fits applications that need continuous high performance. Active-Passive is simpler and cheaper, and fits systems where reliable failover matters more than capacity, though the standby nodes sit mostly idle.
 
-#### References
+### References
 - Pure Storage: [Active-active vs. Active-passive: Decoding High-availability Configurations for Massive Data Networks](https://blog.purestorage.com/purely-educational/active-active-vs-active-passive-decoding-high-availability-configurations-for-massive-data-networks/) 

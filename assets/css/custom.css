@@ -1601,3 +1601,429 @@ kbd {
 blockquote::before {
   content: none !important;
 }
+
+/* ==========================================================================
+   Layout: content starts at the top instead of being centred vertically
+   (centring left a large empty band above the home page hero).
+   ========================================================================== */
+.container,
+.content {
+  justify-content: flex-start !important;
+}
+
+/* Inter's "case" feature raises hyphens and parentheses, which looks off in
+   mixed-case titles ("Bare-Metal"). Keep ligatures, drop the rest. */
+body {
+  font-feature-settings: "liga", "calt" !important;
+}
+
+time,
+.card-meta,
+.hero-stat dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Home: hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 56px 0 8px;
+}
+
+/* Soft accent glow and a fading dot grid behind the hero text. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -24px 0 auto 0;
+  height: 420px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 260px at 12% 18%, var(--color-accent-bg), transparent 70%),
+    radial-gradient(var(--color-border-subtle) 1px, transparent 1px) 0 0 / 22px 22px;
+  -webkit-mask-image: radial-gradient(closest-side at 35% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 35% 50%, #000 35%, transparent 100%);
+}
+
+/* The social partial pads icons with &nbsp;; spacing comes from the flex gap instead. */
+.hero .index-social {
+  font-size: 0 !important;
+  gap: 6px !important;
+  margin: 18px 0 0 -8px !important;
+}
+
+.hero .index-social a {
+  display: inline-flex;
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--color-text-muted) !important;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero .index-social a:hover {
+  color: var(--color-accent) !important;
+  background: var(--color-accent-bg);
+}
+
+.hero .index-social svg {
+  width: 22px;
+  height: 22px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: 6px 14px 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.hero-kicker .status-dot {
+  background-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-kicker .status-dot {
+    animation: dot-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
+  50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.06); }
+}
+
+.hero .index-title {
+  font-size: clamp(2.1rem, 6vw, 3.4rem) !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.08 !important;
+  margin-bottom: 16px !important;
+}
+
+.hero .index-subtitle {
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem) !important;
+  font-weight: 500;
+  color: var(--color-text-main) !important;
+  line-height: 1.45 !important;
+  max-width: 620px !important;
+  margin-bottom: 0 !important;
+}
+
+.hero .index-intro {
+  margin-top: 14px;
+}
+
+.hero .index-cta {
+  margin-bottom: 0;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 36px 0 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.hero-stat {
+  padding: 16px 20px;
+  border-left: 1px solid var(--color-border-subtle);
+}
+
+.hero-stat:first-child {
+  border-left: 0;
+}
+
+.hero-stat dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.hero-stat dd {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   Home: sections
+   ========================================================================== */
+.home-block {
+  margin-top: 56px;
+}
+
+.home .home-section-title {
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 0 0 16px;
+}
+
+.focus-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.focus-grid li {
+  margin: 0;
+}
+
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  background: var(--color-surface);
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.focus-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.focus-name::after {
+  content: "→";
+  color: var(--color-accent);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.focus-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.focus-card:hover,
+.focus-card:focus-visible {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.35);
+}
+
+.focus-card:hover .focus-name::after,
+.focus-card:focus-visible .focus-name::after {
+  opacity: 1;
+  transform: none;
+}
+
+.home-more {
+  text-align: left;
+  margin-top: 18px;
+}
+
+.home-more a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Article cards (home and documentation list)
+   ========================================================================== */
+.article-cards {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid;
+  gap: 12px;
+}
+
+.article-cards .article-card {
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+.article-cards .article-card a {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  padding: 18px 20px !important;
+  border: 1px solid var(--color-border-subtle) !important;
+  border-radius: 12px !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text-main) !important;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.article-cards .article-card a:hover,
+.article-cards .article-card a:focus-visible {
+  border-color: var(--color-accent) !important;
+  background: var(--color-surface) !important;
+  padding-left: 20px !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.4);
+}
+
+.card-meta {
+  display: inline-flex;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.card-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-text-main);
+  transition: color 0.2s ease;
+}
+
+.article-card a:hover .card-title {
+  color: var(--color-accent);
+}
+
+.card-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.card-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Documentation list: year label above its cards instead of in a side column. */
+.posts .posts-group {
+  display: block !important;
+}
+
+.posts .posts-group .post-year {
+  position: static !important;
+  margin: 0 0 14px !important;
+  font-family: var(--font-main) !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted) !important;
+  border-bottom: 0 !important;
+  padding: 0 !important;
+}
+
+.posts .posts-group + .posts-group {
+  margin-top: 36px !important;
+}
+
+/* ==========================================================================
+   Articles: smaller lead image
+   ========================================================================== */
+.post-content img.post-lead-img {
+  width: 100%;
+  max-width: 560px !important;
+  border-radius: 12px !important;
+  border-color: var(--color-border-subtle) !important;
+  margin: 1.4em auto 2em !important;
+}
+
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 28px;
+  }
+
+  .hero .index-title {
+    font-size: 2rem !important;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 16px;
+    border-left: 0;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .hero-stat:first-child {
+    border-top: 0;
+  }
+
+  .hero-stat dd {
+    margin: 0;
+    font-size: 0.95rem;
+    text-align: right;
+  }
+
+  .focus-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-block {
+    margin-top: 44px;
+  }
+
+  .article-cards .article-card a {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dark-theme .card-tag {
+  color: #79b8ff;
+}

@@ -11,26 +11,23 @@ tags:
     - Web Architecture
     - Theory
 ---
-> Specification : Load Balancer, Reverse Proxy, API Gateway, Web Architecture
 
 ![lb-rp-api-theory](./images/lb-rp-api.png)
 
-## Introduction:
+## Introduction
 As web traffic and data grow, server performance, scalability, and security become harder to manage. Load balancers, reverse proxies, and API gateways are three common tools for this. They overlap in places, but each handles traffic in a different way, and this article explains the differences.
 
 ---
-&nbsp;
-#### Load Balancer Overview:
+#### Load Balancer Overview
 A load balancer is software or hardware that distributes incoming traffic across multiple servers. This prevents any one server from being overloaded, which improves performance, uptime, and scalability. For example, during peak sales on an e-commerce website, a load balancer spreads traffic evenly across servers so the site stays responsive.
 
-#### Reverse Proxy Overview:
+#### Reverse Proxy Overview
 A reverse proxy sits in front of a group of servers and forwards each client request to the right server. It can do load balancing, caching, SSL termination, and serving static content, which takes work off the backend servers and gives a single place to apply security rules.
 
-#### API Gateway Overview:
+#### API Gateway Overview
 An API gateway is software that exposes backend services to clients through one standardized interface, so clients do not have to deal with each API separately. Besides authentication, rate limiting, and caching, API gateways can transform data formats so clients see a consistent interface.
 
-&nbsp;
-### Understanding the Functions and Use Cases:
+### Understanding the Functions and Use Cases
 
 **- Load Balancer Functionality and Use Cases:** Load balancers distribute incoming traffic, which improves reliability and availability. They support several protocols, come in hardware and software forms, and are used in high-traffic systems like e-commerce and content delivery networks.
 
@@ -38,8 +35,7 @@ An API gateway is software that exposes backend services to clients through one 
 
 **- API Gateway Functionality and Use Cases:** In microservices architectures, the API gateway is the central entry point. It handles service composition, inter-service communication, load balancing, management, and security. They're commonly used for mobile applications, partner integrations, legacy system integration, and API management.
 
-&nbsp;
-### Choosing the Right Solution for Your Needs:
+### Choosing the Right Solution for Your Needs
 When choosing, consider: 
 - Scalability
 - Performance 
@@ -50,8 +46,7 @@ When choosing, consider:
 
 You can also combine these technologies; many setups use more than one.
 
-&nbsp;
-### Implementing Best Practices:
+### Implementing Best Practices
 
 **- Load Balancer:** Implement at the network level and check that backend servers are healthy and responsive.
 
@@ -59,10 +54,8 @@ You can also combine these technologies; many setups use more than one.
 
 **- API Gateway:** Make sure the gateway server can reach the backend services, and configure security policies like rate limiting, authentication, and authorization.
 
-&nbsp;
-## Conclusion:
+## Conclusion
 A load balancer spreads traffic across servers, a reverse proxy sits in front of servers and adds caching, SSL termination and security, and an API gateway gives clients one managed entry point to many backend services. Pick based on which of those problems you actually have, and combine them when you have more than one.
 
-&nbsp;
-#### Reference:
+### Reference
 - Design Gurus : https://www.designgurus.io/blog/Load-Balancer-Reverse-Proxy-API-Gateway

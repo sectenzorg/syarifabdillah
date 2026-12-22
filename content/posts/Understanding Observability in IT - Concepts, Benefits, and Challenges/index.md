@@ -11,11 +11,10 @@ tags:
     - Observability
     - Theory
 ---
-> Specification : Observability
 
 ![observability-theory](./images/observability.png)
 
-## Introduction:
+## Introduction
 In IT operations, Observability means understanding system behavior and performance from the data the system produces: logs, metrics, and traces. This article covers its key concepts, benefits, challenges, and how it fits into DevOps.
 
 ---
@@ -27,7 +26,7 @@ For example, on an e-commerce website made of many microservices, Observability 
 ### Difference Between Observability & Monitoring
 Monitoring alerts you when predefined metrics cross thresholds. Observability goes further and helps you understand why a system fails. Monitoring focuses on known issues and predefined metrics, while Observability involves exploratory analysis to diagnose unforeseen problems.
 
-### Key Concepts of Observability: 
+### Key Concepts of Observability
 **1. Metrics:** Numeric measurements of the system over time (e.g., response times, request counts) that show its state.
 
 **2. Logs:** Recorded application events with timestamps, severity, and descriptions, used for debugging and forensic analysis.
@@ -52,10 +51,8 @@ Observability is part of the DevOps process. It supports real-time issue detecti
 ### Getting Started with Observability
 Start by defining business goals, then select relevant metrics, collect event logs, build useful visualizations, and choose an Observability platform that fits your needs and your team's skills.
 
-&nbsp;
-## Conclusion:
+## Conclusion
 Observability is not just about adopting a tool. It starts from business objectives, then the right metrics, event logs, and visualizations. Done well, it shortens the time to find and fix issues and makes systems more resilient, which users notice.
 
-&nbsp;
-#### Reference:
+### Reference
 - DevOpsCube : https://devopscube.com/what-is-observability/

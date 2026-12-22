@@ -29,20 +29,10 @@
             <div class="posts-group">
                 <div class="post-year">{{ .Key }}</div>
 
-                <ul class="posts-list">
-                    {{ range .Pages }}
-                        {{- $tags := slice }}{{ range .Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end }}
-                        <li class="post-item" data-search="{{ lower .Title }} {{ delimit $tags " " }} {{ .Summary | plainify | lower | truncate 300 "" }}">
-                            <a href="{{ .RelPermalink }}">
-                                <span class="post-title">{{ .Title }}</span>
-                                <span class="post-day">
-                                    <span class="post-reading-time">{{ .ReadingTime }} min</span>
-                                    &nbsp;•&nbsp;
-                                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format ($.Site.Params.dateformShort | default "Jan 2") }}</time>
-                                </span>
-                            </a>
-                        </li>
-                    {{ end }}
+                <ul class="article-cards">
+                    {{- range .Pages }}
+                    {{ partial "article-card.html" . }}
+                    {{- end }}
                 </ul>
             </div>
         {{ end }}

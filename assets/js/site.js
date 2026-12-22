@@ -159,6 +159,10 @@
           b.classList.toggle("active", on);
           b.setAttribute("aria-pressed", on ? "true" : "false");
         });
+        var url = new URL(location.href);
+        if (kw) url.searchParams.set("topic", btn.textContent.trim());
+        else url.searchParams.delete("topic");
+        history.replaceState(null, "", url);
         apply();
       });
     });
@@ -192,5 +196,13 @@
     // Support /posts/?q=kubernetes deep links.
     var q = new URLSearchParams(location.search).get("q");
     if (q) { input.value = q; apply(); }
+
+    // Support /posts/?topic=Kubernetes deep links (used by the home page topic cards).
+    var topic = new URLSearchParams(location.search).get("topic");
+    if (topic) {
+      buttons.forEach(function (b) {
+        if (b.textContent.trim().toLowerCase() === topic.toLowerCase()) b.click();
+      });
+    }
   }
 })();

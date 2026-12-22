@@ -13,11 +13,10 @@ tags:
     - High Availability
     - Theory
 ---
-> Specification : Message Broker, RabbitMQ, Kafka, ActiveMQ
 
 ![mb-theory](./images/mb.png)
 
-## Introduction:
+## Introduction
 In distributed systems, messaging brokers carry communication between services. RabbitMQ, Kafka, and ActiveMQ are three popular brokers with different designs and use cases. This article compares them to help you choose one for your project.
 
 - **RabbitMQ:**
@@ -31,7 +30,7 @@ Apache ActiveMQ is an open-source message broker that supports the Java Message 
 
 ---
 
-## Comparison of Key Features:
+## Comparison of Key Features
 The main differences between RabbitMQ, Kafka, and ActiveMQ:
 
 **1. Performance and Scalability:**
@@ -60,11 +59,8 @@ The main differences between RabbitMQ, Kafka, and ActiveMQ:
    - RabbitMQ is designed for low-latency messaging.
    - RabbitMQ is licensed under the Mozilla Public License, while Kafka and ActiveMQ are licensed under the Apache 2.0 License.
 
-&nbsp;
-
-## Conclusion:
+## Conclusion
 Pick RabbitMQ for low-latency messaging and flexible routing, Kafka for high throughput and real-time stream processing, and ActiveMQ when you need JMS, multiple protocols, or enterprise features such as message priority and scheduling.
 
-&nbsp;
-#### Reference:
+### Reference
 - Design Gurus : https://www.designgurus.io/blog/RabbitMQ-Kafka-ActiveMQ-System-Design
