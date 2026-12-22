@@ -56,13 +56,44 @@
   {{- with .image.url }}{{ $article = merge $article (dict "image" .) }}{{ end -}}
   {{- with $p.Params.tags }}{{ $article = merge $article (dict "keywords" (delimit . ", ")) }}{{ end -}}
   {{- $graph = $graph | append $article -}}
+{{- else if in (slice "section" "term") $p.Kind -}}
+  {{- /* Article lists: a collection page with its articles as an ordered item list */ -}}
+  {{- $list := slice -}}
+  {{- range $i, $e := $p.RegularPagesRecursive.ByDate.Reverse -}}
+    {{- $list = $list | append (dict "@type" "ListItem" "position" (add $i 1) "url" $e.Permalink "name" $e.Title) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict
+      "@type" "CollectionPage"
+      "@id" (printf "%s#collection" $p.Permalink)
+      "url" $p.Permalink
+      "name" $p.Title
+      "description" .description
+      "inLanguage" "en"
+      "isPartOf" (dict "@id" (printf "%s#website" $site.Home.Permalink))
+      "author" (dict "@id" $personID)
+      "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len $list) "itemListElement" $list)
+  ) -}}
+{{- else if eq $p.Kind "taxonomy" -}}
+  {{- $graph = $graph | append (dict
+      "@type" "CollectionPage"
+      "url" $p.Permalink
+      "name" $p.Title
+      "description" .description
+      "inLanguage" "en"
+      "isPartOf" (dict "@id" (printf "%s#website" $site.Home.Permalink))
+  ) -}}
 {{- end -}}
 
 {{- /* Breadcrumbs for every non-home page */ -}}
 {{- if not $p.IsHome -}}
   {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $site.Home.Permalink) -}}
   {{- $pos := 2 -}}
-  {{- if and $p.IsPage $p.Parent (not $p.Parent.IsHome) -}}
+  {{- if eq $p.Kind "term" -}}
+    {{- with $site.GetPage "/tags" }}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end }}
+  {{- else if and $p.IsPage $p.Parent (not $p.Parent.IsHome) -}}
     {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" (cond (eq $p.Section "posts") "Documentation" $p.Parent.Title) "item" $p.Parent.Permalink) -}}
     {{- $pos = add $pos 1 -}}
   {{- end -}}

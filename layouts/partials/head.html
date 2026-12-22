@@ -8,7 +8,9 @@
 {{- else if .IsPage -}}
   {{- $description = .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
 {{- else if eq .Kind "term" -}}
-  {{- $description = printf "Articles tagged %s by %s." .Title .Site.Params.author.name -}}
+  {{- $titles := slice }}{{ range first 3 .Pages.ByDate.Reverse }}{{ $titles = $titles | append .Title }}{{ end -}}
+  {{- $n := len .Pages -}}
+  {{- $description = printf "%d article%s about %s by %s: %s." $n (cond (eq $n 1) "" "s") .Title .Site.Params.author.name (delimit $titles "; ") | truncate 160 -}}
 {{- else -}}
   {{- $description = printf "%s by %s." .Title .Site.Params.author.name -}}
 {{- end -}}
