@@ -1,12 +1,9 @@
 {{ define "main" }}
-<main class="page">
-    <header class="page__head">
-        <h1 class="page__title">{{ .Title }}</h1>
-        <p class="page__lead">Every tag used across the documentation, with its article count.</p>
-    </header>
+<main class="posts">
+    <h1>{{ .Title }}</h1>
     <ul class="terms-cloud">
         {{- range .Data.Terms.Alphabetical }}
-        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="term-count">{{ .Count }}</span></a></li>
+        <li><a href="{{ .Page.RelPermalink }}" class="tech-chip">{{ .Page.LinkTitle }} <span class="term-count">{{ .Count }}</span></a></li>
         {{- end }}
     </ul>
 </main>

@@ -68,13 +68,13 @@
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
 {{- end }}
 
-<!-- Fonts: self-hosted variable fonts (latin subset). Both are used above the fold, so preload them. -->
+<!-- Fonts: self-hosted variable fonts (latin subset); Inter is used above the fold, so preload it. -->
 <link rel="preload" href="{{ "fonts/inter-latin-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/space-grotesk-latin-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
-<!-- Styles: one stylesheet, inlined to avoid a render-blocking request -->
-{{- $css := resources.Get "css/custom.css" | minify }}
-<style>{{ $css.Content | safeCSS }}</style>
+<!-- Styles: inlined to avoid a render-blocking request -->
+{{- $theme := resources.Get "scss/main.scss" | toCSS (dict "outputStyle" "compressed") }}
+{{- $custom := resources.Get "css/custom.css" | minify }}
+<style>{{ $theme.Content | safeCSS }}{{ $custom.Content | safeCSS }}</style>
 
 <!-- Icons & PWA -->
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
@@ -82,6 +82,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
-<meta name="msapplication-TileColor" content="#00a862">
+<meta name="msapplication-TileColor" content="#1d4ed8">
 
 {{ partial "structured-data.html" (dict "page" . "description" $description "image" $ogImage) }}

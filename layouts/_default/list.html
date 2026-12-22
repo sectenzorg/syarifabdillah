@@ -1,49 +1,40 @@
 {{ define "main" }}
-    {{- $pages := .RegularPagesRecursive -}}
-    {{- $isDocs := eq .Section .Site.Params.contentTypeName -}}
-    <main class="page posts">
-        <header class="page__head">
-            <h1 class="page__title">{{ .Title }}</h1>
-            {{- if $isDocs }}
-            <p class="page__lead">{{ len $pages }} articles on Kubernetes, observability, CI/CD, containers and infrastructure.</p>
-            {{- else if eq .Kind "term" }}
-            <p class="page__lead">{{ len $pages }} article{{ if ne (len $pages) 1 }}s{{ end }} tagged “{{ .Title }}”. <a href="{{ "tags/" | relURL }}">All tags</a></p>
-            {{- end }}
-        </header>
+    <main class="posts">
+        <h1>{{ .Title }}</h1>
 
-        {{ with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
+        {{ if .Content }}
+            <div class="content">{{ .Content }}</div>
+        {{ end }}
 
-        {{- if $isDocs }}
-        <div class="finder">
-            <div class="search-container" role="search">
-                <label for="post-search-input" class="visually-hidden">Search articles</label>
-                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                <input type="search" id="post-search-input" autocomplete="off"
-                       placeholder="Search articles"
-                       aria-describedby="search-hint" />
-                <kbd class="search-key" aria-hidden="true">/</kbd>
-                <p class="visually-hidden" id="search-hint">Press slash to search and Escape to clear.</p>
-            </div>
-
-            <div class="doc-tags-filter scroll" role="group" aria-label="Filter by topic">
-                {{- range .Site.Params.docFilters }}
-                <button type="button" class="doc-tag-btn{{ if not .keywords }} active{{ end }}" data-keywords="{{ delimit (.keywords | default slice) "," }}" aria-pressed="{{ if not .keywords }}true{{ else }}false{{ end }}">{{ .name }}</button>
-                {{- end }}
-            </div>
-
-            <p class="search-status" id="post-search-status" aria-live="polite"></p>
+        {{- $pages := .RegularPagesRecursive -}}
+        {{- if eq .Section .Site.Params.contentTypeName }}
+        <div class="search-container" role="search">
+            <label for="post-search-input" class="visually-hidden">Search articles</label>
+            <input type="search" id="post-search-input" autocomplete="off"
+                   placeholder="Search articles (e.g. GitLab, Kubernetes, Docker)"
+                   aria-describedby="search-hint" />
+            <p class="search-hint" id="search-hint">Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear.</p>
         </div>
+
+        <div class="doc-tags-filter" role="group" aria-label="Filter by topic">
+            {{- range .Site.Params.docFilters }}
+            <button type="button" class="doc-tag-btn{{ if not .keywords }} active{{ end }}" data-keywords="{{ delimit (.keywords | default slice) "," }}" aria-pressed="{{ if not .keywords }}true{{ else }}false{{ end }}">{{ .name }}</button>
+            {{- end }}
+        </div>
+
+        <p class="search-status" id="post-search-status" aria-live="polite"></p>
         {{- end }}
 
         {{ range $pages.GroupByDate "2006" }}
-            <section class="posts-group">
-                <h2 class="post-year">{{ .Key }}</h2>
-                <ul class="rows">
+            <div class="posts-group">
+                <div class="post-year">{{ .Key }}</div>
+
+                <ul class="article-cards">
                     {{- range .Pages }}
-                    {{ partial "article-row.html" . }}
+                    {{ partial "article-card.html" . }}
                     {{- end }}
                 </ul>
-            </section>
+            </div>
         {{ end }}
     </main>
 {{ end }}

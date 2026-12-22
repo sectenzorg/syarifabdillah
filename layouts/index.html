@@ -1,90 +1,69 @@
 {{ define "main" }}
 {{- $posts := where .Site.RegularPages "Section" .Site.Params.contentTypeName }}
-<main role="main" class="home">
-    <section class="band hero" aria-labelledby="hero-title">
-        <div class="wrap hero__grid">
-            <div class="hero__text">
-                {{- with .Site.Params.homeKicker }}
-                <p class="hero__kicker">{{ . }}</p>
-                {{- end }}
-                <h1 id="hero-title" class="hero__title">{{ .Site.Title }}</h1>
-                {{- with .Site.Params.homeIntro }}
-                <p class="hero__lead">{{ . | markdownify }}</p>
-                {{- end }}
-                <div class="hero__actions">
-                    <a class="btn btn--ink" href="{{ "resume/" | relURL }}">View resume</a>
-                    <a class="btn btn--line" href="{{ "posts/" | relURL }}">Read the documentation</a>
-                </div>
-                {{- with .Site.Params.social }}
-                <div class="hero__social">{{ partial "social-icons.html" . }}</div>
-                {{- end }}
-            </div>
-            <div class="hero__art">
-                {{ partial "rack.html" . }}
-            </div>
+<main role="main" class="posts home">
+    <section class="hero" aria-labelledby="hero-title">
+        {{- with .Site.Params.homeKicker }}
+        <p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span>{{ . }}</p>
+        {{- end }}
+
+        <h1 id="hero-title" class="index-title">{{ .Site.Title }}</h1>
+        {{- with .Site.Params.homeSubtitle }}
+        <p class="index-subtitle">{{ . }}</p>
+        {{- end }}
+
+        {{- with .Site.Params.homeIntro }}
+        <p class="index-intro">{{ . | markdownify }}</p>
+        {{- end }}
+
+        <div class="index-cta">
+            <a class="cta-btn cta-primary" href="{{ "resume/" | relURL }}">View Resume</a>
+            <a class="cta-btn" href="{{ "posts/" | relURL }}">Read Documentation</a>
         </div>
+
+        {{- with .Site.Params.social }}
+        <div class="index-social">
+            {{ partial "social-icons.html" . }}
+        </div>
+        {{- end }}
+
         {{- with .Site.Params.homeStats }}
-        <div class="wrap">
-            <dl class="figures">
-                {{- range . }}
-                <div class="figure">
-                    <dt>{{ if eq .value "articles" }}{{ len $posts }}{{ else }}{{ .value }}{{ end }}</dt>
-                    <dd>{{ .label }}</dd>
-                </div>
-                {{- end }}
-            </dl>
-        </div>
+        <dl class="hero-stats">
+            {{- range . }}
+            <div class="hero-stat">
+                <dt>{{ .label }}</dt>
+                <dd>{{ if eq .value "articles" }}{{ len $posts }}{{ else }}{{ .value }}{{ end }}</dd>
+            </div>
+            {{- end }}
+        </dl>
         {{- end }}
     </section>
 
-    {{- with first (.Site.Params.homeRecentPosts | default 5) $posts.ByDate.Reverse }}
-    <section class="band" aria-labelledby="recent-title">
-        <div class="wrap split">
-            <div class="split__head">
-                <h2 id="recent-title" class="section-title">Recent writing</h2>
-                <p class="section-note">Notes from running infrastructure in production.</p>
-                <a class="more" href="{{ "posts/" | relURL }}">All {{ len $posts }} articles <span aria-hidden="true">→</span></a>
-            </div>
-            <ul class="rows">
-                {{- range . }}
-                {{ partial "article-row.html" . }}
-                {{- end }}
-            </ul>
-        </div>
-    </section>
-    {{- end }}
-
     {{- with .Site.Params.homeFocus }}
-    <section class="band band--rule" aria-labelledby="topics-title">
-        <div class="wrap">
-            <h2 id="topics-title" class="section-title">Topics</h2>
-            <ul class="topics">
-                {{- range . }}
-                <li>
-                    <a href="{{ "posts/" | relURL }}?topic={{ .topic | urlquery }}">
-                        <span class="topics__name">{{ .name }} <span aria-hidden="true">→</span></span>
-                        <span class="topics__desc">{{ .desc }}</span>
-                    </a>
-                </li>
-                {{- end }}
-            </ul>
-        </div>
+    <section class="home-block" aria-labelledby="focus-title">
+        <h2 id="focus-title" class="home-section-title">What I work on</h2>
+        <ul class="focus-grid">
+            {{- range . }}
+            <li>
+                <a class="focus-card" href="{{ "posts/" | relURL }}?topic={{ .topic | urlquery }}">
+                    <span class="focus-name">{{ .name }}</span>
+                    <span class="focus-desc">{{ .desc }}</span>
+                </a>
+            </li>
+            {{- end }}
+        </ul>
     </section>
     {{- end }}
 
-    <section class="band band--mist" aria-labelledby="contact-title">
-        <div class="wrap contact">
-            <div>
-                <h2 id="contact-title" class="section-title">Contact</h2>
-                <p class="section-note">Email is the fastest way to reach me. I am also on LinkedIn and GitHub.</p>
-            </div>
-            <div class="contact__links">
-                <a class="contact__mail" href="mailto:{{ .Site.Params.contactEmail }}">{{ .Site.Params.contactEmail }}</a>
-                <p>
-                    {{- range $i, $p := .Site.Params.author.profiles }}{{ if $i }} · {{ end }}<a href="{{ $p.url }}" target="_blank" rel="noopener me">{{ $p.name }}</a>{{ end }}
-                </p>
-            </div>
-        </div>
+    {{- with first (.Site.Params.homeRecentPosts | default 5) $posts.ByDate.Reverse }}
+    <section class="home-block" aria-labelledby="recent-title">
+        <h2 id="recent-title" class="home-section-title">Latest articles</h2>
+        <ul class="article-cards">
+            {{- range . }}
+            {{ partial "article-card.html" . }}
+            {{- end }}
+        </ul>
+        <p class="home-more"><a href="{{ "posts/" | relURL }}">All {{ len $posts }} articles <span aria-hidden="true">→</span></a></p>
     </section>
+    {{- end }}
 </main>
 {{ end }}

@@ -8,9 +8,9 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 
 ## Features
 
-- **Design:** white and signal green palette (`#00a862`, links `#007a4d`; night palette on `#07130d`), Space Grotesk headings, Inter body text and Fira Code for code, all self-hosted (no third-party requests). WCAG AA color contrast.
+- **Design:** white and blue palette (`#1d4ed8` light, `#388bfd` dark), WCAG AA color contrast, self-hosted Inter and Fira Code variable fonts (no third-party requests).
 - **Dark/light mode without flash:** follows the visitor's system preference until they pick a theme; the choice is applied before first paint.
-- **Home page:** green hero with a server rack illustration (`layouts/partials/rack.html`) and key figures (`params.homeStats`), recent writing, topics that open a filtered documentation list (`params.homeFocus`) and contact details (`params.contactEmail`).
+- **Home page:** hero with key facts (`params.homeStats`), topic cards that open a filtered documentation list (`params.homeFocus`) and the latest articles as cards.
 - **Documentation search:** press `/` to focus; instant client-side search over titles, tags and summaries, with topic filters (configured in `params.docFilters`) and deep links: `/posts/?q=kubernetes` for a search, `/posts/?topic=Kubernetes` for a topic filter.
 - **Articles:** breadcrumbs, table of contents, copy-code buttons, heading anchor links, share bar, author box, tags, related articles and previous/next navigation.
 - **Optimized images:** post images are served as responsive, lazy-loaded WebP (`srcset`, explicit `width`/`height`) by a Markdown render hook.
@@ -26,7 +26,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 
 - **Static site generator:** Hugo Extended **v0.164.0** (same version locally, on Netlify and in CI)
 - **Theme base:** Hello Friend NG, vendored in `themes/` and customized through project-level overrides in `layouts/` and `assets/`
-- **Styling:** `assets/css/custom.css` is the only stylesheet (the theme's SCSS is not loaded); minified and inlined at build time
+- **Styling:** `assets/css/custom.css` (minified and inlined at build time)
 - **Hosting:** Netlify (`netlify.toml`)
 
 ---
