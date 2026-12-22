@@ -1,5 +1,6 @@
 ---
 title: 'Exploring Monolithic, Service-Oriented, and Microservice Architectures: Top Design Patterns Unveiled'
+description: "Monolithic, service-oriented and microservice architectures compared, with the design patterns commonly used in each style."
 date: 2023-12-04
 slug: exploring-monolithic-service-oriented-and-microservice-architectures-top-design-patterns-unveiled
 aliases:
@@ -7,9 +8,9 @@ aliases:
 weight: 19
 tags:
     - Design Pattern
-    - Monolithic
+    - Monolith
     - Service-Oriented
-    - Microservice
+    - Microservices
     - Theory
 ---
 > Specification : Design Patterns, Monolithic, Service-Oriented, Microservice

@@ -1,5 +1,6 @@
 ---
 title: 'Best Practices for Building Efficient Microservices Architecture'
+description: "Nine microservices practices: single responsibility, team ownership, async communication, DevSecOps, a data store per service, independent deploys, monitoring."
 date: 2023-06-22
 weight: 6
 tags:

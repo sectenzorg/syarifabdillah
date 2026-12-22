@@ -1,5 +1,6 @@
 ---
 title: 'Comparative Analysis of Time-Series Monitoring Tools: Prometheus vs. Graphite'
+description: "Prometheus and Graphite compared as time-series monitoring tools: data model, collection, querying, scaling and typical users of each."
 date: 2024-01-04
 slug: comparative-analysis-of-time-series-monitoring-tools-prometheus-vs-graphite
 aliases:

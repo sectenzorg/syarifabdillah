@@ -2,7 +2,7 @@
 title: '9 Key Actions for Tech Leaders to Thrive and Empower Their Teams'
 date: 2023-06-23
 weight: 10
-description: Discover the essential actions that tech leaders should take to establish themselves as respected and successful leaders. From prioritizing others and effective communication to recognizing excellence and maintaining momentum, these actions will help inspire and empower your team for success.
+description: "Nine things tech leads can do for their teams: listen, share the vision, recognize good work, communicate, decide, delegate, build trust, keep momentum."
 tags:
     - Empower
     - Leaders

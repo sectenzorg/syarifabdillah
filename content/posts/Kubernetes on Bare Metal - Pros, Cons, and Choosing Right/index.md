@@ -5,7 +5,7 @@ slug: kubernetes-on-bare-metal-pros-cons-and-choosing-right
 aliases:
     - /posts/kubernetes-on-bare-metal---pros-cons-and-choosing-right/
 weight: 4
-description: Discover the advantages and disadvantages of running Kubernetes on bare-metal servers. This comprehensive analysis highlights the benefits of enhanced performance and direct hardware access, while also considering factors like resilience, resource allocation, and node uniformity. Make an informed decision on whether to opt for bare-metal Kubernetes or virtual machines for your specific use cases.
+description: "Running Kubernetes on bare-metal servers: performance and hardware-access benefits, the operational costs, and when it is the right choice."
 tags:
     - Kubernetes
     - Microservices

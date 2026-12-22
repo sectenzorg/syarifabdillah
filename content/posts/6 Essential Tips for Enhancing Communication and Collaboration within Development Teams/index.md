@@ -2,7 +2,7 @@
 title: '6 Essential Tips for Enhancing Communication and Collaboration within Development Teams'
 date: 2023-06-23
 weight: 9
-description: Effective communication is vital for the success of development teams. Discover six practical tips to improve communication and collaboration among developers, testers, and other team members.
+description: "Six habits that improve communication in development teams: shorter meetings, open questions, better estimates, remote agile practices and better code reviews."
 tags:
     - Communication
     - Collaboration

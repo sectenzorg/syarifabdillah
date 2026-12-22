@@ -1,13 +1,14 @@
 ---
 title: 'Navigating the Hosting Dilemma: On-Premises vs. Cloud Solutions'
+description: "On-premises and cloud hosting compared, including hybrid and private cloud, and the factors to weigh: agility, resilience, cost and control."
 date: '2024-10-03'
 slug: navigating-the-hosting-dilemma-on-premises-vs-cloud-solutions
 aliases:
     - /posts/navigating-the-hosting-dilemma---on-premises-vs.-cloud-solutions/
 weight: 32
 tags:
-    - cloud hosting
-    - on-premises hosting
+    - Cloud Hosting
+    - On-Premises Hosting
 ---
 
 > In the rapidly evolving digital landscape, businesses face the critical task of deciding where to host their IT infrastructure. This article provides an in-depth look at on-premises and cloud hosting solutions, exploring their key differences and helping you choose the best option for your organization.

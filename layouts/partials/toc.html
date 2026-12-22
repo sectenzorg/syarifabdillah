@@ -1,6 +1,6 @@
 {{- if and (ne .Params.toc false) (gt (len .Fragments.Headings) 0) (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
 <details class="toc-container" open>
-    <summary class="toc-title">📑 Table of Contents</summary>
+    <summary class="toc-title">Table of Contents</summary>
     <div class="toc-content">
         {{ .TableOfContents }}
     </div>

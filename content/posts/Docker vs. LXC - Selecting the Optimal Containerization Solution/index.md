@@ -1,5 +1,6 @@
 ---
 title: 'Docker vs. LXC: Selecting the Optimal Containerization Solution'
+description: "Docker and LXC compared: how each works, performance, resource use, ease of use, isolation, security and community support."
 date: 2024-10-01
 slug: docker-vs-lxc-selecting-the-optimal-containerization-solution
 aliases:

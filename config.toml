@@ -9,6 +9,8 @@ copyright = "© Syarip Muhammad Abdillah"
 enableRobotsTXT = true
 enableGitInfo   = false
 enableEmoji     = true
+# Keep taxonomy titles as written in front matter (e.g. "XCP-ng", not "XCP-Ng").
+capitalizeListTitles = false
 enableMissingTranslationPlaceholders = false
 disableHugoGeneratorInject = false
 # Old URLs are redirected with real 301s via the generated Netlify _redirects file (layouts/index.redirects).
@@ -80,7 +82,7 @@ disableAliases = true
   images = ["/og-image.png"]
 
   homeSubtitle = "Lead System Engineer | Infrastructure & Platform Engineering | DevOps / SRE"
-  homeIntro = "I design, run and secure production platforms for banking, payment and enterprise systems: Kubernetes, observability, CI/CD and DevSecOps. Here I document what works."
+  homeIntro = "I run production infrastructure for banking, payment and enterprise systems. I write about Kubernetes, observability, CI/CD and DevSecOps."
   homeRecentPosts = 5
 
   # Directory name of your blog content (default is `content/posts`)
