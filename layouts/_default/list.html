@@ -29,9 +29,9 @@
             <div class="posts-group">
                 <div class="post-year">{{ .Key }}</div>
 
-                <ul class="article-cards">
+                <ul class="rows">
                     {{- range .Pages }}
-                    {{ partial "article-card.html" . }}
+                    {{ partial "article-row.html" . }}
                     {{- end }}
                 </ul>
             </div>
