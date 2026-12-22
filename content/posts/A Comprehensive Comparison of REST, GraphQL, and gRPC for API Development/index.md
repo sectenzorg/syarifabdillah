@@ -14,16 +14,16 @@ tags:
 ![api-theory](./images/api.png)
 
 ## Introduction:
-As an API developer, selecting the appropriate technology for your project is crucial. REST, GraphQL, and gRPC are three popular API development technologies, each with its own set of features and benefits. In this article, we will delve into an in-depth comparison of these technologies, covering performance, pros and cons, use cases, and how to choose the right technology for your project.
+REST, GraphQL, and gRPC are three popular ways to build an API, and each makes different tradeoffs. This post compares them on performance, pros and cons, and use cases, to help you pick one for your project.
 
 - **REST: Representational State Transfer**
-REST is a widely adopted web-based architectural style for creating APIs. It utilizes HTTP requests (GET, POST, PUT, DELETE) and is known for its simplicity and scalability. REST APIs are stateless, cacheable, and accessible from various programming languages. The core principles of REST include statelessness, client-server separation, cacheability, layered system architecture, and a uniform interface.
+REST is a widely used architectural style for web APIs. It uses HTTP methods (GET, POST, PUT, DELETE) and is known for being simple and scalable. REST APIs are stateless, cacheable, and can be called from almost any programming language. Its core principles are statelessness, client-server separation, cacheability, a layered system, and a uniform interface.
 
 - **GraphQL: Query Language for APIs**
-GraphQL, developed by Facebook, is a query language for APIs. It allows developers to define the data requirements of an API request, providing flexibility and efficiency. With GraphQL, clients can request only the specific data they need, reducing over-fetching and under-fetching. GraphQL employs a strongly-typed schema, hierarchical data structure, client-driven queries, and a single endpoint.
+GraphQL is a query language for APIs developed by Facebook. The client describes exactly which data it needs in the request, so it gets only that data, which avoids over-fetching and under-fetching. GraphQL uses a strongly-typed schema, hierarchical data, client-driven queries, and a single endpoint.
 
 - **gRPC: High-Performance API Development**
-gRPC, created by Google, is a high-performance API development technology that utilizes Protocol Buffers for serializing structured data. gRPC APIs use HTTP/2 for transport, making them fast and efficient. Its core principles include Protocol Buffers serialization, strongly-typed contracts, bi-directional streaming, and language-agnostic support.
+gRPC is a high-performance RPC framework from Google that serializes structured data with Protocol Buffers. It uses HTTP/2 for transport, which makes it fast. Its core principles are Protocol Buffers serialization, strongly-typed contracts, bi-directional streaming, and support for many languages.
 
 ---
 &nbsp;
@@ -96,7 +96,7 @@ gRPC, created by Google, is a high-performance API development technology that u
 &nbsp;
 
 ## Conclusion:
-Choosing the appropriate API development technology is essential for building scalable, efficient, and reliable APIs. REST, GraphQL, and gRPC each have their strengths and use cases. By considering factors such as data transfer, performance, flexibility, and the specific requirements of your project, you can make an informed decision. Regardless of the technology you choose, ensure scalability, efficiency, and reliability for the success of your project.
+There is no single best choice. REST is the simple, well-supported default for CRUD and cacheable web APIs. GraphQL fits clients with complex or bandwidth-sensitive data needs. gRPC fits high-performance service-to-service calls, such as inside a microservices architecture. Weigh data transfer, performance, flexibility, and your project's own requirements before deciding.
 
 &nbsp;
 #### Reference:

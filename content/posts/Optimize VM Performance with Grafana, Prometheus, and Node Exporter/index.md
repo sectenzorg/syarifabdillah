@@ -12,14 +12,14 @@ tags:
 ![vm-stat](./images/vm-stat-grafana-prom.png)
 
 ## Introduction :
-Maximizing the performance of virtual machines (VMs) is crucial for maintaining efficient and reliable systems. By utilizing the powerful combination of Grafana, Prometheus, and Node Exporter, you can effectively monitor and optimize VM stats. Grafana provides intuitive visualizations and dashboards, Prometheus enables real-time data collection, and Node Exporter collects essential system metrics. This integrated solution empowers you to identify bottlenecks, fine-tune resource allocation, and enhance overall VM performance. Discover how this dynamic trio can revolutionize your VM monitoring and boost your system's efficiency.
+To tune a virtual machine (VM) you first need to see what it is doing. This guide sets up three tools for that: Node Exporter collects system metrics from the VM, Prometheus scrapes and stores them, and Grafana shows them in dashboards. With these in place you can spot bottlenecks and adjust resource allocation.
 
 ## Installation :
 
 #### Grafana Setup
-Before installing Prometheus and Node Exporter, it's crucial to have Grafana set up and configured in your system. Grafana plays a pivotal role in our monitoring setup, offering a user-friendly interface for visualizing and analyzing data.
+Set up Grafana before installing Prometheus and Node Exporter. Grafana is the interface you will use to visualize and analyze the data.
 
-You can install and configure Grafana by following the steps outlined in the [Grafana Download Page](https://grafana.com/grafana/download). Ensure Grafana is up and running, as it will serve as the cornerstone for integrating with Prometheus and Node Exporter, facilitating a comprehensive and effective VM monitoring solution.
+Install and configure Grafana by following the steps on the [Grafana Download Page](https://grafana.com/grafana/download). Make sure it is up and running, since that is where the Prometheus and Node Exporter data will be displayed.
 
 #### Create User
 ```
