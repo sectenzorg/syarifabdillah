@@ -1,8 +1,10 @@
 ---
 title: 'Understanding Observability in IT: Concepts, Benefits, and Challenges'
 date: 2023-12-03
+slug: understanding-observability-in-it-concepts-benefits-and-challenges
+aliases:
+    - /posts/understanding-observability-in-it---concepts-benefits-and-challenges/
 weight: 18
-layout: 'list'
 tags:
     - Observability
     - Theory

@@ -2,7 +2,6 @@
 title: 'Best Practices for Building Efficient Microservices Architecture'
 date: 2023-06-22
 weight: 6
-layout: 'list'
 tags:
     - Microservices
     - Cloud Computing

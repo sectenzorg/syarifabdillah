@@ -1,8 +1,10 @@
 ---
 title: 'Mastering Dockerfile: Best Practices for Efficient Containerization'
 date: 2023-06-16
+slug: mastering-dockerfile-best-practices-for-efficient-containerization
+aliases:
+    - /posts/mastering-dockerfile---best-practices-for-efficient-containerization/
 weight: 3
-layout: 'list'
 tags:
     - Docker
     - Dockerfile

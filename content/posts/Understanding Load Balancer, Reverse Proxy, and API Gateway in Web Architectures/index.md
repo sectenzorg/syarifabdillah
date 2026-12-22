@@ -2,13 +2,12 @@
 title: 'Understanding Load Balancer, Reverse Proxy, and API Gateway in Web Architectures'
 date: 2023-12-07
 weight: 20
-layout: 'list'
 tags:
     - Load Balancer
     - Reverse Proxy
     - API Gateway
     - Web Architecture
-    - Theoy
+    - Theory
 ---
 > Specification : Load Balancer, Reverse Proxy, API Gateway, Web Architecture
 

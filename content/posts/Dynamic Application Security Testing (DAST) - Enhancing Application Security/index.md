@@ -1,8 +1,10 @@
 ---
 title: 'Dynamic Application Security Testing (DAST): Enhancing Application Security'
 date: 2023-06-22
+slug: dynamic-application-security-testing-dast-enhancing-application-security
+aliases:
+    - /posts/dynamic-application-security-testing-dast---enhancing-application-security/
 weight: 7
-layout: 'list'
 tags:
     - DAST
     - Security

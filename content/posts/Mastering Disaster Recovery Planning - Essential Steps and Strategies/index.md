@@ -1,8 +1,10 @@
 ---
 title: 'Mastering Disaster Recovery Planning: Essential Steps and Strategies'
 date: '2024-10-03'
+slug: mastering-disaster-recovery-planning-essential-steps-and-strategies
+aliases:
+    - /posts/mastering-disaster-recovery-planning---essential-steps-and-strategies/
 weight: 30
-layout: 'list'
 tags:
     - disaster recovery
 ---

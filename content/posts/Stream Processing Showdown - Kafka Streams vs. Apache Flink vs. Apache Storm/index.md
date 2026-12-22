@@ -1,8 +1,10 @@
 ---
 title: 'Stream Processing Showdown: Kafka Streams vs. Apache Flink vs. Apache Storm'
 date: 2023-12-01
+slug: stream-processing-showdown-kafka-streams-vs-apache-flink-vs-apache-storm
+aliases:
+    - /posts/stream-processing-showdown---kafka-streams-vs.-apache-flink-vs.-apache-storm/
 weight: 17
-layout: 'list'
 tags:
     - Stream Processing
     - Kafka

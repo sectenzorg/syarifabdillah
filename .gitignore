@@ -1,1 +1,10 @@
-public
+# Hugo build output and caches
+public/
+resources/_gen/
+.hugo_build.lock
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

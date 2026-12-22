@@ -1,11 +1,13 @@
 ---
 title: 'Load Testing: A Comprehensive Guide to Processes, Types, Best Practices, Tools, and More'
 date: 2023-07-11
+slug: load-testing-a-comprehensive-guide-to-processes-types-best-practices-tools-and-more
+aliases:
+    - /posts/load-testing---a-comprehensive-guide-to-processes-types-best-practices-tools-and-more/
 weight: 15
-layout: 'list'
 tags:
     - Load Testing
-    - Stress Testting
+    - Stress Testing
     - High Availability
     - Theory
 ---

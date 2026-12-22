@@ -1,9 +1,8 @@
 {{ define "main" }}
-<main role="main" class="posts">
+<main role="main" class="posts home">
     <div class="index-content">
-        {{ if .Site.Params.Portrait.Path }}
-        <img src="{{ .Site.Params.Portrait.Path }}" class="circle" alt="{{ .Site.Params.Portrait.Alt }}"
-            style="max-width:{{ .Site.Params.Portrait.MaxWidth }}" />
+        {{ with .Site.Params.Portrait.Path }}
+        <img src="{{ . }}" class="circle" alt="{{ $.Site.Params.Portrait.Alt }}" style="max-width:{{ $.Site.Params.Portrait.MaxWidth }}" />
         {{ end }}
 
         <h1 class="index-title">{{ .Site.Title }}</h1>
@@ -11,11 +10,42 @@
         <p class="index-subtitle">{{ . }}</p>
         {{- end }}
 
+        {{- with .Site.Params.homeIntro }}
+        <p class="index-intro">{{ . | markdownify }}</p>
+        {{- end }}
+
+        <div class="index-cta">
+            <a class="cta-btn cta-primary" href="{{ "resume/" | relURL }}">View Resume</a>
+            <a class="cta-btn" href="{{ "posts/" | relURL }}">Read Documentation</a>
+        </div>
+
         {{- with .Site.Params.social }}
         <div class="index-social">
             {{ partial "social-icons.html" . }}
         </div>
         {{- end }}
     </div>
+
+    {{- $posts := where .Site.RegularPages "Section" .Site.Params.contentTypeName }}
+    {{- with first (.Site.Params.homeRecentPosts | default 5) $posts.ByDate.Reverse }}
+    <section class="home-recent" aria-labelledby="recent-title">
+        <h2 id="recent-title" class="home-section-title">Latest Articles</h2>
+        <ul class="posts-list">
+            {{- range . }}
+            <li class="post-item">
+                <a href="{{ .RelPermalink }}">
+                    <span class="post-title">{{ .Title }}</span>
+                    <span class="post-day">
+                        <span class="post-reading-time">⚡ {{ .ReadingTime }}m</span>
+                        &nbsp;•&nbsp;
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                    </span>
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+        <p class="home-more"><a href="{{ "posts/" | relURL }}">All articles →</a></p>
+    </section>
+    {{- end }}
 </main>
 {{ end }}

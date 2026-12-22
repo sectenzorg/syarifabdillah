@@ -1,8 +1,10 @@
 ---
 title: 'Data Storage Showdown: Scale-Up vs. Scale-Out for Future-Ready Growth'
 date: '2024-10-03'
+slug: data-storage-showdown-scale-up-vs-scale-out-for-future-ready-growth
+aliases:
+    - /posts/data-storage-showdown---scale-up-vs.-scale-out-for-future-ready-growth/
 weight: 33
-layout: 'list'
 tags:
     - data storage
     - scale-up

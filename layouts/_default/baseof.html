@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang | default "en" }}">
+    <head>
+        {{ partial "head.html" . }}
+    </head>
+
+    <body>
+        <script>
+        /* Apply the saved or system color theme before first paint to avoid a light/dark flash. */
+        (function () {
+            var dark = {{ ne .Site.Params.defaultTheme "light" }};
+            try {
+                var saved = localStorage.getItem("theme");
+                if (saved) { dark = saved === "dark"; }
+                else if (window.matchMedia) { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; }
+            } catch (e) {}
+            if (dark) { document.body.classList.add("dark-theme"); }
+            var meta = document.querySelector("meta[name=theme-color]");
+            if (meta) { meta.setAttribute("content", dark ? "#0d1117" : "#ffffff"); }
+        })();
+        </script>
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        <div class="container">
+            {{ partial "header.html" . }}
+
+            <div class="content" id="main-content">
+                {{ block "main" . }}{{ end }}
+            </div>
+
+            {{ block "footer" . }}
+                {{ partial "footer.html" . }}
+            {{ end }}
+        </div>
+
+        {{ partial "javascript.html" . }}
+    </body>
+</html>

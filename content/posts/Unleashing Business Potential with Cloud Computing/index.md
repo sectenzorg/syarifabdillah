@@ -2,7 +2,6 @@
 title: 'Unleashing Business Potential with Cloud Computing'
 date: 2023-06-19
 weight: 5
-layout: 'list'
 tags:
     - Cloud Computing
     - Business
