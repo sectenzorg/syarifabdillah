@@ -174,18 +174,16 @@ build:
 `--cache-from` tells Docker to reuse layers from the existing `my-image:latest` image.
 
 ### 14. Optimize Image Pull Policy
-Set the "if-not-present" Docker image pull policy at the runner level so images are downloaded only when they are not already on the runner. This saves time and bandwidth.
+Set the `if-not-present` pull policy for the Docker executor in the runner's `config.toml`, so job images are downloaded only when they are not already on the runner. This saves time and bandwidth.
 
-```yaml
-variables:
-  DOCKER_IMAGE: "my-image:latest"
-job:
-  script:
-    - docker pull $DOCKER_IMAGE || true
-    - docker run $DOCKER_IMAGE
+```toml
+[[runners]]
+  executor = "docker"
+  [runners.docker]
+    pull_policy = ["if-not-present"]
 ```
 
-The idea is to pull the Docker image only when needed and avoid redundant downloads.
+With this policy the runner uses its local copy of an image instead of pulling it for every job. Only use it on runners you control: a job can then use any image already cached on that runner, and a mutable tag such as `latest` is not refreshed until the local copy is removed.
 
 ### 15. Enhance Compression for Caches and Artifacts
 Use FastZip for compression and tune its settings through `FF_USE_FASTZIP`, `ARTIFACT_COMPRESSION_LEVEL`, and `CACHE_COMPRESSION_LEVEL`.

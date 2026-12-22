@@ -39,7 +39,7 @@ Time-series data is used in many sectors:
 
 **3. Alerting:** Prometheus has built-in alerting, unlike Graphite, which often relies on external tools like Grafana for alerting functionalities.
 
-**4. Querying and Visualization:** Prometheus utilizes PromQL and provides basic visualization tools, while Graphite has its query language (GQL) and basic graphing capabilities, often complemented by Grafana.
+**4. Querying and Visualization:** Prometheus uses PromQL and provides basic visualization tools. Graphite has no separate query language: you query it by applying render functions such as `sumSeries()` or `movingAverage()` to metric paths, and it has basic graphing. Both are often paired with Grafana.
 
 **5. Service Discovery:** Prometheus supports dynamic service discovery, while Graphite focuses on data retention and storage flexibility.
 
