@@ -1,6 +1,7 @@
 {{- if and (ne .Params.toc false) (gt (len .Fragments.Headings) 0) (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
-<details class="toc-container" open>
-    <summary class="toc-title">Table of Contents</summary>
+{{- $n := strings.Count "<li>" (string .TableOfContents) }}
+<details class="toc-container"{{ if le $n 10 }} open{{ end }}>
+    <summary class="toc-title">Contents <span class="toc-count">{{ $n }} sections</span></summary>
     <div class="toc-content">
         {{ .TableOfContents }}
     </div>

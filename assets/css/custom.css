@@ -2221,3 +2221,298 @@ h4,
 .focus-name {
   font-size: 1.08rem;
 }
+
+/* ==========================================================================
+   Article page
+   ========================================================================== */
+.post-title {
+  font-size: clamp(1.9rem, 4.4vw, 2.7rem) !important;
+  line-height: 1.12 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Meta line: plain text, wraps as a sentence on small screens. */
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin: 14px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+/* Table of contents */
+.toc-container {
+  margin: 28px 0 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--color-border-subtle) !important;
+  border-radius: 12px !important;
+  background: var(--color-surface) !important;
+  font-size: 0.93rem !important;
+}
+
+.toc-title {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  list-style: none;
+  font-family: var(--font-main) !important;
+  font-size: 0.95rem;
+}
+
+.toc-title::-webkit-details-marker {
+  display: none;
+}
+
+.toc-title::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid var(--color-text-muted);
+  border-bottom: 2px solid var(--color-text-muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.toc-container[open] .toc-title::after {
+  transform: rotate(-135deg);
+}
+
+.toc-count {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.toc-content {
+  margin: 0 !important;
+  padding: 0 18px 14px;
+}
+
+.toc-content nav#TableOfContents > ul {
+  margin: 0 !important;
+  padding: 10px 0 0 !important;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.toc-content nav#TableOfContents ul ul {
+  margin: 2px 0 6px !important;
+  padding-left: 14px !important;
+  border-left: 1px solid var(--color-border-subtle);
+}
+
+.toc-content nav#TableOfContents li {
+  margin: 0 !important;
+}
+
+.toc-content nav#TableOfContents a {
+  display: block;
+  padding: 4px 0;
+  line-height: 1.45;
+}
+
+.toc-content nav#TableOfContents a:hover {
+  color: var(--color-accent) !important;
+}
+
+/* The opening sentence many articles start with is a blockquote: keep it quiet. */
+.post-content blockquote {
+  padding: 2px 0 2px 18px !important;
+  border-left: 3px solid var(--color-border) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  font-style: normal !important;
+  color: var(--color-text-body) !important;
+}
+
+/* Share bar: a ruled row instead of a box. */
+.share-bar {
+  margin: 3em 0 0 !important;
+  padding: 18px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--color-border-subtle) !important;
+  border-bottom: 1px solid var(--color-border-subtle) !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+.share-title {
+  font-family: var(--font-main) !important;
+  font-size: 0.95rem !important;
+}
+
+.share-btn {
+  height: 40px;
+  padding: 0 14px !important;
+  line-height: 1 !important;
+}
+
+.share-btn:hover {
+  transform: none !important;
+}
+
+/* Author box without the accent bar. */
+.author-box {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+}
+
+/* Tags */
+.post-tags ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-tags li {
+  margin: 0;
+}
+
+.post-tags li::before {
+  content: none !important;
+}
+
+.post-tags a {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+  color: var(--color-text-body) !important;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+.post-tags a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent) !important;
+}
+
+/* Related articles: ruled list like the article lists. */
+.related-posts {
+  margin-top: 48px;
+}
+
+.related-title {
+  font-size: 1.35rem !important;
+  margin: 0 0 10px !important;
+}
+
+.related-list {
+  gap: 0 !important;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.related-list li {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.related-list a {
+  padding: 14px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+.related-post-title {
+  transition: color 0.15s ease;
+}
+
+.related-list a:hover .related-post-title {
+  color: var(--color-accent);
+}
+
+/* Older / newer */
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.post-nav__link {
+  display: block;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease;
+}
+
+.post-nav__link:hover {
+  border-color: var(--color-accent);
+}
+
+.post-nav__link--next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.post-nav__label {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.post-nav__title {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-main);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.post-nav__link:hover .post-nav__title {
+  color: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  /* Only "Home / Documentation" on phones; the title is right below. */
+  .breadcrumbs li:last-child {
+    display: none;
+  }
+
+  .post-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-nav__link--next {
+    grid-column: auto;
+  }
+
+  .share-bar {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+}
+
+@media print {
+  .post-nav,
+  .post-tags {
+    display: none !important;
+  }
+}
+
+.share-btn {
+  box-sizing: border-box !important;
+  height: 40px !important;
+  margin: 0 !important;
+  vertical-align: middle;
+}
+
+.post-content > :first-child {
+  margin-top: 28px !important;
+}
+
+.post .post-content {
+  margin-top: 0 !important;
+}
