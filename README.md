@@ -60,8 +60,8 @@ If you rename an article's URL, add the old path under `aliases:` so it is redir
 ## Local Development
 
 ```bash
-git clone https://github.com/sectenzorg/personal-website.git
-cd personal-website
+git clone https://github.com/sectenzorg/syarifabdillah.git
+cd syarifabdillah
 hugo server -D
 ```
 
