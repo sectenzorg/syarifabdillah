@@ -91,7 +91,7 @@ disableAliases = true
   homeKicker = "Lead System Engineer · DevOps / SRE"
   homeSubtitle = "Infrastructure and platform engineering for banking, payment and enterprise production."
   homeIntro = "I build and run Kubernetes platforms, observability stacks and CI/CD pipelines. The documentation section collects my notes on these topics."
-  homeRecentPosts = 4
+  homeRecentPosts = 5
 
   # Directory name of your blog content (default is `content/posts`)
   contentTypeName = "posts"
