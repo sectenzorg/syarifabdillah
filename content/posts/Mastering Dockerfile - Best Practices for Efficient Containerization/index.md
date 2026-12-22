@@ -17,10 +17,10 @@ tags:
 ![dockerfile](./images/mastering-dockerfile.png)
 
 ## Introduction:
-Docker is a popular platform for containerization that allows developers to package their applications and dependencies into lightweight, portable containers. Writing efficient Dockerfiles is crucial to optimize container performance, reduce image size, and improve overall development and deployment workflows. In this blog post, we will explore 13 tips to enhance your Dockerfile writing skills and create efficient Docker images.
+Docker lets developers package applications and their dependencies into lightweight, portable containers. How you write the Dockerfile decides how large the image is, how fast it builds, and how secure it is. This post covers 13 tips for writing better Dockerfiles.
 
 ### 1. Start with a small base image:
-Utilize Alpine Linux or other minimal base images to reduce the size of your Docker image and include only the necessary binaries and libraries.
+Use Alpine Linux or other minimal base images to reduce the size of your Docker image and include only the necessary binaries and libraries.
 #### Example :
 ```
 FROM node:16.20.0 image size ~ 332.68 MB
@@ -36,7 +36,7 @@ RUN apt-get -y install nginx
 RUN apt-get -y install wget
 RUN apt-get -y install nano
 ```
-This above command can be written in the structured way to reduce the number of layers.
+The commands above can be combined into one to reduce the number of layers.
 
 ```
 RUN apt-get update \
@@ -46,13 +46,13 @@ RUN apt-get update \
 ```
 
 ### 3. Minimize the number of layers:
-Consolidate instructions and compress multiple RUN commands together using the Bash && operator to reduce the number of layers in your Docker image.
+Combine related instructions and chain RUN commands with the Bash && operator to reduce the number of layers in your Docker image.
 
 ### 4. Leverage the build cache:
-Docker caches intermediate layers, so order your instructions from least to most frequently changing content to maximize cache utilization and speed up build times.
+Docker caches intermediate layers, so order your instructions from least to most frequently changing content. More layers then come from cache and builds run faster.
 
 ### 5. Order steps by changing content frequency:
-Place the most frequently changing steps at the end of your Dockerfile to take advantage of the build cache for unchanged layers during iterative development and faster rebuilds.
+Put the most frequently changing steps at the end of your Dockerfile, so unchanged layers come from the build cache and rebuilds during development are faster.
 #### Example :
 ```
 FROM debian
@@ -61,7 +61,7 @@ RUN apt-get update\
     && apt-get -y install openjdk-8
 CMD [“java”, “-jar”, “/app/app.jar”]
 ```
-You can write above dockefile as
+You can write the Dockerfile above as
 
 ```
 FROM debian
@@ -79,10 +79,10 @@ ADD /foo.tar.gz /tmp/
 ```
 
 ### 7. Install only what you need:
-Avoid installing extra or unnecessary packages to minimize image complexity, dependencies, file sizes, and build times. Use the "--no-install-recommends" option when installing packages.
+Skip extra packages. Each one adds dependencies, image size, and build time. Use the "--no-install-recommends" option when installing packages.
 
 ### 8. Use specific tags for official images:
-Instead of relying on the "latest" tag, use specific tags for official images to ensure consistency and avoid unexpected changes in your Docker image.
+Instead of relying on the "latest" tag, use specific tags for official images so your builds stay consistent and the base image does not change under you.
 #### Example :
 ```
 FROM ubuntu
@@ -102,16 +102,16 @@ CMD [“java”, “-jar”, “/app/app.jar”]
 ```
 
 ### 9. Avoid storing sensitive information in Dockerfiles:
-Do not include secret or sensitive information directly in Dockerfiles, as images can be accessed by others, compromising security. Utilize environment variables or secret management solutions.
+Do not put secrets or sensitive information directly in Dockerfiles. Other people can read images, and anything in them. Use environment variables or a secret management solution instead.
 
 ### 10. Avoid installing SSH or similar services:
-Minimize potential security vulnerabilities by excluding SSH or other services that may expose unnecessary open ports in your container.
+Leave out SSH and other services that open ports your container does not need. Each one is another attack surface.
 
 ### 11. Utilize .dockerignore file:
-Create a .dockerignore file to exclude unnecessary files and directories from the build context, improving build speed and reducing the size of the Docker image.
+Create a .dockerignore file to exclude files and directories the build does not need from the build context. Builds get faster and the image gets smaller.
 
 ### 12. Utilize multi-stage builds:
-Leverage multi-stage builds to reduce the final image size by separating build dependencies from the runtime environment. This allows you to discard unnecessary build artifacts and libraries.
+Use multi-stage builds to separate build dependencies from the runtime environment. The final image only contains what the application needs to run, without build artifacts and libraries.
 #### Example :
 ```
 # Stage 1: Build the application
@@ -129,7 +129,7 @@ CMD ["java", "-jar", "app.jar"]
 ```
 
 ### 13. Run containers as non-root user:
-Enhance container security by running your application as a non-root user, creating a dedicated user inside the container and setting appropriate file system permissions.
+Run your application as a non-root user: create a dedicated user inside the container and set the file system permissions it needs.
 #### Example :
 ```
 FROM alpine:3.12 as builder
@@ -150,9 +150,9 @@ ENTRYPOINT ["./myapp"]
 ---
 
 ## Conclusion:
-By following these 13 tips, you can optimize your Dockerfile writing and containerization process, leading to more efficient Docker images, improved performance, reduced image size, enhanced security, and streamlined development and deployment workflows. Incorporating these best practices will help you maximize the benefits of Docker and containerization in your projects.
+Small base images, fewer layers, cache-friendly ordering, .dockerignore, and multi-stage builds make images smaller and builds faster. Pinned tags keep builds reproducible, and keeping secrets and SSH out of the image and running as a non-root user make containers safer.
 
-Remember, writing efficient Dockerfiles is an iterative process, and you can adapt these tips based on your specific use cases and requirements. Happy containerizing!
+Treat these tips as a starting point and adapt them to your own use cases. You will refine a Dockerfile over several iterations.
 
 &nbsp;
 #### Reference:

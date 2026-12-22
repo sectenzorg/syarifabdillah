@@ -13,39 +13,39 @@ tags:
 ![ms-theory](./images/micro-services.png)
 
 ## Introduction:
-Microservices architecture has revolutionized the development and management of server-side code, enabling faster development, maintainability, and scalability. However, implementing this pattern effectively requires adherence to certain best practices. In this article, we will explore the fundamental principles that can help you create an efficient microservices ecosystem while avoiding architectural complexities.
+Microservices changed how server-side code is built and run: teams can develop faster, and services are easier to maintain and scale. Getting those benefits, without ending up with a tangled architecture, depends on a few practices. Here are nine of them.
 
 ### 1. Adopt the Single Responsibility Principle:
-The Single Responsibility Principle (SRP) emphasizes that each microservice should have a well-defined responsibility and should not try to accomplish too much. By adhering to SRP, you can achieve maintainable, scalable, and easier-to-understand code. Ensure that each microservice has a clear purpose and avoid unnecessary integration between services.
+Under the Single Responsibility Principle (SRP), each microservice has one well-defined responsibility and does not try to do too much. Code that follows SRP is easier to maintain, scale, and understand. Give each microservice a clear purpose and avoid unnecessary integration between services.
 
 ### 2. Build teams with clear responsibilities:
-To develop a microservices architecture, it is crucial to build teams that have clear responsibilities. Consider establishing cross-functional teams comprising members from various roles, such as UI/UX developers, front-end developers, back-end developers, database admins, and QAs. This approach facilitates efficient communication, bug resolution, feature development, and deployment.
+A microservices architecture needs teams with clear responsibilities. Consider cross-functional teams that include UI/UX developers, front-end developers, back-end developers, database admins, and QAs. This makes communication, bug fixing, feature development, and deployment faster.
 
 ### 3. Use the right tools and frameworks:
-Selecting the appropriate tools and frameworks is essential for successful implementation. Consider using tools like Jenkins, Docker, Postman, Kubernetes, Logstash, DevSecOps, and GitHub for automation, containerization, testing, deployment, monitoring, and code management. These proven technologies can significantly support your microservices architecture.
+Pick your tools and frameworks carefully. Jenkins, Docker, Postman, Kubernetes, Logstash, DevSecOps, and GitHub cover automation, containerization, testing, deployment, monitoring, and code management. They are proven and well suited to microservices.
 
 ### 4. Keep asynchronous communication between microservices:
-Maximize the use of asynchronous communication between microservices whenever possible. Asynchronous communication reduces dependencies and allows each service to complete its tasks independently, enhancing overall application efficiency. By leveraging tools like message queues or event-driven architectures, you can achieve loose coupling and improved scalability.
+Use asynchronous communication between microservices wherever you can. It reduces dependencies and lets each service finish its work independently, which makes the whole application more efficient. Message queues or event-driven architectures give you loose coupling and better scalability.
 
 ### 5. Adopt the DevSecOps model and secure microservices:
-Security is paramount in microservices architecture. Implementing DevSecOps practices ensures continuous integration, continuous delivery, and increased security measures. This approach combines development, security, and operations to deliver high-quality, secure code efficiently. DevSecOps promotes security assurance, reduces vulnerabilities, enhances product quality, and increases productivity.
+Security matters a lot in a microservices architecture. DevSecOps combines development, security, and operations, with security built into continuous integration and continuous delivery. It reduces vulnerabilities and improves product quality and productivity.
 
 ### 6. Use a separate data store for each microservice:
-To reduce latency and improve security, consider using a separate data store for each microservice whenever possible. While shared database servers can be utilized for multiple services with logical separation, maintaining separate data stores provides better isolation and scalability. Minimize dependencies between microservices by ensuring their data remains private.
+To reduce latency and improve security, give each microservice its own data store where possible. You can share a database server between services with logical separation, but separate data stores give better isolation and scalability. Keep each service's data private to minimize dependencies between microservices.
 
 ### 7. Deploy each microservice separately:
-Deploying microservices independently offers numerous advantages, including streamlined coordination, ease of maintenance, and efficient upgrade efforts. Aim for dedicated infrastructures to isolate microservices and prevent cascading failures. Consider deploying multiple service instances per host, per container, or per virtual machine, depending on your specific needs.
+Deploying microservices independently means less coordination, easier maintenance, and simpler upgrades. Use dedicated infrastructure where you can to isolate microservices and prevent cascading failures. Depending on your needs, run multiple service instances per host, one per container, or one per virtual machine.
 
 ### 8. Orchestrating microservices:
-Orchestration is crucial for successful microservices architecture. Utilize container orchestration platforms such as Kubernetes, AKS, ECS, or Azure Container Apps to manage container provisioning, deployment, load balancing, scaling, and network communication. These platforms simplify the management of microservices and enhance overall system resilience.
+You will need orchestration. Container orchestration platforms such as Kubernetes, AKS, ECS, or Azure Container Apps handle container provisioning, deployment, load balancing, scaling, and network communication. They make microservices easier to manage and the system more resilient.
 
 ### 9. Use an effective monitoring system:
-Monitoring microservices is vital for ensuring their optimal performance and resource utilization. Implement a robust monitoring system that provides real-time insights into the health and performance of each service. Tools like AWS CloudWatch, Jaeger, Datadog, Graphite, and Prometheus offer comprehensive monitoring and observability solutions for microservices architectures.
+Monitor your microservices to keep performance and resource usage in check. Use a monitoring system that shows the health and performance of each service in real time. AWS CloudWatch, Jaeger, Datadog, Graphite, and Prometheus all provide monitoring and observability for microservices.
 
 &nbsp;
 
 ## Conclusion:
-By adhering to these best practices, you can build an efficient microservices ecosystem that maximizes scalability, maintainability, and development speed. Embrace the principles of SRP, establish clear team responsibilities, choose the right tools and frameworks, promote asynchronous communication, prioritize security with DevSecOps.
+These practices help you get the scalability, maintainability, and development speed that microservices promise. In short: follow SRP, give teams clear responsibilities, choose the right tools, prefer asynchronous communication, build security in with DevSecOps, keep a data store per service, deploy services independently, use an orchestrator, and monitor everything.
 
 &nbsp;
 #### Reference:

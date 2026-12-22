@@ -19,7 +19,7 @@ tags:
 ![k8s-theory](./images/bare-metal-k8s.png)
 
 ## Introduction:
-Living in a software-defined world, the choice of running Kubernetes on bare metal may seem unconventional. However, there are compelling reasons to consider bare-metal Kubernetes clusters. In this blog post, we delve into the benefits and drawbacks of leveraging bare-metal servers as Kubernetes control plane and worker nodes, examining when this approach is advantageous and when virtual machines may be a better fit.
+Most Kubernetes clusters run on virtual machines, so running Kubernetes on bare metal may seem unusual. There are good reasons to do it, though. This post covers the benefits and drawbacks of using bare-metal servers as Kubernetes control plane and worker nodes, when that makes sense, and when virtual machines are the better fit.
 
 ### Section 1: What Is Kubernetes on Bare Metal?
 - Definition of bare-metal Kubernetes
@@ -34,7 +34,7 @@ Living in a software-defined world, the choice of running Kubernetes on bare met
 - Resource allocation advantages due to the absence of hypervisors and guest operating systems
 
 2. Direct Access to Hardware
-- Leveraging bare-metal Kubernetes to tap into hardware components, such as GPUs
+- Using bare-metal Kubernetes to access hardware components, such as GPUs
 - Suitability for GPU-dependent workloads like AI/ML applications
 
 3. Simplicity
@@ -64,7 +64,7 @@ Living in a software-defined world, the choice of running Kubernetes on bare met
 &nbsp;
 
 ## Conclusion:
-In summary, bare-metal Kubernetes excels in use cases where performance is paramount, simplification through reduced node count is desired, or direct GPU access is essential. However, for most other scenarios, virtual machines offer greater flexibility and resilience. By considering these pros and cons, you can make an informed decision when choosing between bare-metal Kubernetes and virtual machines for your specific requirements.
+Bare-metal Kubernetes makes sense when performance matters most, when you want fewer nodes to manage, or when workloads need direct GPU access. For most other cases, virtual machines give more flexibility and resilience.
 
 &nbsp;
 #### Reference:

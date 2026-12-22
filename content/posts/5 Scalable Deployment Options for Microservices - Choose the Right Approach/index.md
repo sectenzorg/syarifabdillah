@@ -16,27 +16,27 @@ tags:
 ![ms-theory](./images/ms.png)
 
 ## Introduction:
-Explore five effective deployment options for microservices, including processes, containers, cloud-based solutions, orchestrators like Kubernetes, and the convenience of serverless deployments. Make an informed decision based on your application's scalability needs and optimize your microservice architecture.
+There are five common ways to deploy microservices: plain processes, containers, managed container services, orchestrators like Kubernetes, and serverless functions. Which one fits depends mostly on how far your application needs to scale.
 
 ### Option 1: Single Machine, Multiple Processes
-Running microservices as processes on a single machine is a lightweight and convenient approach, ideal for small applications. Benefits include low overhead, ease of troubleshooting, and fixed billing. However, this option lacks scalability, has a single point of failure, and requires custom deployment scripts. It serves as a great starting point to learn the basics of microservices but may not suffice for larger applications.
+Running microservices as processes on one machine is the simplest option and works for small applications. Overhead is low, troubleshooting is easy, and billing is fixed. On the other hand, it does not scale, the machine is a single point of failure, and you have to write your own deployment scripts. It is a good way to learn the basics of microservices, but larger applications will outgrow it.
 
 ### Option 2: Multiple Machines and Processes
-Scaling beyond a single machine involves distributing microservices across multiple machines. Horizontal scaling enhances availability, but challenges arise, such as correlating log files, collecting metrics, handling upgrades, and managing traffic fluctuations. This option suits applications with spare machines and relatively simple services, but as complexity grows, containerization becomes necessary.
+The next step is to spread microservices across several machines. Horizontal scaling improves availability, but brings new problems: correlating log files, collecting metrics, handling upgrades, and dealing with traffic spikes. This works if you have spare machines and fairly simple services. As complexity grows, you will need containers.
 
 ### Option 3: Deploying Microservices with Containers
-Containers provide a solution to the challenges faced in direct process deployments. They offer isolation, concurrency, less overhead, and resource control. By encapsulating microservices in containers, deployment and monitoring become more manageable. Containers can be run directly on servers or through managed container services, such as AWS Fargate or Heroku. Managed services eliminate server management but may introduce vendor lock-in and resource limitations.
+Containers fix many of the problems of deploying raw processes. They give you isolation, concurrency, lower overhead, and resource limits, and they make deployment and monitoring easier. You can run containers directly on your servers or on a managed container service such as AWS Fargate or Heroku. Managed services remove server management, but can bring vendor lock-in and resource limits.
 
 ### Option 4: Orchestrators
-Orchestrators like Kubernetes or Nomad excel at managing large-scale container deployments. With extensive features for container management, routing, security, and more, orchestrators are a popular choice for microservice architectures. Kubernetes, in particular, is widely supported and offers a codified desired state approach. However, the complexity of orchestrators, administrative burden, and the need for specialized skill sets are notable considerations. Managed Kubernetes clusters can ease the administrative workload.
+Orchestrators like Kubernetes or Nomad are built to manage containers at large scale. They handle container management, routing, security, and more, which is why they are a common choice for microservices. Kubernetes in particular is widely supported and lets you declare the desired state in code. The cost is complexity, administrative work, and the need for specialized skills. A managed Kubernetes cluster takes some of the admin work off your hands.
 
 ### Option 5: Deploying Microservices as Serverless Functions
-Serverless architectures, exemplified by AWS Lambda and Google Cloud Functions, offer an alternative approach. Running code on-demand in the cloud eliminates the need for servers, with easy scalability and pay-per-use billing. Serverless functions are convenient for prototyping and provide infinite scalability. However, downsides include vendor lock-in, potential cold start delays, limited resources and runtimes, and unpredictable billing.
+Serverless platforms such as AWS Lambda and Google Cloud Functions run your code on demand in the cloud, so there are no servers to manage. Scaling is automatic and billing is pay-per-use. Serverless is handy for prototypes and scales almost without limit. The downsides are vendor lock-in, cold start delays, limited resources and runtimes, and billing that is hard to predict.
 
 &nbsp;
 
 ## Conclusion:
-Choosing the right deployment method for microservices involves evaluating factors such as application size, scalability requirements, infrastructure management preferences, and the skill sets of the development team. The options discussed range from simple single-machine deployments to advanced orchestrators and serverless architectures. It is common for organizations to utilize a combination of deployment methods, leveraging bare-metal servers, virtual machines, Kubernetes, and serverless functions. By selecting the most suitable deployment option for each aspect of the application, developers can maximize the benefits of microservices while minimizing tradeoffs.
+The right deployment method depends on application size, how much you need to scale, how much infrastructure you want to manage, and what your team knows. The options go from a single machine up to orchestrators and serverless. Many organizations mix them, running parts of the system on bare-metal servers, virtual machines, Kubernetes, and serverless functions. Pick the option that fits each part of the application rather than one for everything.
 
 &nbsp;
 #### Reference:
