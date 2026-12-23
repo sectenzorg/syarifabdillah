@@ -9,7 +9,7 @@
     <channel>
         <title>{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ .Site.Title }}{{ end }}</title>
         <link>{{ .Permalink }}</link>
-        <description>{{ .Params.description | default (printf "Recent content on %s" .Site.Title) }}</description>
+        <description>{{ .Description | default (printf "Recent content on %s" .Site.Title) }}</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>{{ .Site.Language.Locale | default "en-us" }}</language>
         {{- with .Site.Copyright }}
@@ -30,7 +30,7 @@
             {{- range .Params.tags }}
             <category>{{ . }}</category>
             {{- end }}
-            <description>{{ .Params.description | default .Summary | plainify | html }}</description>
+            <description>{{ .Description | default .Summary | plainify | html }}</description>
             <content:encoded>{{ printf "<![CDATA[%s]]>" .Content | safeHTML }}</content:encoded>
         </item>
         {{- end }}

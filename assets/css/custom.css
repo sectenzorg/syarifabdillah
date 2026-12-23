@@ -35,6 +35,19 @@
   --font-code: 'Fira Code', Consolas, Monaco, monospace;
   --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
+  /* Type scale: every font-size on the site uses one of these. */
+  --fs-xs: 0.75rem;    /* 12: uppercase labels, counts */
+  --fs-sm: 0.875rem;   /* 14: meta, dates, chips, tags, breadcrumbs */
+  --fs-md: 0.9375rem;  /* 15: buttons, nav, descriptions, tables */
+  --fs-base: 1rem;     /* 16: UI text, About/Resume body */
+  --fs-body: 1.0625rem; /* 17: article prose and lead paragraphs */
+  --fs-lg: 1.125rem;   /* 18: card and list titles, h4 */
+  --fs-xl: 1.25rem;    /* 20: h3 */
+  --fs-2xl: 1.5rem;    /* 24: h2 */
+  --fs-3xl: clamp(1.625rem, 3vw, 2rem);         /* 26-32: section titles */
+  --fs-title: clamp(2rem, 4.4vw, 2.625rem);     /* 32-42: page titles */
+  --fs-hero: clamp(2.125rem, 6vw, 3.5rem);      /* 34-56: home hero */
+
   --color-bg: #ffffff;
   --color-surface: #f8fafc;
   --color-border: #cbd5e1;
@@ -105,7 +118,7 @@
   right: 16px;
   padding: 6px 12px;
   font-family: var(--font-code);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--color-text-main);
   background: var(--color-surface);
@@ -142,7 +155,7 @@
   background-color: var(--color-text-main) !important;
   color: var(--color-bg) !important;
   font-family: var(--font-main) !important;
-  font-size: 0.88rem !important;
+  font-size: var(--fs-md) !important;
   font-weight: 600 !important;
   border-radius: 6px !important;
   text-decoration: none !important;
@@ -180,7 +193,7 @@
   border: 1px solid var(--color-border) !important;
   padding: 5px 12px !important;
   border-radius: 20px !important;
-  font-size: 0.82rem !important;
+  font-size: var(--fs-sm) !important;
   font-family: var(--font-main) !important;
   font-weight: 500 !important;
   cursor: pointer !important;
@@ -219,7 +232,7 @@ body {
   font-family: var(--font-main) !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.75;
+  line-height: 1.6;
   letter-spacing: -0.01em;
   transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden !important;
@@ -302,7 +315,7 @@ main,
 .logo__text {
   font-family: var(--font-code) !important;
   font-weight: 600 !important;
-  font-size: 1.1rem !important;
+  font-size: var(--fs-lg) !important;
   color: #0f172a !important;
   transition: color 0.2s ease !important;
 }
@@ -358,7 +371,7 @@ main,
 .menu__inner li a {
   font-family: var(--font-main) !important;
   font-weight: 600 !important;
-  font-size: 0.92rem !important;
+  font-size: var(--fs-md) !important;
   color: var(--color-text-main) !important;
   padding: 6px 12px !important;
   border-radius: 6px !important;
@@ -396,7 +409,7 @@ main,
   align-items: center;
   padding: 6px 12px;
   font-family: var(--font-code);
-  font-size: 0.83rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   background: var(--color-code-bg);
   color: var(--color-text-main);
@@ -416,9 +429,6 @@ main,
 
 /* Post Titles & Meta Headers */
 .post-title {
-  font-family: var(--font-main) !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
   color: var(--color-text-main) !important;
   margin-top: 0 !important;
   text-align: left !important;
@@ -432,8 +442,8 @@ main,
 /* Main Article Content */
 .post-content {
   font-family: var(--font-main) !important;
-  font-size: 1.05rem !important;
-  line-height: 1.8 !important;
+  font-size: var(--fs-body) !important;
+  line-height: 1.75 !important;
   color: var(--color-text-body) !important;
   text-align: left !important;
   word-break: break-word;
@@ -461,17 +471,17 @@ main,
 }
 
 .post-content h2 {
-  font-size: 1.45rem !important;
+  font-size: var(--fs-2xl) !important;
   padding-bottom: 6px !important;
   border-bottom: 1px solid var(--color-border) !important;
 }
 
 .post-content h3 {
-  font-size: 1.22rem !important;
+  font-size: var(--fs-xl) !important;
 }
 
 .post-content h4 {
-  font-size: 1.08rem !important;
+  font-size: var(--fs-lg) !important;
 }
 
 /* Heading anchor links */
@@ -530,7 +540,7 @@ main,
 
 .post-content li {
   margin: 0.35em 0 !important;
-  line-height: 1.7 !important;
+  line-height: inherit !important;
 }
 
 .post-content li strong {
@@ -562,7 +572,7 @@ a.cv-download-btn,
   color: #ffffff !important;
   font-family: var(--font-main) !important;
   font-weight: 600 !important;
-  font-size: 0.95rem !important;
+  font-size: var(--fs-md) !important;
   border-radius: 6px !important;
   text-decoration: none !important;
   box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25) !important;
@@ -614,7 +624,7 @@ a.cv-download-btn svg,
   align-items: center !important;
   gap: 6px !important;
   font-family: var(--font-main) !important;
-  font-size: 0.88rem !important;
+  font-size: var(--fs-sm) !important;
   font-weight: 600 !important;
   color: var(--color-text-main) !important;
   background-color: var(--color-bg) !important;
@@ -655,7 +665,7 @@ a.cv-download-btn svg,
 .post-content pre code {
   background: transparent !important;
   padding: 0 !important;
-  font-size: 0.9rem !important;
+  font-size: var(--fs-sm) !important;
   color: var(--color-pre-text) !important;
 }
 
@@ -665,7 +675,7 @@ a.cv-download-btn svg,
   right: 8px;
   padding: 5px 10px;
   font-family: var(--font-code);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: #94a3b8;
   background: rgba(255, 255, 255, 0.1);
@@ -720,7 +730,7 @@ a.cv-download-btn svg,
   width: 100% !important;
   border-collapse: collapse !important;
   margin: 1.8em 0 !important;
-  font-size: 0.92rem !important;
+  font-size: var(--fs-md) !important;
   display: block !important;
   overflow-x: auto !important;
   max-width: 100% !important;
@@ -756,7 +766,7 @@ a.cv-download-btn svg,
 
 .post-year {
   font-family: var(--font-code) !important;
-  font-size: 1.2rem !important;
+  font-size: var(--fs-lg) !important;
   font-weight: 700 !important;
   color: var(--color-accent) !important;
   margin-bottom: 12px !important;
@@ -787,7 +797,7 @@ a.cv-download-btn svg,
 }
 
 .post-item .post-title {
-  font-size: 0.98rem !important;
+  font-size: var(--fs-base) !important;
   font-weight: 600 !important;
   margin: 0 !important;
   color: var(--color-text-main) !important;
@@ -799,7 +809,7 @@ a.cv-download-btn svg,
   border-top: 1px solid var(--color-border) !important;
   padding: 24px 16px !important;
   margin-top: auto !important;
-  font-size: 0.88rem !important;
+  font-size: var(--fs-sm) !important;
   color: #334155 !important;
   width: 100% !important;
   box-sizing: border-box !important;
@@ -827,7 +837,7 @@ a.cv-download-btn svg,
   gap: 8px 16px !important;
   width: 100% !important;
   box-sizing: border-box !important;
-  font-size: 0.88rem !important;
+  font-size: var(--fs-sm) !important;
   color: inherit !important;
 }
 
@@ -870,19 +880,18 @@ a.cv-download-btn svg,
 
 .index-title {
   font-family: var(--font-main) !important;
-  font-size: clamp(1.75rem, 5vw, 2.75rem) !important;
-  font-weight: 800 !important;
+  font-size: var(--fs-hero) !important;
   color: var(--color-text-main) !important;
   margin: 0 0 12px 0 !important;
   letter-spacing: -0.03em !important;
-  line-height: 1.2 !important;
+  line-height: 1.1 !important;
   text-align: left !important;
   word-wrap: break-word !important;
   overflow-wrap: break-word !important;
 }
 
 .index-subtitle {
-  font-size: clamp(0.95rem, 2.7vw, 1.12rem) !important;
+  font-size: var(--fs-lg) !important;
   color: var(--color-text-body) !important;
   max-width: 680px !important;
   margin: 0 0 24px 0 !important;
@@ -900,10 +909,6 @@ a.cv-download-btn svg,
 
 /* Small screens */
 @media (max-width: 768px) {
-  html {
-    font-size: 15px;
-  }
-
   .container {
     padding: 0 16px !important;
   }
@@ -917,23 +922,8 @@ a.cv-download-btn svg,
     gap: 8px !important;
   }
 
-  .index-title {
-    font-size: 1.5rem !important;
-    line-height: 1.25 !important;
-    margin-bottom: 8px !important;
-    text-align: left !important;
-  }
-
-  .index-subtitle {
-    font-size: 0.9rem !important;
-    line-height: 1.55 !important;
-    margin-bottom: 18px !important;
-    text-align: left !important;
-  }
-
   .footer {
     padding: 18px 16px !important;
-    font-size: 0.82rem !important;
   }
 
   .footer__content {
@@ -979,7 +969,7 @@ a.cv-download-btn svg,
     width: 100% !important;
     text-align: left !important;
     padding: 8px 12px !important;
-    font-size: 0.92rem !important;
+    font-size: var(--fs-md) !important;
     font-weight: 500 !important;
     color: var(--color-text-main) !important;
     border-radius: 6px !important;
@@ -996,11 +986,6 @@ a.cv-download-btn svg,
   .posts {
     padding: 0 12px !important;
     margin: 16px auto !important;
-  }
-
-  .post-title {
-    font-size: 1.45rem !important;
-    line-height: 1.3 !important;
   }
 
   .post-item a {
@@ -1186,8 +1171,8 @@ summary:focus-visible,
   max-width: 640px;
   margin: 0.8em 0 0;
   color: var(--color-text-muted);
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: var(--fs-body);
+  line-height: 1.65;
 }
 
 .index-cta {
@@ -1206,7 +1191,7 @@ summary:focus-visible,
   border: 1px solid var(--color-border);
   color: var(--color-text-main) !important;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   text-decoration: none !important;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
@@ -1271,14 +1256,14 @@ summary:focus-visible,
 
 .related-post-meta {
   display: block;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--color-text-muted);
 }
 
 .search-status {
   min-height: 1.4em;
   margin: 0 0 0.8em;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--color-text-muted);
 }
 
@@ -1295,7 +1280,7 @@ summary:focus-visible,
 
 .term-count {
   margin-left: 4px;
-  font-size: 0.8em;
+  font-size: var(--fs-xs);
   color: var(--color-text-muted);
 }
 
@@ -1333,7 +1318,7 @@ summary:focus-visible,
 /* Breadcrumbs */
 .breadcrumbs {
   margin: 0 0 0.8em;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--color-text-muted);
 }
 
@@ -1399,14 +1384,14 @@ summary:focus-visible,
 
 .author-box__bio {
   margin-top: 6px !important;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   color: var(--color-text-body);
   line-height: 1.6;
 }
 
 .author-box__links {
   margin-top: 8px !important;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 
 .author-box a {
@@ -1432,7 +1417,7 @@ kbd {
 
 .search-hint {
   margin: 6px 0 0;
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--color-text-muted);
 }
 
@@ -1528,9 +1513,8 @@ time,
   border-radius: 999px;
   background: var(--color-bg);
   color: var(--color-text-body);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
 .hero-kicker .status-dot {
@@ -1550,14 +1534,14 @@ time,
 }
 
 .hero .index-title {
-  font-size: clamp(2.1rem, 6vw, 3.4rem) !important;
+  font-size: var(--fs-hero) !important;
   letter-spacing: -0.035em !important;
   line-height: 1.08 !important;
   margin-bottom: 16px !important;
 }
 
 .hero .index-subtitle {
-  font-size: clamp(1.05rem, 2.6vw, 1.3rem) !important;
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem) !important;
   font-weight: 500;
   color: var(--color-text-main) !important;
   line-height: 1.45 !important;
@@ -1593,16 +1577,16 @@ time,
 }
 
 .hero-stat dt {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--color-text-muted);
 }
 
 .hero-stat dd {
   margin: 4px 0 0;
-  font-size: 1.05rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--color-text-main);
   line-height: 1.35;
@@ -1659,7 +1643,7 @@ time,
 }
 
 .focus-desc {
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--color-text-muted);
 }
@@ -1687,7 +1671,7 @@ time,
 .posts .posts-group .post-year {
   position: static !important;
   font-family: var(--font-display) !important;
-  font-size: 1.05rem !important;
+  font-size: var(--fs-lg) !important;
   font-weight: 600 !important;
   letter-spacing: 0 !important;
   color: var(--color-text-main) !important;
@@ -1718,10 +1702,6 @@ time,
     padding-top: 28px;
   }
 
-  .hero .index-title {
-    font-size: 2rem !important;
-  }
-
   .hero-stats {
     grid-template-columns: 1fr;
   }
@@ -1742,7 +1722,7 @@ time,
 
   .hero-stat dd {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: var(--fs-md);
     text-align: right;
   }
 
@@ -1767,9 +1747,9 @@ time,
 .section-title {
   margin: 0 0 16px;
   font-family: var(--font-main);
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-size: var(--fs-3xl);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.025em;
   color: var(--color-text-main);
   text-transform: none;
@@ -1810,7 +1790,6 @@ time,
 }
 
 .split__head .section-title {
-  font-size: clamp(1.6rem, 2.6vw, 1.85rem);
   white-space: nowrap;
 }
 
@@ -1850,7 +1829,7 @@ time,
 .row__date {
   padding-top: 3px;
   color: var(--color-text-muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -1871,7 +1850,7 @@ time,
   display: block;
   margin-top: 6px;
   color: var(--color-text-body);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   line-height: 1.6;
 }
 
@@ -1879,7 +1858,7 @@ time,
   display: block;
   margin-top: 10px;
   color: var(--color-text-muted);
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
 }
 
 /* Documentation: the year sits above its list. */
@@ -1901,10 +1880,6 @@ time,
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 4px !important;
     padding: 18px 0 !important;
-  }
-
-  .row__title {
-    font-size: 1.05rem;
   }
 }
 
@@ -1934,20 +1909,20 @@ h4,
 }
 
 .row__title {
-  font-size: 1.18rem;
+  font-size: var(--fs-lg);
   letter-spacing: -0.015em;
 }
 
 .focus-name {
-  font-size: 1.08rem;
+  font-size: var(--fs-lg);
 }
 
 /* ==========================================================================
    Article page
    ========================================================================== */
 .post-title {
-  font-size: clamp(1.9rem, 4.4vw, 2.7rem) !important;
-  line-height: 1.12 !important;
+  font-size: var(--fs-title) !important;
+  line-height: 1.15 !important;
   margin-bottom: 0 !important;
 }
 
@@ -1958,7 +1933,7 @@ h4,
   gap: 2px 8px;
   margin: 14px 0 0;
   color: var(--color-text-muted);
-  font-size: 0.92rem;
+  font-size: var(--fs-md);
 }
 
 /* Table of contents */
@@ -1968,7 +1943,7 @@ h4,
   border: 1px solid var(--color-border-subtle) !important;
   border-radius: 12px !important;
   background: var(--color-surface) !important;
-  font-size: 0.93rem !important;
+  font-size: var(--fs-md) !important;
 }
 
 .toc-title {
@@ -1978,7 +1953,7 @@ h4,
   padding: 14px 18px;
   list-style: none;
   font-family: var(--font-main) !important;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
 }
 
 .toc-title::-webkit-details-marker {
@@ -2003,7 +1978,7 @@ h4,
 .toc-count {
   color: var(--color-text-muted);
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .toc-content {
@@ -2060,7 +2035,7 @@ h4,
 
 .share-title {
   font-family: var(--font-main) !important;
-  font-size: 0.95rem !important;
+  font-size: var(--fs-md) !important;
 }
 
 .share-btn {
@@ -2104,7 +2079,7 @@ h4,
   border: 1px solid var(--color-border-subtle);
   border-radius: 999px;
   color: var(--color-text-body) !important;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   text-decoration: none !important;
 }
@@ -2120,7 +2095,7 @@ h4,
 }
 
 .related-title {
-  font-size: 1.35rem !important;
+  font-size: var(--fs-2xl) !important;
   margin: 0 0 10px !important;
 }
 
@@ -2177,7 +2152,7 @@ h4,
 .post-nav__label {
   display: block;
   color: var(--color-text-muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
 }
 
@@ -2251,7 +2226,7 @@ h4,
   margin: 0 !important;
   color: var(--color-text-main);
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: var(--fs-3xl);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -2260,7 +2235,7 @@ h4,
 .post-content .resume-role {
   margin: 6px 0 0 !important;
   color: var(--color-text-muted);
-  font-size: 0.98rem;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -2276,7 +2251,7 @@ h4,
 .post-content .resume-contact li {
   margin: 0 !important;
   padding: 0 !important;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -2289,7 +2264,7 @@ h4,
 .resume-contact span {
   display: block;
   color: var(--color-text-muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
 }
 
@@ -2308,7 +2283,7 @@ h4,
   border-radius: 8px;
   color: var(--color-text-main) !important;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   text-decoration: none !important;
 }
 
@@ -2337,7 +2312,7 @@ h4,
 .post-content .job-place {
   margin: 2px 0 0 !important;
   color: var(--color-text-muted);
-  font-size: 0.92rem;
+  font-size: var(--fs-sm);
 }
 
 .post-content .job-role {
@@ -2363,7 +2338,7 @@ h4,
 
 .job-role span {
   color: var(--color-text-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2380,7 +2355,7 @@ h4,
 /* About */
 .post-content .about-lead {
   color: var(--color-text-main);
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
   line-height: 1.6;
 }
 
@@ -2388,7 +2363,7 @@ h4,
   padding: 6px 13px !important;
   border-radius: 999px !important;
   font-family: var(--font-main) !important;
-  font-size: 0.88rem !important;
+  font-size: var(--fs-sm) !important;
   font-weight: 500 !important;
   cursor: default;
 }
@@ -2416,21 +2391,21 @@ h4,
 
 .timeline__when {
   color: var(--color-text-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
   padding-top: 2px;
 }
 
 .timeline__what {
   color: var(--color-text-muted);
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
 .timeline__what strong {
   display: block;
   color: var(--color-text-main);
-  font-size: 1rem;
+  font-size: var(--fs-base);
 }
 
 @media (max-width: 760px) {
@@ -2490,7 +2465,7 @@ h4,
 
 .list-kicker {
   margin: 0 0 6px;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
 }
 
@@ -2511,7 +2486,7 @@ h4,
   max-width: 38em;
   margin: 12px 0 0;
   color: var(--color-text-muted);
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 
@@ -2533,7 +2508,7 @@ h4,
   height: 48px;
   padding: 0 16px 0 44px !important;
   border-radius: 10px !important;
-  font-size: 1rem !important;
+  font-size: var(--fs-base) !important;
 }
 
 #post-search-input:focus {
@@ -2546,7 +2521,7 @@ h4,
 .terms-heading {
   margin: 28px 0 0 !important;
   font-family: var(--font-display) !important;
-  font-size: 1.1rem !important;
+  font-size: var(--fs-lg) !important;
   font-weight: 600 !important;
   color: var(--color-text-main) !important;
 }
@@ -2566,7 +2541,7 @@ h4,
   background: var(--color-bg);
   color: var(--color-text-main) !important;
   font-family: var(--font-main) !important;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   text-decoration: none !important;
   transition: border-color 0.15s ease, color 0.15s ease;
@@ -2582,7 +2557,7 @@ h4,
 .terms-cloud .term-count {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2599,11 +2574,11 @@ h4,
 }
 
 /* ==========================================================================
-   About and Resume: one type scale (12 / 14 / 16 / 18 / 22 / 28 px)
+   About and Resume: same scale as articles, slightly denser body
    ========================================================================== */
 :is(.page-about, .page-resume) .post-content p,
 :is(.page-about, .page-resume) .post-content li {
-  font-size: 16px !important;
+  font-size: var(--fs-base) !important;
   line-height: 1.65 !important;
 }
 
@@ -2630,13 +2605,13 @@ h4,
 :is(.page-about, .page-resume) .post-content h2 {
   margin: 48px 0 18px !important;
   padding-bottom: 10px !important;
-  font-size: 22px !important;
+  font-size: var(--fs-2xl) !important;
   line-height: 1.3 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: -0.02em !important;
 }
 
 :is(.page-about, .page-resume) .post-content h3 {
-  font-size: 18px !important;
+  font-size: var(--fs-lg) !important;
   line-height: 1.35 !important;
   letter-spacing: -0.005em !important;
 }
@@ -2645,21 +2620,21 @@ h4,
   font-size: 0.85em !important;
 }
 
-/* Secondary text: 14px */
+/* Secondary text */
 :is(.page-about, .page-resume) .post-content :is(.resume-role, .job-place, .timeline__when, .timeline__what, .job-role span) {
-  font-size: 14px !important;
+  font-size: var(--fs-sm) !important;
   line-height: 1.5 !important;
 }
 
 :is(.page-about, .page-resume) .post-content .timeline__what strong {
   margin-bottom: 2px;
-  font-size: 16px !important;
+  font-size: var(--fs-base) !important;
   line-height: 1.4 !important;
 }
 
 :is(.page-about, .page-resume) .post-content .timeline li {
   padding: 16px 0 !important;
-  font-size: 14px !important;
+  font-size: var(--fs-sm) !important;
   line-height: 1.5 !important;
 }
 
@@ -2670,13 +2645,13 @@ h4,
 /* Contact grid: small caps label, 15px value */
 :is(.page-about, .page-resume) .post-content .resume-contact li {
   margin: 0 !important;
-  font-size: 15px !important;
+  font-size: var(--fs-md) !important;
   line-height: 1.5 !important;
 }
 
 :is(.page-about, .page-resume) .resume-contact span {
   margin-bottom: 2px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2684,7 +2659,7 @@ h4,
 
 /* Header block */
 .page-resume .post-content .resume-name {
-  font-size: 28px !important;
+  font-size: var(--fs-3xl) !important;
   line-height: 1.2 !important;
   letter-spacing: -0.015em !important;
 }
@@ -2695,13 +2670,13 @@ h4,
 
 .page-about .post-content .about-lead {
   margin: 20px 0 20px !important;
-  font-size: 18px !important;
+  font-size: var(--fs-lg) !important;
   line-height: 1.6 !important;
   color: var(--color-text-main);
 }
 
 .page-about .tech-chip {
-  font-size: 14px !important;
+  font-size: var(--fs-sm) !important;
   line-height: 1.4 !important;
 }
 
@@ -2709,7 +2684,7 @@ h4,
 :is(.page-about, .page-resume) .post-content :is(a.cv-download-btn, a.btn-secondary) {
   min-height: 44px;
   padding: 0 18px !important;
-  font-size: 15px !important;
+  font-size: var(--fs-md) !important;
   line-height: 1 !important;
   box-sizing: border-box;
 }
@@ -2734,7 +2709,7 @@ h4,
 }
 
 .page-resume .post-content .job-role strong {
-  font-size: 16px;
+  font-size: var(--fs-base);
 }
 
 .page-resume .post-content h3 + ul li {
@@ -2750,8 +2725,30 @@ h4,
   margin-bottom: 0 !important;
 }
 
-@media (max-width: 760px) {
-  .page-resume .post-content .resume-name {
-    font-size: 24px !important;
-  }
+/* ==========================================================================
+   Type scale: pieces the theme still sized on its own
+   ========================================================================== */
+/* List pages and 404 use the same page-title size as articles. */
+.list-head h1,
+.error-page h1 {
+  font-size: var(--fs-title) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.035em !important;
+}
+
+/* The theme sets Courier New and 0.95rem on code outside articles. */
+code,
+pre {
+  font-family: var(--font-code);
+}
+
+.related-post-title,
+.post-nav__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  line-height: 1.4;
+}
+
+figcaption {
+  font-size: var(--fs-sm) !important;
 }
