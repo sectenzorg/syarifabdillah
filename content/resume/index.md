@@ -24,12 +24,12 @@ description: "Resume of Syarip Muhammad Abdillah - Lead System Engineer speciali
 
 ## Professional Profile
 
-Lead System Engineer specializing in infrastructure and platform engineering, with 6+ years of experience supporting mission-critical banking, payment, and enterprise production environments. Strong background in Kubernetes, Linux, CI/CD, Harbor, observability, DevSecOps, hybrid cloud, high availability, incident response, and infrastructure automation. Experienced in improving infrastructure reliability, operating cloud-native platforms, strengthening secure operations, and driving continuous improvement across production services. Contributed to a national-scale platform from initial setup to production-ready operations and supported successful scale testing for 1,000,000 users through Kubernetes, GitLab CI/CD, Harbor, monitoring, log management, and DevSecOps controls.
+Lead System Engineer specializing in infrastructure and platform engineering, with 6+ years of experience supporting mission-critical banking, payment, and enterprise production environments. Strong background in Kubernetes, Linux, CI/CD, Harbor, observability, DevSecOps, hybrid cloud, high availability, incident response, and infrastructure automation. Experienced in improving infrastructure reliability, operating cloud-native platforms, strengthening secure operations, and driving continuous improvement across production services. Took a national-scale platform from initial setup to production-ready operations and supported its successful scale test for 1,000,000 users, delivering Kubernetes, GitLab CI/CD, Harbor, monitoring, log management, and DevSecOps controls.
 
 ## Key Achievements
 
-- **National-Scale Platform Delivery** Operationalized a national-scale platform from initial setup into production-ready infrastructure using Kubernetes, CI/CD, container registry, monitoring, logging, and DevSecOps controls.
-- **Large-Scale Load Testing (1,000,000 Users)** Supported successful scale testing for 1,000,000 users by strengthening deployment workflow, infrastructure readiness, health monitoring, alerting, and troubleshooting practices.
+- **National-Scale Platform Delivery** Took a national-scale platform from initial setup to production-ready infrastructure using Kubernetes, CI/CD, container registry, monitoring, logging, and DevSecOps controls.
+- **Large-Scale Load Testing (1,000,000 Users)** Supported a successful scale test for 1,000,000 users by strengthening the deployment workflow, infrastructure readiness, health monitoring, alerting, and troubleshooting practices.
 - **End-to-End Observability** Implemented end-to-end observability with Uptime Kuma, Grafana, Loki, Grafana Alloy, Prometheus, and Node Exporter for uptime, metrics, logs, infrastructure health, and incident visibility.
 - **DevSecOps Quality Gates** Integrated DevSecOps quality and security checks using SonarQube, OWASP ZAP, Semgrep, Aqua Security, and Trivy for SAST, DAST, container scanning, and vulnerability follow-up.
 - **High Availability & Reliability** Improved production reliability through high availability patterns using HAProxy, NGINX, Traefik, Kong API Gateway, DMZ architecture, WAF, and structured operational coordination.
@@ -49,11 +49,11 @@ Lead System Engineer specializing in infrastructure and platform engineering, wi
 ### PT Bringin Inti Teknologi (bitcorp.)
 
 <p class="job-place">Jakarta, Indonesia</p>
-<p class="job-role"><strong>Lead System Engineer</strong><span>January 2025 - Present</span></p>
+<p class="job-role"><strong>Lead System Engineer</strong><span>January 2025 – Present</span></p>
 
 - Lead infrastructure and platform engineering support for banking, payment, and enterprise-grade production environments, focusing on reliability, security, operational readiness, and continuous improvement.
 - Built and operationalized the infrastructure of a national-scale platform using Kubernetes, GitLab CI/CD, Harbor registry, Uptime Kuma, Grafana, Loki, Grafana Alloy, Prometheus, Node Exporter, SonarQube, OWASP ZAP, Semgrep, Aqua Security, and Trivy.
-- Supported successful large-scale testing for 1,000,000 users by strengthening deployment readiness, observability, platform health checks, and cross-team operational coordination.
+- Supported a successful large-scale test for 1,000,000 users by strengthening deployment readiness, observability, platform health checks, and cross-team operational coordination.
 - Managed and supported TigerGraph platform deployment for Anti-Money Laundering (AML) workloads across VM and bare-metal environments.
 - Supported implementation and reporting of Kong API Gateway inside a DMZ architecture for secure service integration and controlled API exposure.
 - Designed and maintained high availability patterns using HAProxy, NGINX, Traefik, reverse proxy, WAF, and secure infrastructure routing for large-scale payment and EDC-related platforms.
@@ -61,7 +61,7 @@ Lead System Engineer specializing in infrastructure and platform engineering, wi
 - Implemented ISO 27001-aligned security practices, threat monitoring with Wazuh, vulnerability follow-up, infrastructure hardening, and secure operations for critical systems.
 - Supported infrastructure migration and relocation initiatives involving servers, firewall coordination, Google Cloud Platform environments, and production service continuity.
 
-<p class="job-role"><strong>System Engineer</strong><span>July 2020 - December 2024</span></p>
+<p class="job-role"><strong>System Engineer</strong><span>July 2020 – December 2024</span></p>
 
 - Operated cloud and on-premise infrastructure across Linux, Windows Server, AWS, Google Cloud Platform, Docker, Kubernetes, VMware, Proxmox, Nutanix, and production service platforms.
 - Improved CI/CD workflows by assisting development teams with GitLab CI/CD, GitHub Actions, automation practices, deployment troubleshooting, and release support.
@@ -74,7 +74,7 @@ Lead System Engineer specializing in infrastructure and platform engineering, wi
 ### WIR Group
 
 <p class="job-place">West Jakarta, Indonesia</p>
-<p class="job-role"><strong>System and Network Administrator Intern</strong><span>January 2019 - June 2019</span></p>
+<p class="job-role"><strong>System and Network Administrator Intern</strong><span>January 2019 – June 2019</span></p>
 
 - Administered MikroTik routers, UBNT access points, NAS storage, hosting environments, and server monitoring activities for internal infrastructure operations.
 - Assisted database server migration, backup, restore, and maintenance activities; supported Proxmox virtualization and basic automation using Ansible.
@@ -82,9 +82,9 @@ Lead System Engineer specializing in infrastructure and platform engineering, wi
 
 ## Selected Project Experience
 
-- **National-Scale Platform: Kubernetes Platform, CI/CD, Observability & DevSecOps** Set up and supported Kubernetes-based platform operations, GitLab CI/CD, Harbor registry, observability stack, and DevSecOps tooling; supported successful 1,000,000 users testing.
+- **National-Scale Platform: Kubernetes, CI/CD, Observability & DevSecOps** Set up and supported Kubernetes-based platform operations, GitLab CI/CD, Harbor registry, observability stack, and DevSecOps tooling; supported a successful scale test for 1,000,000 users.
 - **Banking / Payment / EDC Infrastructure** Configured reverse proxy, load balancing, WAF, monitoring, security hardening, and infrastructure services for payment and EDC-related systems.
-- **AML Graph Platform - TigerGraph** Supported deployment and operational management of TigerGraph platform for Anti-Money Laundering workloads across VM and bare-metal infrastructure.
+- **AML Graph Platform: TigerGraph** Supported deployment and operational management of TigerGraph platform for Anti-Money Laundering workloads across VM and bare-metal infrastructure.
 - **SOC & Threat Monitoring Platform** Deployed and supported Wazuh, IDS/IPS, Kafka, ELK Stack, centralized logging, alerting, and security monitoring workflows.
 - **Kong API Gateway in DMZ** Supported API Gateway implementation and reporting for controlled service integrations, security boundaries, and production operational visibility.
 - **BRILink Microsite / PARI / BRIDGE / Localoka / New Pasar.id** Installed and configured servers, performed hardening, monitoring, vulnerability patching, SAST/DAST support, and production issue troubleshooting.
@@ -121,12 +121,12 @@ Verified digital badges: [credly.com/users/syarifabdillah](https://credly.com/us
 
 ## Education
 
-- **Universitas Budi Luhur** — *Master of Computer Science* (2025 - 2027)
-- **Universitas Terbuka** — *Bachelor of Information System*, GPA 3.55 (2021 - 2025)
-- **SMK Wikrama Bogor** — *Computer and Network Engineering* (2017 - 2020)
+- **Universitas Budi Luhur** — *Master of Computer Science* (2025 – 2027)
+- **Universitas Terbuka** — *Bachelor of Information System*, GPA 3.55 (2021 – 2025)
+- **SMK Wikrama Bogor** — *Computer and Network Engineering* (2017 – 2020)
 
 ## Honors & Languages
 
 - **Best Graduate** — Computer and Network Engineering, SMK Wikrama Bogor, 2020
 - **2nd Place** — LKS IT Network System Administration, Bogor City, 2019
-- **Languages:** Indonesian (Native / Full Professional), English (Limited Working / Professional Communication)
+- **Languages:** Indonesian (Native / Full Professional), English (Limited Working, used for professional communication)

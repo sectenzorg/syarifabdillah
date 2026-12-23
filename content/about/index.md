@@ -8,7 +8,7 @@ description: "About Syarip Muhammad Abdillah - Lead System Engineer specializing
 ---
 <p class="about-lead">I am Syarip Muhammad Abdillah, a Lead System Engineer at PT Bringin Inti Teknologi (bitcorp.) in Jakarta. For more than six years I have run infrastructure for banking, payment and enterprise production environments.</p>
 
-My work covers Kubernetes platforms, CI/CD with GitLab and Harbor, observability with Prometheus, Grafana, Loki and Grafana Alloy, and security checks inside the delivery pipeline. Recent work includes taking a national-scale platform from initial setup to production and supporting its scale test for 1,000,000 users.
+My work covers Kubernetes platforms, CI/CD with GitLab and Harbor, observability with Prometheus, Grafana, Loki and Grafana Alloy, and security checks inside the delivery pipeline. Recent work includes taking a national-scale platform from initial setup to production and supporting its successful scale test for 1,000,000 users.
 
 The [documentation](/posts/) section collects my notes on these topics. The full career history is on the [resume](/resume/) page.
 
@@ -29,17 +29,17 @@ The [documentation](/posts/) section collects my notes on these topics. The full
 ## Experience
 
 <ul class="timeline">
-  <li><span class="timeline__when">2025 - now</span><span class="timeline__what"><strong>Lead System Engineer</strong>PT Bringin Inti Teknologi (bitcorp.)</span></li>
-  <li><span class="timeline__when">2020 - 2024</span><span class="timeline__what"><strong>System Engineer</strong>PT Bringin Inti Teknologi (bitcorp.)</span></li>
+  <li><span class="timeline__when">2025 – now</span><span class="timeline__what"><strong>Lead System Engineer</strong>PT Bringin Inti Teknologi (bitcorp.)</span></li>
+  <li><span class="timeline__when">2020 – 2024</span><span class="timeline__what"><strong>System Engineer</strong>PT Bringin Inti Teknologi (bitcorp.)</span></li>
   <li><span class="timeline__when">2019</span><span class="timeline__what"><strong>System and Network Administrator Intern</strong>WIR Group</span></li>
 </ul>
 
 ## Education
 
 <ul class="timeline">
-  <li><span class="timeline__when">2025 - 2027</span><span class="timeline__what"><strong>Master of Computer Science (in progress)</strong>Universitas Budi Luhur</span></li>
-  <li><span class="timeline__when">2021 - 2025</span><span class="timeline__what"><strong>Bachelor of Information System</strong>Universitas Terbuka</span></li>
-  <li><span class="timeline__when">2017 - 2020</span><span class="timeline__what"><strong>Computer and Network Engineering</strong>SMK Wikrama Bogor</span></li>
+  <li><span class="timeline__when">2025 – 2027</span><span class="timeline__what"><strong>Master of Computer Science (in progress)</strong>Universitas Budi Luhur</span></li>
+  <li><span class="timeline__when">2021 – 2025</span><span class="timeline__what"><strong>Bachelor of Information System</strong>Universitas Terbuka</span></li>
+  <li><span class="timeline__when">2017 – 2020</span><span class="timeline__what"><strong>Computer and Network Engineering</strong>SMK Wikrama Bogor</span></li>
 </ul>
 
 ## Contact
