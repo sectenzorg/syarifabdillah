@@ -4,7 +4,9 @@ command = "hugo --gc --minify"
 
 [build.environment]
 # Keep in sync with the local Hugo version (see README).
-HUGO_VERSION = "0.164.0"
+HUGO_VERSION = "0.173.0"
+# Hugo 0.173+ compiles SCSS with Dart Sass; Netlify installs this version.
+DART_SASS_VERSION = "2.3.0"
 HUGO_ENV = "production"
 HUGO_ENABLEGITINFO = "false"
 

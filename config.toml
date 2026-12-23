@@ -46,9 +46,12 @@ disableAliases = true
     weight = 80
 
 [imaging]
-  quality = 78
   resampleFilter = "Lanczos"
   anchor = "Smart"
+  [imaging.jpeg]
+    quality = 78
+  [imaging.webp]
+    quality = 78
   [imaging.exif]
     disableDate = true
     disableLatLong = true

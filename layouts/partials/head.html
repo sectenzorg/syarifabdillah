@@ -1,8 +1,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- $description := "" -}}
-{{- if .Params.description -}}
-  {{- $description = .Params.description -}}
+{{- if .Description -}}
+  {{- $description = .Description -}}
 {{- else if .IsHome -}}
   {{- $description = .Site.Params.description -}}
 {{- else if .IsPage -}}
@@ -75,7 +75,9 @@
 <link rel="preload" href="{{ "fonts/space-grotesk-latin-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
 <!-- Styles: inlined to avoid a render-blocking request -->
-{{- $theme := resources.Get "scss/main.scss" | toCSS (dict "outputStyle" "compressed") }}
+{{- /* Dart Sass (Hugo 0.173+ no longer bundles LibSass). The vendored theme still uses @import; it is not edited, so that notice is silenced. */}}
+{{- $sassOpts := dict "transpiler" "dartsass" "outputStyle" "compressed" "silenceDeprecations" (slice "import") }}
+{{- $theme := resources.Get "scss/main.scss" | css.Sass $sassOpts }}
 {{- $custom := resources.Get "css/custom.css" | minify }}
 <style>{{ $theme.Content | safeCSS }}{{ $custom.Content | safeCSS }}</style>
 

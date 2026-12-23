@@ -10,5 +10,5 @@
 
 ## Articles
 {{ range (where .Site.RegularPages "Section" .Site.Params.contentTypeName).ByDate.Reverse }}
-- [{{ .Title }}]({{ .Permalink }}): {{ .Params.description | default (.Summary | plainify) }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | default (.Summary | plainify) }}
 {{- end }}

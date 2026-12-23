@@ -24,7 +24,8 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 
 ## Tech Stack
 
-- **Static site generator:** Hugo Extended **v0.164.0** (same version locally, on Netlify and in CI)
+- **Static site generator:** Hugo Extended **v0.173.0** (same version locally, on Netlify and in CI)
+- **Sass:** Dart Sass **2.3.0** on `PATH` (Hugo no longer bundles LibSass; Netlify and CI install it from `DART_SASS_VERSION`)
 - **Theme base:** Hello Friend NG, vendored in `themes/` and customized through project-level overrides in `layouts/` and `assets/`
 - **Styling:** `assets/css/custom.css` (minified and inlined at build time)
 - **Hosting:** Netlify (`netlify.toml`)
