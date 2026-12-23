@@ -12,7 +12,7 @@ jobs:
       HUGO_VERSION: 0.173.0
       DART_SASS_VERSION: 2.3.0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Hugo (extended)
         run: |
