@@ -17,8 +17,9 @@
   font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 500 700;
-  /* Preloaded; "optional" avoids a layout shift when headings reflow on a late swap. */
-  font-display: optional;
+  /* Preloaded, so the swap is near-instant. "optional" left headings in the fallback
+     font on a cold first visit, so the same heading looked different between pages. */
+  font-display: swap;
   src: url("/fonts/space-grotesk-latin-var.woff2") format("woff2");
 }
 
@@ -745,7 +746,7 @@ a.cv-download-btn svg,
 
 .post-content th {
   background-color: var(--color-surface) !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   color: var(--color-text-main) !important;
 }
 
@@ -1378,7 +1379,7 @@ summary:focus-visible,
 }
 
 .author-box__name {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-main);
 }
 
@@ -1586,8 +1587,9 @@ time,
 
 .hero-stat dd {
   margin: 4px 0 0;
+  font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-main);
   line-height: 1.35;
 }
@@ -2751,4 +2753,13 @@ pre {
 
 figcaption {
   font-size: var(--fs-sm) !important;
+}
+
+/* Phones: the two home buttons share the row evenly instead of stacking at different widths. */
+@media (max-width: 480px) {
+  .index-cta .cta-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    white-space: nowrap;
+  }
 }

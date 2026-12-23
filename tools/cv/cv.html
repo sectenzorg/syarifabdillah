@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syarip Muhammad Abdillah - ATS CV</title>
+<!--
+  Source of static/Syarip_Muhammad_Abdillah_CV_ATS.pdf. Rebuild with: python tools/cv/build.py
+  ATS rules: one column, real text, standard fonts, no tables, icons, images or text boxes,
+  standard section names, plain bullets. Keep the wording in step with content/resume/index.md.
+-->
+<style>
+  @page { size: Letter; margin: 0.55in 0.6in; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: Calibri, Carlito, Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.32;
+    color: #111827;
+    /* No "fi"/"fl" ligatures: ATS parsers read them as one odd glyph and miss keywords. */
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 21pt;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    color: #0b1f44;
+  }
+  .headline {
+    margin: 3pt 0 0;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+  .contact {
+    margin: 4pt 0 0;
+    font-size: 9.5pt;
+    color: #374151;
+  }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 {
+    margin: 11pt 0 4pt;
+    padding-bottom: 2pt;
+    border-bottom: 1pt solid #1e3a8a;
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0b1f44;
+    break-after: avoid;
+  }
+  h3 {
+    margin: 7pt 0 0;
+    font-size: 10.5pt;
+    font-weight: 700;
+    break-after: avoid;
+  }
+  p { margin: 0; }
+  .role {
+    display: flex;
+    justify-content: space-between;
+    gap: 12pt;
+    margin: 2pt 0 2pt;
+    break-after: avoid;
+  }
+  .role strong { color: #1e3a8a; }
+  .role span { color: #374151; white-space: nowrap; }
+  ul { margin: 2pt 0 0; padding-left: 13pt; }
+  li { margin: 0 0 2.2pt; padding-left: 1pt; break-inside: avoid; }
+  li::marker { color: #1e3a8a; }
+  .skills li { margin-bottom: 2.5pt; }
+  .label { font-weight: 700; }
+  .muted { color: #374151; }
+</style>
+</head>
+<body>
+
+<h1>SYARIP MUHAMMAD ABDILLAH</h1>
+<p class="headline">Lead System Engineer | Infrastructure &amp; Platform Engineering | DevOps / SRE | Kubernetes | DevSecOps</p>
+<p class="contact">Jakarta, Indonesia | +62 851-5538-3121 | <a href="mailto:abdillahsyarip@gmail.com">abdillahsyarip@gmail.com</a> | <a href="https://linkedin.com/in/syarifabdillah">linkedin.com/in/syarifabdillah</a> | <a href="https://syarifabdillah.my.id">syarifabdillah.my.id</a> | <a href="https://github.com/sectenzorg">github.com/sectenzorg</a> | <a href="https://credly.com/users/syarifabdillah">credly.com/users/syarifabdillah</a></p>
+
+<h2>Professional Summary</h2>
+<p>Lead System Engineer specializing in infrastructure and platform engineering, with 6+ years of experience supporting mission-critical banking, payment, and enterprise production environments. Strong background in Kubernetes, Linux, CI/CD, Harbor, observability, DevSecOps, hybrid cloud, high availability, incident response, and infrastructure automation. Took a national-scale platform from initial setup to production-ready operations and supported its successful scale test for 1,000,000 users, delivering Kubernetes, GitLab CI/CD, Harbor, monitoring, log management, and DevSecOps controls.</p>
+
+<h2>Key Achievements</h2>
+<ul>
+  <li><span class="label">National-Scale Platform Delivery:</span> Took a national-scale platform from initial setup to production-ready infrastructure using Kubernetes, CI/CD, container registry, monitoring, logging, and DevSecOps controls.</li>
+  <li><span class="label">Large-Scale Load Testing (1,000,000 Users):</span> Supported a successful scale test for 1,000,000 users by strengthening the deployment workflow, infrastructure readiness, health monitoring, alerting, and troubleshooting practices.</li>
+  <li><span class="label">End-to-End Observability:</span> Implemented Uptime Kuma, Grafana, Loki, Grafana Alloy, Prometheus, and Node Exporter for uptime, metrics, logs, infrastructure health, and incident visibility.</li>
+  <li><span class="label">DevSecOps Quality Gates:</span> Integrated SonarQube, OWASP ZAP, Semgrep, Aqua Security, and Trivy for SAST, DAST, container scanning, and vulnerability follow-up.</li>
+  <li><span class="label">High Availability &amp; Reliability:</span> Improved production reliability with HAProxy, NGINX, Traefik, Kong API Gateway, DMZ architecture, WAF, and structured operational coordination.</li>
+  <li><span class="label">Enterprise Support:</span> Supported banking, payment, AML, EDC, SOC, and customer-facing platforms across cloud, <span style="white-space: nowrap">on-premise</span>, VM, bare-metal, and hybrid environments.</li>
+</ul>
+
+<h2>Core Skills</h2>
+<ul class="skills">
+  <li><span class="label">Infrastructure &amp; Platform Engineering:</span> Linux, Windows Server, Kubernetes, Docker, VMware, Proxmox, Nutanix, HPE SimpliVity, Bare Metal, HCI, Server Maintenance, Platform Operations, High Availability</li>
+  <li><span class="label">DevOps, CI/CD &amp; Automation:</span> GitLab CI/CD, GitHub Actions, Harbor, Jenkins, Ansible, Bash, Git, Release Support, Pipeline Improvement, Infrastructure Automation, GitOps</li>
+  <li><span class="label">Observability &amp; Reliability:</span> Prometheus, Grafana, Loki, Grafana Alloy, Node Exporter, Uptime Kuma, ELK Stack, Zabbix, SLA/SLO/SLI, Alerting, Incident Response, RCA</li>
+  <li><span class="label">DevSecOps &amp; Security:</span> SonarQube, OWASP ZAP, Semgrep, Aqua Security, Trivy, Wazuh, ModSecurity WAF, Barracuda, SAST, DAST, Vulnerability Management, Hardening, ISO 27001</li>
+  <li><span class="label">Network, Gateway &amp; HA:</span> HAProxy, NGINX, Traefik, Kong API Gateway, Reverse Proxy, Load Balancing, DMZ Architecture, Firewall Coordination, MikroTik, Cisco Routing &amp; Switching</li>
+  <li><span class="label">Cloud, Data &amp; Middleware:</span> Google Cloud Platform (GCP), AWS, Kafka, Confluent, Apache Druid, TigerGraph, MinIO, MySQL, PostgreSQL, Redis, RabbitMQ</li>
+</ul>
+
+<h2>Professional Experience</h2>
+
+<h3>PT Bringin Inti Teknologi (bitcorp.) | Jakarta, Indonesia</h3>
+<p class="role"><strong>Lead System Engineer</strong><span>January 2025 – Present</span></p>
+<ul>
+  <li>Lead infrastructure and platform engineering for banking, payment, and enterprise-grade production environments, focusing on reliability, security, operational readiness, and continuous improvement.</li>
+  <li>Built and operationalized the infrastructure of a national-scale platform using Kubernetes, GitLab CI/CD, Harbor registry, Uptime Kuma, Grafana, Loki, Grafana Alloy, Prometheus, Node Exporter, SonarQube, OWASP ZAP, Semgrep, Aqua Security, and Trivy.</li>
+  <li>Supported a successful large-scale test for 1,000,000 users by strengthening deployment readiness, observability, platform health checks, and cross-team operational coordination.</li>
+  <li>Managed and supported TigerGraph platform deployment for Anti-Money Laundering (AML) workloads across VM and bare-metal environments.</li>
+  <li>Supported implementation and reporting of Kong API Gateway inside a DMZ architecture for secure service integration and controlled API exposure.</li>
+  <li>Designed and maintained high availability patterns using HAProxy, NGINX, Traefik, reverse proxy, WAF, and secure routing for large-scale payment and EDC platforms.</li>
+  <li>Monitored service availability and performance with SLA, SLO, and SLI practices; handled production incidents, troubleshooting, coordination, and RCA.</li>
+  <li>Implemented ISO 27001-aligned security practices, threat monitoring with Wazuh, vulnerability follow-up, infrastructure hardening, and secure operations for critical systems.</li>
+  <li>Supported infrastructure migration and relocation involving servers, firewall coordination, Google Cloud Platform environments, and production service continuity.</li>
+</ul>
+
+<p class="role"><strong>System Engineer</strong><span>July 2020 – December 2024</span></p>
+<ul>
+  <li>Operated cloud and on-premise infrastructure across Linux, Windows Server, AWS, Google Cloud Platform, Docker, Kubernetes, VMware, Proxmox, and Nutanix.</li>
+  <li>Improved CI/CD workflows with GitLab CI/CD and GitHub Actions, automation practices, deployment troubleshooting, and release support for development teams.</li>
+  <li>Implemented and maintained observability platforms including ELK Stack, Grafana, Zabbix, uptime monitoring bots, centralized logging, and service availability dashboards.</li>
+  <li>Configured load balancers, reverse proxies, and WAF controls using NGINX, HAProxy, ModSecurity, and cloud infrastructure patterns.</li>
+  <li>Automated security testing and quality gates using SonarQube, SAST/DAST practices, CI/CD integration, and vulnerability remediation workflows.</li>
+  <li>Installed, configured, and maintained SOC and security monitoring components including Wazuh, IDS/IPS, Kafka, ELK Stack, Apache Druid, and Confluent.</li>
+  <li>Performed server setup, hardening, backup and restore, patching, monitoring, and production troubleshooting for multiple customer-facing platforms.</li>
+</ul>
+
+<h3>WIR Group | West Jakarta, Indonesia</h3>
+<p class="role"><strong>System and Network Administrator Intern</strong><span>January 2019 – June 2019</span></p>
+<ul>
+  <li>Administered MikroTik routers, UBNT access points, NAS storage, hosting environments, and server monitoring for internal infrastructure operations.</li>
+  <li>Assisted database server migration, backup, restore, and maintenance; supported Proxmox virtualization and basic automation with Ansible.</li>
+  <li>Performed basic security testing and network troubleshooting using Nmap, Burp Suite, and diagnostic tools.</li>
+</ul>
+
+<h2>Selected Projects</h2>
+<ul>
+  <li><span class="label">National-Scale Platform: Kubernetes, CI/CD, Observability &amp; DevSecOps:</span> Set up and supported Kubernetes platform operations, GitLab CI/CD, Harbor registry, observability stack, and DevSecOps tooling; supported a successful scale test for 1,000,000 users.</li>
+  <li><span class="label">Banking, Payment &amp; EDC Infrastructure:</span> Configured reverse proxy, load balancing, WAF, monitoring, security hardening, and infrastructure services for payment and EDC systems.</li>
+  <li><span class="label">AML Graph Platform: TigerGraph:</span> Supported deployment and operational management of TigerGraph for Anti-Money Laundering workloads across VM and bare-metal infrastructure.</li>
+  <li><span class="label">SOC &amp; Threat Monitoring Platform:</span> Deployed and supported Wazuh, IDS/IPS, Kafka, ELK Stack, centralized logging, alerting, and security monitoring workflows.</li>
+  <li><span class="label">Kong API Gateway in DMZ:</span> Supported API Gateway implementation and reporting for controlled service integrations, security boundaries, and operational visibility.</li>
+  <li><span class="label">BRILink Microsite, PARI, BRIDGE, Localoka, New Pasar.id:</span> Installed and configured servers; performed hardening, monitoring, vulnerability patching, SAST/DAST support, and production troubleshooting.</li>
+  <li><span class="label">Hybrid Cloud &amp; HCI Infrastructure:</span> Supported environments on GCP, AWS, HPE SimpliVity, Nutanix, VMware, Proxmox, Linux, Windows Server, and bare metal.</li>
+</ul>
+
+<h2>Certifications &amp; Training</h2>
+<p class="muted">Verified digital badges: credly.com/users/syarifabdillah</p>
+<ul>
+  <li><span class="label">Cloud &amp; Infrastructure:</span> Google Cloud Computing Foundations Certificate; CompTIA Cloud+ Advanced; IBM Cloud SRE Essentials; OpenStack Administration; Kubernetes Administration; Zerto Certified Associate; Docker, GitLab, AWS and DevOps trainings</li>
+  <li><span class="label">Security &amp; Network:</span> Google Cloud Cybersecurity Certificate; Fortinet Certified Fundamentals; Fortinet Certified Associate; Apex One Certified Professional; IBM QRadar SIEM Foundation; CyberArk Certified Trustee; CNSS Certified Network Security Specialist; Multicloud Network Associate</li>
+  <li><span class="label">Data &amp; Platform Engineering:</span> TigerGraph Associate; ArangoDB Professional</li>
+</ul>
+
+<h2>Education</h2>
+<ul>
+  <li><span class="label">Universitas Budi Luhur:</span> Master of Computer Science, 2025 – 2027 (in progress)</li>
+  <li><span class="label">Universitas Terbuka:</span> Bachelor of Information System, GPA 3.55, 2021 – 2025</li>
+  <li><span class="label">SMK Wikrama Bogor:</span> Computer and Network Engineering, 2017 – 2020</li>
+</ul>
+
+<h2>Honors &amp; Languages</h2>
+<ul>
+  <li><span class="label">Best Graduate:</span> Computer and Network Engineering, SMK Wikrama Bogor, 2020</li>
+  <li><span class="label">2nd Place:</span> LKS IT Network System Administration, Bogor City, 2019</li>
+  <li><span class="label">Languages:</span> Indonesian (Native / Full Professional); English (Limited Working, used for professional communication)</li>
+</ul>
+
+</body>
+</html>

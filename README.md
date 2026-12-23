@@ -44,6 +44,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 | `layouts/index.redirects` | Generates Netlify `_redirects` (301) from front-matter `aliases` |
 | `assets/js/` | Site scripts (bundled, minified and fingerprinted) |
 | `static/_headers` | Security and cache headers |
+| `tools/cv/cv.html` | Source of the ATS CV (`static/Syarip_Muhammad_Abdillah_CV_ATS.pdf`); rebuild with `python tools/cv/build.py` (needs Chrome or Edge and `pypdf`). Keep it in step with `content/resume/index.md` |
 
 ---
 
