@@ -1,107 +1,71 @@
 ---
-title: "5 Key Differences Between Proxmox VE and XCP-ng: A Detailed Comparison"
-description: "Proxmox VE and XCP-ng compared: features, system requirements, installation, management, vGPU support and where each hypervisor fits."
+title: "Proxmox VE vs. XCP-ng: 5 Differences That Matter"
+description: "Proxmox VE and XCP-ng compared: containers, management, storage, backup and GPU support, and which one fits which setup."
 date: 2024-10-01
-lastmod: 2026-12-22
+lastmod: 2026-12-25
 tags: [Infrastructure, Virtualization]
 aliases:
   - /posts/5-key-differences-between-proxmox-ve-and-xcp-ng---a-detailed-comparison/
 ---
 
-> Proxmox VE and XCP-ng, side by side
+Proxmox VE and XCP-ng are both open-source platforms for running virtual machines on your own servers. Proxmox VE is based on KVM and Debian, XCP-ng on the Xen hypervisor. In practice, the choice is mostly about containers, storage, backup and how you want to manage the hosts.
 
-## Introduction
-**Proxmox VE** and **XCP-ng** are two open-source virtualization platforms you can run in your own data center. This post compares their features, system requirements, installation, and management to help you pick the one that fits your setup.
+## Comparison
 
-### Proxmox VE: A Comprehensive Virtualization Solution
-Proxmox VE lets you manage virtual machines and containers from one platform. It uses KVM (Kernel-based Virtual Machine) for full virtualization and LXC (Linux Containers) for lightweight containers, so VMs and containers can run side by side on the same host.
+| | Proxmox VE | XCP-ng |
+| --- | --- | --- |
+| Hypervisor | KVM | Xen |
+| Containers | LXC, built in | None, run them inside a VM |
+| Management | Web interface on every host | Xen Orchestra, installed separately |
+| High availability | Yes | Yes |
+| Live migration | Yes | Yes |
+| Storage | ZFS, Ceph, LVM, NFS, iSCSI | Local, NFS, iSCSI and others |
+| Backup | Built in, plus Proxmox Backup Server | Through Xen Orchestra |
+| Automation | REST API | API, usually through Xen Orchestra |
+| Background | Debian with its own packages | Fork of Citrix XenServer |
 
-#### Key Features of Proxmox VE
-- **Unified Management Interface**: A web interface for managing virtual machines and containers, easy to pick up even for beginners.
-- **High Availability Clustering**: HA clustering keeps services running when a host's hardware fails.
-- **Advanced Storage Solutions**: Supports Ceph and ZFS, so storage can scale with your needs.
-- **Integrated Backup and Restore**: Built-in tools for backup and restore.
-- **Comprehensive API**: A full REST API for automating and managing your infrastructure from your own scripts and applications.
+## 1. Virtual machines only, or containers too
 
-#### Proxmox VE System Requirements
-To run Proxmox VE, your system should meet these specifications:
-- **Processor**: 64-bit processor with virtualization extensions (Intel VT/AMD-V)
-- **RAM**: Minimum of 4GB (8GB or more recommended)
-- **Storage**: At least 32GB (128GB or more recommended)
-- **Network**: Stable network connection
-- **Operating System**: Compatible with Debian-based Linux distributions
+Proxmox VE manages virtual machines and LXC containers in the same interface. For small Linux services, a container saves the memory of a complete guest system. XCP-ng runs virtual machines only.
 
-### Performance and Installation: SSD vs HDD
-SSD or HDD makes a big difference to Proxmox VE performance. SSDs have faster access and lower latency, which suits virtual machines. HDDs are cheaper and larger, but slower and take longer to boot.
+## 2. How you manage it
 
-#### Proxmox VE Installation Comparison
-| Feature            | SSD                          | HDD                             |
-|---------------------|------------------------------|---------------------------------|
-| Performance         | Quick data access, reduced latency | Slower performance, longer boot times |
-| Storage Capacity     | Smaller capacity              | Larger capacity                 |
-| Cost                | More expensive                | More budget-friendly            |
+Every Proxmox VE host serves its own web interface over HTTPS on port 8006, and any node can manage the whole cluster. There is nothing else to install.
 
-#### Connecting to Proxmox VE
-Open the IP address or hostname of your Proxmox server in a web browser, over HTTPS. From the web interface you can create virtual machines, manage resources, configure networks, and handle backups.
+XCP-ng is managed through Xen Orchestra, which normally runs as a virtual machine. One Xen Orchestra can manage many separate pools, which is practical with several sites. It is one more component to install, update and back up.
 
-### Exploring XCP-ng: A Robust Xen-Based Virtualization Platform
-XCP-ng is the successor to XenServer and is built on the Xen hypervisor. It gives you Xen-based virtualization without the license costs of proprietary software.
+## 3. Storage
 
-#### Key Features of XCP-ng
-- **Xen-Based Hypervisor**: Built on Xen, which is known for its security and efficiency.
-- **Live Migration**: Moves running virtual machines between hosts without downtime.
-- **Xen Orchestra Integration**: Xen Orchestra is the web interface administrators use to manage XCP-ng.
-- **Extensibility**: Plugins and add-ons let you extend it for specific requirements.
-- **Scalability**: Works for small setups and large data centers.
+Proxmox VE includes ZFS and can run Ceph on the same hosts, so three servers with local disks can provide replicated storage. XCP-ng is more often used with existing shared storage over NFS or iSCSI.
 
-#### One Key Limitation: Lack of vGPU Support
-XCP-ng does not currently support virtual Nvidia GPUs (vGPU). That is a drawback for workloads that need GPU acceleration, such as machine learning or high-performance graphics.
+On both, use SSDs for virtual machines. Hard disks are fine for backups and archives, but many machines sharing a few of them will feel slow.
 
-#### XCP-ng System Requirements
-To run XCP-ng, your system should meet the following criteria:
-- **Processor**: 64-bit processor with virtualization extensions (Intel VT/AMD-V)
-- **RAM**: Minimum of 4GB (8GB or more recommended)
-- **Storage**: At least 32GB (128GB or more recommended)
-- **Network**: Stable network connection
-- **Operating System**: Compatible with Xen-based distributions
+## 4. Backup
 
-### Comparative Analysis: Proxmox VE vs. XCP-ng
-| Feature                     | Proxmox VE                   | XCP-ng                       |
-|-----------------------------|------------------------------|------------------------------|
-| Virtualization Technology    | KVM and LXC                  | Xen Hypervisor               |
-| High Availability            | Yes                          | Yes                          |
-| Backup and Restore           | Built-in tools               | Xen Orchestra integration     |
-| Storage Solutions            | Ceph and ZFS support         | Basic storage options        |
-| Management Interface         | Web-based GUI                | Xen Orchestra                 |
-| Extensibility                | Comprehensive API            | Plugins and add-ons          |
+Proxmox VE has scheduled backups built in. Proxmox Backup Server adds incremental, deduplicated backups. On XCP-ng, Xen Orchestra handles backups, including incremental ones and replication to another host.
 
-### Conclusion: Selecting the Right Virtualization Platform
-The right choice depends on your requirements. Proxmox VE runs both virtual machines and containers and ships with Ceph/ZFS storage and built-in backups, which suits teams that want those out of the box. XCP-ng, built on Xen with live migration and Xen Orchestra, suits teams that want a secure, scalable Xen platform at low cost, as long as they don't need vGPU.
+Whichever you use, keep a copy outside the cluster and restore one regularly.
 
-### FAQ
-**What is Proxmox VE?**  
-Proxmox VE is an open-source virtualization platform that runs both virtual machines and containers for deploying and managing applications.
+## 5. GPU support
 
-**What are the key features of Proxmox VE?**  
-Key features of Proxmox VE include virtualization support, high availability clustering, Ceph and ZFS storage, built-in backup and restore, and a REST API for automation.
+Both can pass a whole GPU through to one virtual machine. XCP-ng does not support NVIDIA vGPU, which splits one card between several machines. If you need that for machine learning or virtual desktops, check the current documentation of both before you buy hardware.
 
-**What are the system requirements for running Proxmox VE?**  
-To run Proxmox VE, your system needs a 64-bit processor with virtualization extensions, at least 4GB of RAM, a minimum of 32GB of storage, a stable network connection, and compatibility with Debian-based Linux distributions.
+## Requirements
 
-**Should I choose SSD or HDD for Proxmox VE installation?**  
-The choice depends on your budget, performance needs, and storage requirements. SSDs offer faster access and better responsiveness, while HDDs are typically more affordable and provide larger capacities.
+Both need a 64-bit CPU with virtualization extensions (Intel VT-x or AMD-V) enabled in the firmware. The official minimum values are low, and enough only to start the installer. For a useful lab, plan at least 16 GB of memory and an SSD. ZFS and Ceph need additional memory.
 
-**What is XCP-ng?**  
-XCP-ng is an open-source virtualization platform for running virtual machines, built on the Xen hypervisor.
+## Which one to use
 
-**What are the key features of XCP-ng?**  
-The main features of XCP-ng include its Xen-based hypervisor, live migration capability, Xen Orchestra integration, extensibility through plugins, and scalability.
+**Proxmox VE** suits a single server or a small cluster, a mix of VMs and containers, and anyone who wants storage and backup included.
 
-**How does Proxmox VE compare to XCP-ng?**  
-Proxmox VE supports both virtual machines and containers, has more storage options, and includes backup tools. XCP-ng offers the Xen hypervisor, live migration, and a low cost.
+**XCP-ng** suits teams that come from XenServer, already have shared storage, or manage several pools from one place.
+
+## Conclusion
+
+Install both on a spare machine and do the same three things: create a VM, back it up and restore it. An afternoon of that will tell you more than a feature list.
 
 ### References
-- Proxmox VE Documentation - [Proxmox VE](https://pve.proxmox.com/wiki/Main_Page)
-- XCP-ng Documentation - [XCP-ng](https://xcp-ng.org/docs/)
-- Ceph Documentation - [Ceph](https://docs.ceph.com/en/latest/)
-- Xen Orchestra Documentation - [Xen Orchestra](https://xen-orchestra.com/)
+
+- [Proxmox VE documentation](https://pve.proxmox.com/wiki/Main_Page)
+- [XCP-ng documentation](https://docs.xcp-ng.org/)
+- [Xen Orchestra](https://xen-orchestra.com/)

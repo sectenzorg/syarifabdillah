@@ -1,14 +1,13 @@
 ---
-title: "Mastering Kubernetes Development: Top Tools for Your Workflow"
+title: "6 Tools for Developing on Kubernetes"
 description: "Tools for the inner development loop on Kubernetes: Skaffold, Tilt, Telepresence, Okteto, Docker Compose and Garden."
 date: 2024-05-19
-lastmod: 2026-12-22
+lastmod: 2026-12-25
 tags: [Kubernetes, Developer Tools]
 aliases:
   - /posts/mastering-kubernetes-development---top-tools-for-your-workflow/
 ---
 
-## Introduction
 Kubernetes is the standard platform for running containerized applications, but the edit-build-deploy loop against a cluster is slow if you do it by hand. This post looks at six tools that shorten that loop, with their features, benefits, and limitations, to help you pick the right ones for your workflow.
 
 ### Skaffold
@@ -48,11 +47,7 @@ deploy:
 
 **Configuration Example:**
 ```python
-docker_build(
-    './app',
-    dockerfile='Dockerfile',
-    image='my-app'
-)
+docker_build('my-app', './app')
 
 k8s_yaml('k8s/deployment.yaml')
 k8s_yaml('k8s/service.yaml')
@@ -64,7 +59,6 @@ k8s_yaml('k8s/service.yaml')
 
 **Limitations:**
 - Requires additional learning, especially for those unfamiliar with Starlark.
-- Tiltfile’s language might lack flexibility compared to YAML.
 
 ### Telepresence
 **Telepresence** allows you to run a single service locally while connecting it to a remote Kubernetes cluster, eliminating the need for continuous publishing and deployment of new artifacts.
@@ -92,19 +86,13 @@ k8s_yaml('k8s/service.yaml')
 
 **Configuration Example:**
 ```yaml
-environment:
-  name: my-dev-env
-  namespace: my-namespace
-  image: my-app:latest
-
-sync:
-  - local_path: ./app
-    remote_path: /app
-
-port_forwarding:
-  - service: my-app
-    local_port: 8080
-    remote_port: 80
+dev:
+  my-app:
+    command: bash
+    sync:
+      - ./app:/app
+    forward:
+      - 8080:8080
 ```
 
 **Benefits:**
@@ -116,11 +104,10 @@ port_forwarding:
 - Increased resource consumption and potential cost implications.
 
 ### Docker Compose
-**Docker Compose** is widely used for defining and running multi-container applications. With Docker's Kubernetes integration, Compose files can deploy applications to a Kubernetes cluster.
+**Docker Compose** is widely used for defining and running multi-container applications. It does not run on Kubernetes itself, but a tool such as Kompose can convert a Compose file into Kubernetes manifests.
 
 **Configuration Example:**
 ```yaml
-version: '3'
 
 services:
   app:
@@ -146,13 +133,18 @@ services:
 
 **Configuration Example:**
 ```yaml
-services:
-  web:
-    build: .
-    ports:
-      - target: 3000
-        published: 3000
-        protocol: tcp
+kind: Build
+name: web
+type: container
+---
+kind: Deploy
+name: web
+type: container
+build: web
+spec:
+  ports:
+    - name: http
+      containerPort: 3000
 ```
 
 **Benefits:**

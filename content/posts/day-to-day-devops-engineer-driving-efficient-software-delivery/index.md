@@ -1,5 +1,5 @@
 ---
-title: "Day-to-Day DevOps Engineer: Driving Efficient Software Delivery"
+title: "What a DevOps Engineer Does All Day"
 description: "What a DevOps engineer does during the day: pipelines, automation, infrastructure as code, alerts, older systems, and how to handle interruptions."
 date: 2023-07-24
 lastmod: 2026-12-25

@@ -1,33 +1,32 @@
 ---
-title: "Optimize VM Performance with Grafana, Prometheus, and Node Exporter"
+title: "Monitor a Linux VM with Prometheus, Node Exporter, and Grafana"
 description: "Step-by-step setup of Prometheus, Node Exporter and Grafana to collect and visualize Linux VM metrics such as CPU, memory, disk and network."
 date: 2023-06-15
 lastmod: 2026-12-25
 tags: [Observability, Prometheus, Grafana]
 ---
 
-## Introduction
 To tune a virtual machine (VM) you first need to see what it is doing. This guide sets up three tools for that: Node Exporter collects system metrics from the VM, Prometheus scrapes and stores them, and Grafana shows them in dashboards. With these in place you can spot bottlenecks and adjust resource allocation.
 
 ## Installation
 
-#### Grafana Setup
+#### Install Grafana
 Set up Grafana before installing Prometheus and Node Exporter. Grafana is the interface you will use to visualize and analyze the data.
 
 Install and configure Grafana by following the steps on the [Grafana Download Page](https://grafana.com/grafana/download). Make sure it is up and running, since that is where the Prometheus and Node Exporter data will be displayed.
 
-#### Create User
+#### Create the users
 ```bash
 useradd --no-create-home --shell /bin/false prometheus
 useradd --no-create-home --shell /bin/false node_exporter
 ```
 
-#### Create folder Prometheus
+#### Create the Prometheus folders
 ```bash
 mkdir /etc/prometheus
 mkdir /var/lib/prometheus
 ```
-#### Set User and Group Ownership folder
+#### Set the owner
 ```bash
 chown prometheus:prometheus /etc/prometheus
 chown prometheus:prometheus /var/lib/prometheus
@@ -44,13 +43,13 @@ tar -xzvf prometheus-3.17.0.linux-amd64.tar.gz
 cp prometheus-3.17.0.linux-amd64/prometheus /usr/local/bin/
 cp prometheus-3.17.0.linux-amd64/promtool /usr/local/bin/
 ```
-#### Set User and Group Ownership folder
+#### Set the owner
 ```bash
 chown prometheus:prometheus /usr/local/bin/prometheus
 chown prometheus:prometheus /usr/local/bin/promtool
 ```
 ### 2. Configure Prometheus
-#### Create Configuration file for Prometheus
+#### Create the configuration file
 ```bash
 nano /etc/prometheus/prometheus.yml
 ```
@@ -69,7 +68,7 @@ Set user and group ownership prometheus.yml
 chown prometheus:prometheus /etc/prometheus/prometheus.yml
 ```
 
-### 3. Prometheus Service
+### 3. Create the Prometheus service
 Create service for Prometheus
 ```bash
 nano /etc/systemd/system/prometheus.service
@@ -114,7 +113,7 @@ cp node_exporter-1.13.1.linux-amd64/node_exporter /usr/local/bin/
 chown node_exporter:node_exporter /usr/local/bin/node_exporter
 ```
 
-### 5. Node Exporter Service
+### 5. Create the Node Exporter service
 Create service for node_exporter
 ```bash
 nano /etc/systemd/system/node_exporter.service
@@ -143,7 +142,7 @@ systemctl start node_exporter
 systemctl status node_exporter
 ```
 
-### 6. Prometheus Configuration for Node Exporter
+### 6. Add Node Exporter to Prometheus
 Open prometheus.yml configuration file
 ```bash
 nano /etc/prometheus/prometheus.yml
@@ -175,7 +174,7 @@ systemctl restart prometheus
 systemctl status prometheus
 ```
 
-### 7. Add Node Exporter (Optional)
+### 7. Add more servers (optional)
 Prometheus can access metrics that are on other servers that have Node Exporter installed by adding the IP address in the prometheus.yml configuration.
 ```yaml
 global:
@@ -190,4 +189,6 @@ scrape_configs:
     static_configs:
       - targets: ['192.168.13.11:1322', '192.168.13.12:1322']
 ```
-#### Import Grafana Dashboard Node Exporter: 11074
+#### Import the Grafana dashboard
+
+In Grafana, add Prometheus as a data source, then import dashboard ID `11074` to see the Node Exporter metrics.

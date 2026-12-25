@@ -1,5 +1,5 @@
 ---
-title: "Best Practices for Building Efficient Microservices Architecture"
+title: "9 Microservices Best Practices"
 description: "Nine microservices practices with the reasons behind them: boundaries, private data, timeouts, independent releases, pipeline security and tracing."
 date: 2023-06-22
 lastmod: 2026-12-25

@@ -1,5 +1,5 @@
 ---
-title: "Load Testing: A Comprehensive Guide to Processes, Types, Best Practices, Tools, and More"
+title: "Load Testing: How to Plan, Run, and Read a Test"
 description: "How to plan and run a load test: test types, measurable targets, a k6 example, finding the bottleneck, and choosing a tool."
 date: 2023-07-11
 lastmod: 2026-12-25

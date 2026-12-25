@@ -1,5 +1,5 @@
 ---
-title: "Understanding Observability in IT: Concepts, Benefits, and Challenges"
+title: "Observability vs. Monitoring: Metrics, Logs, and Traces"
 description: "How observability differs from monitoring, what metrics, logs and traces are each good for, an incident example and how to get started."
 date: 2023-12-03
 lastmod: 2026-12-25

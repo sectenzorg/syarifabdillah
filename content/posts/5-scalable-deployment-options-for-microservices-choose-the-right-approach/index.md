@@ -1,5 +1,5 @@
 ---
-title: "5 Scalable Deployment Options for Microservices: Choose the Right Approach"
+title: "5 Ways to Deploy Microservices, from One Server to Serverless"
 description: "Five ways to run microservices, from processes on one machine to Kubernetes and serverless: what each one costs you, and how to choose."
 date: 2023-06-23
 lastmod: 2026-12-25

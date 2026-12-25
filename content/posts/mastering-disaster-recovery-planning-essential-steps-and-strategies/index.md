@@ -1,107 +1,85 @@
 ---
-title: "Mastering Disaster Recovery Planning: Essential Steps and Strategies"
-description: "How to build a disaster recovery plan: risk assessment, recovery procedures, backups, communication, testing, application inventory and tiering."
+title: "How to Write a Disaster Recovery Plan"
+description: "How to write a disaster recovery plan: RTO and RPO, application tiers, backups, recovery steps, roles and regular tests."
 date: 2024-10-03
-lastmod: 2026-12-22
+lastmod: 2026-12-25
 tags: [Reliability, Infrastructure, Disaster Recovery]
 aliases:
   - /posts/mastering-disaster-recovery-planning---essential-steps-and-strategies/
 ---
 
-> The steps and strategies for building a disaster recovery plan that keeps downtime short and the business running when something goes wrong.
+A disaster recovery plan describes how you bring systems back after something serious: a lost data center, ransomware, a deleted database. It has to work on a bad day, with people missing and the documentation server possibly down as well. This article covers how to write one, test it and use it.
 
-## Introduction
-A disaster recovery plan (DRP) is a document that describes what to do during a disaster so the business can keep operating. Its main goal is to limit disruption and get back to normal quickly. This article covers the components of a DRP and the steps to write, test, and carry one out.
+## Start with two numbers
 
-## What Is a Disaster Recovery Plan?
+Agree on two values with the business for every application:
 
-A disaster recovery plan is a structured strategy that lists the actions to take when a disaster occurs. It keeps downtime short and lets business functions continue or resume as quickly as possible. The key elements of a DRP include:
+- **RTO (recovery time objective):** how long it may be unavailable.
+- **RPO (recovery point objective):** how much data may be lost, measured in time.
 
-- **Documented Procedures**: Detailed but flexible guidelines, because disasters rarely go as expected.
-- **Crisis Management**: The plan is built for major crises that disrupt business operations.
-- **Operational Continuity**: It focuses on keeping and restoring the business functions that matter most.
+An RPO of one hour means that a nightly backup is not enough. Shorter values cost more, so the business should choose them knowing the price.
 
-## Key Components of a Disaster Recovery Plan
+## Step 1: list the applications
 
-A disaster recovery plan has several components that depend on each other:
+For each one, write down what it does, who owns it, what data it holds, and what it depends on. Dependencies are the part people forget. An application cannot start without DNS, identity, certificates and its database, so those come first in every recovery.
 
-### 1. Risk Assessment
-A risk assessment evaluates how important each piece of hardware, software, and each business process is. Recovery should be prioritized for the elements that drive revenue and support core operations. The assessment also identifies likely threats and their impact on the business.
+## Step 2: sort them into tiers
 
-### 2. Recovery Procedures
-Recovery procedures should be clear, detailed, and documented so nobody has to guess. Each step must be something a person can act on during the recovery.
+| Tier | Example | RTO | RPO |
+| --- | --- | --- | --- |
+| 0 | DNS, identity, network, backup system | 1 hour | 15 minutes |
+| 1 | Payments, orders | 4 hours | 1 hour |
+| 2 | Internal tools, reporting | 1 day | 1 day |
+| 3 | Archives, test systems | 1 week | 1 week |
 
-### 3. Backups
-Without reliable and secure backups, a business may lose a lot while rebuilding its environments. Test backups regularly to confirm they are current and can be restored.
+The values are examples. If everything ends up in tier 1, ask which system you would restore first with only one person available.
 
-### 4. Communication Plans
-A communication plan should include strategies and templates for internal teams, vendors, partners, and clients, so all stakeholders stay informed and coordinated during a crisis.
+## Step 3: look at the risks
 
-### 5. Testing
-Test the disaster recovery plan regularly so everyone knows their role and gaps in the plan show up. Simulation exercises confirm whether the recovery procedures actually work.
+Consider hardware failure, human error, ransomware, a supplier outage, fire and flooding. For each one, ask whether your backups would survive it. Replication protects against a broken server, but it copies a deletion or an encrypted file within seconds. It does not replace a backup.
 
-### 6. Maintenance
-Maintain backups and recovery infrastructure so they are available when needed. Update the plan when the business or its technology changes.
+## Step 4: fix the backups
 
-## Creating a Disaster Recovery Plan
+A common rule is 3-2-1: three copies, on two kinds of storage, one of them somewhere else. Make at least one copy immutable or offline, so that an attacker with administrator rights cannot delete it. Store the encryption keys separately from the backups, or neither is of any use.
 
-Building a disaster recovery plan involves these steps:
+## Step 5: write the recovery steps
 
-### 1. Application Inventory
-Start by listing all applications and what each one does for the business. Include the types of data each application holds. Knowing how important each application is tells you what to recover first.
+Write them for a colleague who did not build the system:
 
-### 2. Application Tiering
-Determine how critical each application is. Tier 0 applications are the ones the business cannot run without, such as core scheduling or payroll applications. Tiers define the order of recovery.
+- where the backup is and how to get access;
+- the exact commands, in order;
+- how to check that the result is correct;
+- how long each step took in the last test.
 
-### 3. Recovery Steps
-Work out the specific steps to recover each application. Ask the technical teams to write detailed recovery steps for each tiered application, and document them.
+Keep a copy that you can read when your own network is down.
 
-### 4. Communication Plans
-Develop communication strategies and templates, usually owned by the communications or legal departments. Clear communication plans prevent confusion and make sure everyone knows their role during a disaster.
+## Step 6: agree on roles and communication
 
-### 5. Training
-Make sure all employees know the disaster recovery plan and their roles in it. Regular training sessions and drills keep that knowledge fresh.
+Decide in advance who may declare a disaster, who leads the recovery, and who talks to customers, partners and authorities. The person who leads should not also be typing commands. Prepare short message templates, and a contact list with phone numbers, because email may not work.
 
-## Testing and Maintaining the Disaster Recovery Plan
+## Test the plan
 
-A plan that is not tested and maintained will not work when needed. This work has four objectives:
+| Test | How | How often |
+| --- | --- | --- |
+| Restore one system | Restore a backup and check the data | Monthly |
+| Tabletop exercise | Talk through a scenario with everyone involved | Twice a year |
+| Full recovery | Rebuild a tier in a separate environment | Yearly |
 
-### 1. Test the Plan
-Run walkthroughs and simulations so everyone knows their responsibilities. Testing backups and recovering applications to a test environment shows where the plan is weak.
+Measure the time and compare it with the RTO. Write down what went wrong, give each problem an owner, and update the plan. Do the same after every larger change to the infrastructure.
 
-### 2. Document the Tests
-Record test results so you can see what needs to improve and base decisions on data. The records also serve as a reference for later changes.
+## When it happens
 
-### 3. Update the Plan
-Feed test findings back into the plan. Regular reviews keep it in line with the business's current needs.
-
-### 4. Involve the Business
-Include business partners in testing so they share accountability and the plan matches business objectives. Involving different departments covers parts of the business IT alone would miss.
-
-## Implementing the Disaster Recovery Plan
-
-When a disaster occurs, carrying out the plan involves these steps:
-
-### 1. Activate the Plan
-Formally declare a disaster and invoke the plan so everyone works toward recovery. Communicate clearly that the plan is active.
-
-### 2. Follow Recovery Processes
-Follow the predefined recovery steps and adjust them when something unexpected comes up. The plan should be flexible enough to allow that.
-
-### 3. Communicate Effectively
-Follow the communication plans to keep all stakeholders informed. Regular updates during recovery manage expectations and reduce uncertainty.
-
-### 4. Monitor Progress
-Track the recovery process and adjust as needed so it stays on course and meets its objectives.
-
-### 5. Review and Improve
-After recovery is complete, review what happened and what could be better. Use this post-mortem to refine the plan for future incidents.
+1. **Declare it.** Say clearly that the plan is active and who leads.
+2. **Stop the damage.** After an attack, isolate systems before you restore, or the clean copy is infected again.
+3. **Recover by tier**, starting with tier 0.
+4. **Report regularly**, even if there is nothing new.
+5. **Check the data** before users return.
+6. **Review it afterwards** and change the plan.
 
 ## Conclusion
 
-Every organization needs a disaster recovery plan. Assess risks, inventory and tier your applications, document recovery steps and communication plans, train staff, and test and update the plan regularly. A plan maintained this way keeps downtime and losses low and lets the business keep running through unexpected disasters.
+Most plans fail at a detail: a missing password, an expired certificate, a backup that was never restored. You find those by testing. If you have no plan yet, restore your most important database this week and write down each step. That is the first page.
 
 ### References
-- FEMA: [Disaster Recovery Planning](https://www.fema.gov)
-- NIST: [Guide to Business Continuity Planning](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final)
-- ITIL: [Service Continuity Management](https://www.axelos.com/)
+
+- [NIST SP 800-34: contingency planning guide](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final)

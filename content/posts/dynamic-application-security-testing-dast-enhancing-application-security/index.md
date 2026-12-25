@@ -1,5 +1,5 @@
 ---
-title: "Dynamic Application Security Testing (DAST): Enhancing Application Security"
+title: "Dynamic Application Security Testing (DAST) with ZAP and GitLab CI"
 description: "How DAST works, what it finds and misses, the main tools, and a ZAP baseline scan in GitLab CI that does not block every release."
 date: 2023-06-22
 lastmod: 2026-12-25

@@ -1,5 +1,5 @@
 ---
-title: "Understanding Load Balancer, Reverse Proxy, and API Gateway in Web Architectures"
+title: "Load Balancer vs. Reverse Proxy vs. API Gateway"
 description: "What a load balancer, a reverse proxy and an API gateway each do, how they work together, an NGINX example and common mistakes."
 date: 2023-12-07
 lastmod: 2026-12-25

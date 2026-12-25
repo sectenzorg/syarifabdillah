@@ -1,5 +1,5 @@
 ---
-title: "Messaging Brokers Compared: RabbitMQ vs. Kafka vs. ActiveMQ"
+title: "RabbitMQ vs. Kafka vs. ActiveMQ: How to Choose"
 description: "RabbitMQ, Kafka and ActiveMQ compared: queues and logs, ordering, replay, delivery guarantees, what to monitor and how to choose."
 date: 2023-06-27
 lastmod: 2026-12-25

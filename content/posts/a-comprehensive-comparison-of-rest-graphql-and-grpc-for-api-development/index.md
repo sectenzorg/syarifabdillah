@@ -1,5 +1,5 @@
 ---
-title: "A Comprehensive Comparison of REST, GraphQL, and gRPC for API Development"
+title: "REST vs. GraphQL vs. gRPC: Which One to Use"
 description: "REST, GraphQL and gRPC compared with examples: contracts, caching, streaming, performance and how to choose by who consumes the API."
 date: 2023-06-27
 lastmod: 2026-12-25

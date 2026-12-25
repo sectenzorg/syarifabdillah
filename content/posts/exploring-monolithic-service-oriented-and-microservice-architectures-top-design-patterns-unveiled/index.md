@@ -1,5 +1,5 @@
 ---
-title: "Exploring Monolithic, Service-Oriented, and Microservice Architectures: Top Design Patterns Unveiled"
+title: "Monolith vs. SOA vs. Microservices"
 description: "Monoliths, SOA and microservices compared on deployment, data and cost, with the design patterns that matter in each and how to choose."
 date: 2023-12-04
 lastmod: 2026-12-25

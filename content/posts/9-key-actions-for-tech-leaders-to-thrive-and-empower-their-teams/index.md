@@ -1,5 +1,5 @@
 ---
-title: "9 Key Actions for Tech Leaders to Thrive and Empower Their Teams"
+title: "9 Habits of a Good Tech Lead"
 description: "Nine habits that make a tech lead worth following: listening, clear decisions, specific recognition, real delegation and a pace the team can keep."
 date: 2023-06-23
 lastmod: 2026-12-25

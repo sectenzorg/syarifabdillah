@@ -1632,12 +1632,12 @@ pre code {
   transform-origin: 0 50%;
 }
 
-/* Sits in the empty margin beside the content, so it never covers anything.
+/* Sits in the corner, in the empty margin, so it never covers anything.
    Screens without that margin use the "Back to top" link in the footer. */
 #back-to-top {
   position: fixed;
   bottom: 24px;
-  left: calc(50% + var(--wrap) / 2 + 16px);
+  right: 24px;
   z-index: 40;
   display: none;
   place-items: center;

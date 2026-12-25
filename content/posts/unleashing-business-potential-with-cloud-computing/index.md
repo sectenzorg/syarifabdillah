@@ -1,21 +1,20 @@
 ---
-title: "Unleashing Business Potential with Cloud Computing"
+title: "What Is Cloud Computing?"
 description: "An introduction to cloud computing: what it is, its history, its main characteristics and the benefits for businesses."
 date: 2023-06-19
-lastmod: 2026-12-22
+lastmod: 2026-12-25
 tags: [Infrastructure, Cloud]
 ---
 
-## Introduction
 Cloud computing runs everything from social media platforms to online banking systems, yet many people are still unsure what it is and how it works. This guide covers its history, its defining characteristics, and how it helps businesses deploy applications faster and more reliably.
 
-### What is Cloud Computing?
+### Definition
 Cloud computing is the delivery of computing services, including servers, storage, databases, networking, software, analytics, and intelligence, over the internet ("the cloud"). Users pay for what they use and do not manage the underlying infrastructure. Think of it as a buffet: a business picks the services it needs without owning and maintaining the infrastructure behind them.
 
-### History of Cloud Computing
+### History
 The idea goes back to the 1960s, when computer scientist J.C.R. Licklider described a global network that would connect people to data and applications from any location. Cloud computing as we know it took shape in the early 2000s. The launch of Amazon Web Services (AWS) in 2006 made cloud platforms widely accessible, and Microsoft Azure, Google Cloud, and IBM Cloud followed.
 
-### Characteristics of Cloud Computing
+### Five characteristics
 To count as cloud computing, a system must have these characteristics:
 
 1. On-demand self-service: Users provision and configure resources themselves, without going through the service provider. For instance, a startup can scale up server capacity on AWS for a product launch without buying hardware.
@@ -28,14 +27,14 @@ To count as cloud computing, a system must have these characteristics:
 
 5. Measured service: Users pay only for the resources they consume, like a utility bill, so they do not pay for idle capacity.
 
-### Benefits of Cloud Computing
+### Service models and benefits
 ![Who manages what: on-premises, colocation, hosting, IaaS, PaaS and SaaS](service-models.png)
 
 source : https://dcloud.co.id/
 
 Compared with traditional on-premises systems, cloud computing offers these benefits:
 
-1. Infrastructure as a Service (IaaS): IaaS provides virtualized computing resources over the internet. Businesses rent virtual machines, storage, and networking instead of making large capital investments in physical hardware. For instance, Dropbox uses IaaS to store and manage large amounts of user data, which lets it deploy and scale quickly.
+1. Infrastructure as a Service (IaaS): IaaS provides virtualized computing resources over the internet. Businesses rent virtual machines, storage, and networking instead of making large capital investments in physical hardware.
 
 2. Platform as a Service (PaaS): PaaS gives developers a platform to build, test, and deploy applications without managing the underlying infrastructure, which shortens development and time to market. Heroku, a well-known PaaS provider, lets developers deploy and manage applications with little effort so they can focus on writing code.
 

@@ -1,98 +1,86 @@
 ---
-title: "The Essential Guide to SLA, SLO, and SLI for Service Providers"
-description: "SLA, SLO and SLI explained: definitions, key components, how they relate, and practices for setting and measuring each."
+title: "SLA vs. SLO vs. SLI, with Examples"
+description: "SLI, SLO and SLA explained with numbers: what to measure, allowed downtime, error budgets, and what belongs in the contract."
 date: 2024-10-03
-lastmod: 2026-12-22
+lastmod: 2026-12-25
 tags: [Reliability, SRE]
 ---
 
-> Customers expect their service providers to be fast, available and usable. Providers put those expectations into numbers with SLAs, SLOs, and SLIs. This guide explains the three site reliability engineering (SRE) concepts and why they matter.
+The three terms sound alike and describe different things. An **SLI** is a measurement, an **SLO** is the target for that measurement, and an **SLA** is a contract that says what happens when you miss a promised level.
 
-## Introduction
-Service Level Agreements (SLAs), Service Level Objectives (SLOs), and Service Level Indicators (SLIs) are related but different things: the SLA is the promise to the customer, the SLO is the internal target, and the SLI is the measurement. This article covers each one and the practices for setting them.
+| | SLI (indicator) | SLO (objective) | SLA (agreement) |
+| --- | --- | --- | --- |
+| What it is | A measured value | An internal target | A promise to the customer |
+| Example | 99.97% of requests succeeded | 99.95% over 30 days | 99.9% per month, or a refund |
+| Who sets it | Engineering | Engineering and product | Business, legal and engineering |
+| When missed | You have data | Reliability work comes first | Credits, penalties, unhappy customers |
 
-### The Importance of SLAs, SLOs, and SLIs
-Service quality affects customer retention and satisfaction. SLAs, SLOs, and SLIs give providers a structured way to define and measure that quality, so they know whether they are meeting customer expectations. They also give operations teams clear targets and make the provider accountable for them.
+Work in that order: measure first, then set a target, then promise something slightly lower.
 
-## What Are Service Level Agreements (SLAs)?
+## SLI: measure what users notice
 
-### Definition
-SLAs are formal contracts that define the minimum performance, availability, and other expectations between a service provider and its customers. They accept that no service is 100% reliable or available and state what level the customer can count on.
+A good indicator is a ratio of good events to all events:
 
-### Key Components of SLAs
-1. **Availability**: The share of time the service is operational, expressed as a percentage (e.g., 99.9% uptime).
-2. **Response Time**: How quickly issues will be addressed.
-3. **Performance Guarantees**: The expected functionality and speed of the service.
-4. **Consequences**: Penalties for missing the agreed standards, such as refunds or service extensions, which give the provider a reason to comply.
+```text
+availability = successful requests / all valid requests
+latency      = requests faster than 300 ms / all requests
+```
 
-### Best Practices for SLAs
-- **Involve Technical Teams**: Work with IT and DevOps so the SLA reflects what the system can actually deliver.
-- **Reflect Customer Preferences**: Base SLAs on what customers care about rather than on internal metrics.
-- **Use Clear Language**: Write SLAs in plain terms so both sides read them the same way.
+Measure as close to the user as possible, for example at the load balancer. CPU usage is not a useful SLI, because users do not notice a busy processor. They notice slow pages and errors.
 
-## What Are Service Level Objectives (SLOs)?
+Two or three indicators per service are enough.
 
-### Definition
-SLOs are internal targets that providers aim to meet in order to fulfill SLAs. They set specific targets for metrics like response time and system availability.
+## SLO: choose a target you can keep
 
-### Key Components of SLOs
-1. **Specificity**: Clearly defined goals that IT and DevOps teams can work towards.
-2. **Buffer for Response**: Often set slightly higher than SLAs to allow for resolution time without breaching the SLA.
-3. **Measurability**: Metrics that can be tracked, so teams can compare their performance against the targets.
+A target needs a number and a period: "99.9% of requests succeed, measured over 30 days." The number decides how much downtime is acceptable:
 
-### Best Practices for SLOs
-- **Simplicity and Clarity**: Keep SLOs easy to understand and achievable.
-- **Account for Issues**: Leave room for unexpected delays or problems.
-- **Focus on Essentials**: Track only the metrics that matter; too many objectives spread the team's effort thin.
+| Target | Allowed downtime in 30 days |
+| --- | --- |
+| 99% | 7 hours 12 minutes |
+| 99.5% | 3 hours 36 minutes |
+| 99.9% | 43 minutes |
+| 99.95% | 22 minutes |
+| 99.99% | 4 minutes |
 
-## What Are Service Level Indicators (SLIs)?
+At 99.99%, a person who is woken up by an alert is already too late, so recovery has to be automatic. Look at your results from the last months before you pick a number, and do not aim for 100%.
 
-### Definition
-SLIs are the actual measurements that show whether a provider is meeting its SLOs and SLAs. They measure performance, availability, and other relevant factors, and give a real-time view of service quality.
+The allowed downtime is your **error budget**. While some is left, release new features. When it is used up, work on reliability until it recovers. This turns the argument between speed and stability into a number both sides agreed on.
 
-### Key Components of SLIs
-1. **Precision**: SLIs must come from reliable data sources so they reflect true performance.
-2. **Measurability**: The method for measuring each SLI should be clear and explainable, so it is tracked the same way every time.
-3. **Relevance**: SLIs should measure what determines whether the SLAs and SLOs are met, which usually means the metrics customers notice.
+## SLA: promise less than you aim for
 
-### Best Practices for SLIs
-- **Simplicity**: Measure the few metrics that directly affect service quality.
-- **Clarity**: Make the measurement method transparent so people trust the reported numbers.
+Keep the SLA looser than the SLO. With an internal target of 99.95% and a promise of 99.9%, you have time to react before a contract is broken.
 
-## Why SLAs, SLOs, and SLIs Matter
+An SLA should state clearly:
 
-### Enhancing Customer Trust
-Clear expectations and measurable standards build trust. Customers know what to expect and how issues will be handled.
+- what is measured, where, and over which period;
+- what does not count, such as announced maintenance;
+- how quickly support responds, by severity;
+- what the customer receives when the level is missed, and how to claim it.
 
-### Improving Service Quality
-Tracking SLIs regularly shows where the service falls short, so providers can fix those areas before customers complain.
+Let engineers read it before it is signed. An SLA also depends on your suppliers: if your hosting provider promises 99.9%, you cannot safely promise 99.99% on a single region.
 
-### Mitigating Risks
-SLAs give providers a reason to keep service standards up, while SLOs and SLIs let teams catch problems early. Together they reduce service disruptions and make it clear who is accountable.
+## Example: an online store
 
-### Supporting Business Goals
-Tying SLAs, SLOs, and SLIs to business objectives keeps teams focused on the metrics customers care about, which supports customer satisfaction and loyalty.
+Imagine a store that wants to improve its checkout.
 
-### Ensuring Compliance
-Many businesses must meet regulatory standards. SLAs, SLOs, and SLIs give a structure for showing that services meet those requirements.
+- **SLI:** the share of checkout requests that succeed within one second, measured at the load balancer.
+- **SLO:** 99.95% over 30 days.
+- **SLA:** 99.9% availability per month for the merchants who use the platform, with a credit if it is missed.
 
-## Case Study: Implementing SLAs, SLOs, and SLIs
+An alert fires when the error budget is being used much faster than planned. A short spike at night does not wake anyone, but an hour of failing payments does.
 
-### The Challenge
-A mid-sized e-commerce firm experienced frequent outages, leading to customer dissatisfaction and revenue loss due to a lack of structured performance management. Without clear metrics, teams could not tell what to fix first.
+## Common mistakes
 
-### The Solution
-The company introduced SLAs, SLOs, and SLIs built around the metrics its customers cared about most, such as website uptime, page load speed, and support response time.
-- **SLA**: Established an SLA guaranteeing 99.9% website uptime and a maximum customer support response time of 1 hour.
-- **SLO**: Set internal SLOs of 99.95% uptime and a 30-minute response time for support inquiries to ensure proactive issue resolution.
-- **SLI**: Monitored SLIs such as actual uptime percentage, average page load time, and median response time for support tickets.
-
-### The Outcome
-Service reliability and customer satisfaction improved. The SLAs gave customers clear expectations, and the internal SLOs and SLIs let IT and support teams catch and fix issues before they breached those expectations.
+- **Starting with the contract.** Promising 99.99% without measuring first is a guess with a penalty attached.
+- **Too many objectives.** If everything is critical, nobody knows what to fix first.
+- **Averages.** An average response time hides the slowest users. Use percentiles or ratios.
+- **Targets without consequences.** If nothing changes when the budget is gone, the SLO is decoration.
 
 ## Conclusion
-SLAs set the expectations with customers, SLOs define the internal goals that keep you inside those expectations, and SLIs measure whether you are meeting them. Set the SLO tighter than the SLA, keep the number of SLIs small, and make sure each one reflects what customers actually experience.
+
+Pick the most important user journey, measure it for a month, and set a target slightly above what customers need. Write the SLA last, with a margin. Review all three when the service or its customers change.
 
 ### References
-- Betts, S. (2021). "Understanding SLAs, SLOs, and SLIs." *Site Reliability Engineering*. Retrieved from [Google Cloud](https://cloud.google.com/sre)
-- Nutt, A. (2022). "Creating Effective Service Level Agreements." *IT Service Management*. Retrieved from [ITIL](https://www.axelos.com)
+
+- [Google SRE Book: service level objectives](https://sre.google/sre-book/service-level-objectives/)
+- [Google SRE Workbook: implementing SLOs](https://sre.google/workbook/implementing-slos/)

@@ -1,5 +1,5 @@
 ---
-title: "Kubernetes on Bare Metal: Pros, Cons, and Choosing Right"
+title: "Kubernetes on Bare Metal: Pros, Cons, and What You Build Yourself"
 description: "Kubernetes on physical servers: what you gain, what fails harder, and the load balancing, storage and provisioning you have to supply yourself."
 date: 2023-06-17
 lastmod: 2026-12-25

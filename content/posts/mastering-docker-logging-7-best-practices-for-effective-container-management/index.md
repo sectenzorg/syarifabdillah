@@ -1,5 +1,5 @@
 ---
-title: "Mastering Docker Logging: 7 Best Practices for Effective Container Management"
+title: "7 Docker Logging Best Practices"
 description: "Seven Docker logging practices with working configuration: stdout, size limits, drivers, structured logs, central collection and retention."
 date: 2023-06-22
 lastmod: 2026-12-25
