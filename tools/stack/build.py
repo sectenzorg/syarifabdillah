@@ -45,12 +45,12 @@ def edge(step, start=0.7, end=9.0):
 
 
 def servers(z):
-    c = ("#4a85b5", "#2c608a", "#214f73")
+    c = ("#4a68b5", "#2c478a", "#213973")
     s = ""
     for x, y in edge(1.95):
         s += box(x, y, z, 1.25, 1.25, 1.9, c)
         for k in (0.55, 1.0, 1.45):
-            s += line([(x + 0.25, y + 1.25, z + k), (x + 0.75, y + 1.25, z + k)], "#8fd3ff", 1.6)
+            s += line([(x + 0.25, y + 1.25, z + k), (x + 0.75, y + 1.25, z + k)], "#8fb5ff", 1.6)
             s += line([(x + 1.25, y + 0.3, z + k), (x + 1.25, y + 0.42, z + k)], "#62e0ad", 2.2)
     return s
 
@@ -58,7 +58,7 @@ def servers(z):
 def pods(z):
     s = ""
     for i, (x, y) in enumerate(edge(1.55)):
-        c = ("#ffffff", "#c6e9fd", "#a5daf8") if i % 5 in (1, 4) else ("#a9e4ff", "#82d4fb", "#6ac6f2")
+        c = ("#ffffff", "#c6dafd", "#a5c4f8") if i % 5 in (1, 4) else ("#a9cdff", "#82b4fb", "#6aa2f2")
         s += box(x, y, z, 1.0, 1.0, 1.0, c)
     return s
 
@@ -66,7 +66,7 @@ def pods(z):
 def delivery(z):
     s = line([(0.6, 8.9, z), (8.9, 8.9, z), (8.9, 0.6, z)], "#ffffff", 3)
     for x, y in [(1.4, 8.4), (8.4, 1.4), (4.0, 8.4), (8.4, 4.0), (6.4, 8.4), (8.4, 6.4), (8.4, 8.4)]:
-        s += box(x, y, z, 1.0, 1.0, 0.45, ("#ffffff", "#d3eeff", "#b7e2fb"))
+        s += box(x, y, z, 1.0, 1.0, 0.45, ("#ffffff", "#d3e2ff", "#b7d0fb"))
     return s
 
 
@@ -81,21 +81,21 @@ def wall(z):
 def charts(z):
     s = ""
     for k in range(1, 5):
-        s += line([(k * 2, 0.6, z), (k * 2, 9.4, z)], "#e3f3fb", 1.2) + line([(0.6, k * 2, z), (9.4, k * 2, z)], "#e3f3fb", 1.2)
+        s += line([(k * 2, 0.6, z), (k * 2, 9.4, z)], "#e3edfb", 1.2) + line([(0.6, k * 2, z), (9.4, k * 2, z)], "#e3edfb", 1.2)
     for i, h in enumerate((1.0, 1.7, 1.3, 2.4, 3.3)):
-        s += box(0.9 + i * 1.75, 2.2, z, 1.05, 1.05, h, ("#cfedff", "#aadfff", "#8fd2fb"))
+        s += box(0.9 + i * 1.75, 2.2, z, 1.05, 1.05, h, ("#cfe0ff", "#aac8ff", "#8fb5fb"))
     for i, h in enumerate((0.7, 1.2, 2.0, 1.5, 2.6)):
-        c = ("#7ff0c2", "#48cf9b", "#35b584") if i == 4 else ("#6ed0ff", "#0099e5", "#0079b5")
+        c = ("#7ff0c2", "#48cf9b", "#35b584") if i == 4 else ("#6ea9ff", "#0066ff", "#0052cc")
         s += box(0.9 + i * 1.75, 6.2, z, 1.05, 1.05, h, c)
     return s
 
 
 LAYERS = [
-    (("#1c4b70", "#113450", "#0b263c"), servers),
-    (("#0099e5", "#0079b5", "#006497"), pods),
-    (("#86d9fe", "#63c4f0", "#50afdc"), delivery),
+    (("#1c3570", "#112350", "#0b193c"), servers),
+    (("#0066ff", "#0052cc", "#0041a3"), pods),
+    (("#86b9fe", "#639ef0", "#508adc"), delivery),
     (("#5fdcaa", "#3fc190", "#30a77a"), wall),
-    (("#ffffff", "#d3edfb", "#b9dff3"), charts),
+    (("#ffffff", "#d3e2fb", "#b9d0f3"), charts),
 ]
 
 svg = [f'<svg class="stack__art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">']
