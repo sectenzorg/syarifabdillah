@@ -4,19 +4,19 @@ date: 2026-08-12T00:00:00+07:00
 draft: false
 pageClass: about
 author: Syarip Muhammad Abdillah
-description: "About Syarip Muhammad Abdillah - DevSecOps Engineer at Konekta, working on secure CI/CD, Kubernetes platforms and observability."
+description: "About Syarip Muhammad Abdillah - Lead System Engineer at Konekta, working on Kubernetes platforms, CI/CD, DevSecOps and observability."
 ---
-<p class="about-lead">I am Syarip Muhammad Abdillah, a DevSecOps Engineer at PT Indonesia Digital Koneksi (Konekta) in Jakarta. For more than six years I have run infrastructure for banking, payment and enterprise production environments.</p>
+<p class="about-lead">I am Syarip Muhammad Abdillah, a Lead System Engineer at PT Indonesia Digital Koneksi (Konekta) in Jakarta. For more than six years I have run infrastructure for banking, payment and enterprise production environments.</p>
 
-My work covers security checks inside the delivery pipeline, CI/CD with GitLab and Harbor, Kubernetes platforms, and observability with Prometheus, Grafana, Loki and Grafana Alloy. Before Konekta I was Lead System Engineer at bitcorp., where the work included taking a national-scale platform from initial setup to production and supporting its successful scale test for 1,000,000 users.
+My work covers Kubernetes platforms, CI/CD with GitLab and Harbor, observability with Prometheus, Grafana, Loki and Grafana Alloy, and security checks inside the delivery pipeline. At bitcorp., before the merger into Konekta, the work included taking a national-scale platform from initial setup to production and supporting its successful scale test for 1,000,000 users.
 
 The [documentation](/posts/) section collects my notes on these topics. The full career history is on the [resume](/resume/) page.
 
 ## What I work with
 
 <div class="tech-chips-wrapper">
-  <span class="tech-chip">DevSecOps</span>
   <span class="tech-chip">Kubernetes</span>
+  <span class="tech-chip">DevSecOps</span>
   <span class="tech-chip">GitLab CI/CD</span>
   <span class="tech-chip">Harbor</span>
   <span class="tech-chip">Prometheus &amp; Loki</span>
@@ -29,7 +29,7 @@ The [documentation](/posts/) section collects my notes on these topics. The full
 ## Experience
 
 <ul class="timeline">
-  <li><span class="timeline__when">Nov 2026 – now</span><span class="timeline__what"><strong>DevSecOps Engineer</strong>PT Indonesia Digital Koneksi (Konekta)</span></li>
+  <li><span class="timeline__when">Nov 2026 – now</span><span class="timeline__what"><strong>Lead System Engineer</strong>PT Indonesia Digital Koneksi (Konekta)</span></li>
   <li><span class="timeline__when">2025 – 2026</span><span class="timeline__what"><strong>Lead System Engineer</strong>PT Bringin Inti Teknologi (bitcorp.)</span></li>
   <li><span class="timeline__when">2020 – 2024</span><span class="timeline__what"><strong>System Engineer</strong>PT Bringin Inti Teknologi (bitcorp.)</span></li>
   <li><span class="timeline__when">2019</span><span class="timeline__what"><strong>System and Network Administrator Intern</strong>WIR Group</span></li>

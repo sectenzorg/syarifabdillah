@@ -4,12 +4,12 @@ date: 2026-08-12T00:00:00+07:00
 draft: false
 pageClass: resume
 author: Syarip Muhammad Abdillah
-description: "Resume of Syarip Muhammad Abdillah - DevSecOps Engineer with 6+ years in secure CI/CD, Kubernetes, platform engineering and observability."
+description: "Resume of Syarip Muhammad Abdillah - Lead System Engineer with 6+ years in infrastructure, Kubernetes, platform engineering, CI/CD and DevSecOps."
 sidebar: true
 ---
 <div class="resume-head">
   <p class="resume-name">Syarip Muhammad Abdillah</p>
-  <p class="resume-role">DevSecOps Engineer · Kubernetes · Infrastructure &amp; Platform Engineering · DevOps&nbsp;/&nbsp;SRE</p>
+  <p class="resume-role">Lead System Engineer · Infrastructure &amp; Platform Engineering · DevOps&nbsp;/&nbsp;SRE · Kubernetes · DevSecOps</p>
   <ul class="resume-contact">
     <li><span>Location</span>Jakarta, Indonesia</li>
     <li><span>Email</span><a href="mailto:abdillahsyarip@gmail.com">abdillahsyarip@gmail.com</a></li>
@@ -25,7 +25,7 @@ sidebar: true
 
 ## Professional Profile
 
-DevSecOps Engineer with 6+ years of experience supporting mission-critical banking, payment, and enterprise production environments, previously as Lead System Engineer. Strong background in DevSecOps, Kubernetes, Linux, CI/CD, Harbor, observability, hybrid cloud, high availability, incident response, and infrastructure automation. Experienced in improving infrastructure reliability, operating cloud-native platforms, strengthening secure operations, and driving continuous improvement across production services. Took a national-scale platform from initial setup to production-ready operations and supported its successful scale test for 1,000,000 users, delivering Kubernetes, GitLab CI/CD, Harbor, monitoring, log management, and DevSecOps controls.
+Lead System Engineer specializing in infrastructure and platform engineering, with 6+ years of experience supporting mission-critical banking, payment, and enterprise production environments. Strong background in Kubernetes, Linux, CI/CD, Harbor, observability, DevSecOps, hybrid cloud, high availability, incident response, and infrastructure automation. Experienced in improving infrastructure reliability, operating cloud-native platforms, strengthening secure operations, and driving continuous improvement across production services. Took a national-scale platform from initial setup to production-ready operations and supported its successful scale test for 1,000,000 users, delivering Kubernetes, GitLab CI/CD, Harbor, monitoring, log management, and DevSecOps controls.
 
 ## Key Achievements
 
@@ -50,9 +50,9 @@ DevSecOps Engineer with 6+ years of experience supporting mission-critical banki
 ### PT Indonesia Digital Koneksi (Konekta)
 
 <p class="job-place">Jakarta, Indonesia</p>
-<p class="job-role"><strong>DevSecOps Engineer</strong><span>November 2026 – Present</span></p>
+<p class="job-role"><strong>Lead System Engineer</strong><span>November 2026 – Present</span></p>
 
-- Joined through the merger of PT Bringin Inti Teknologi (bitcorp.) into Konekta, continuing from the Lead System Engineer role.
+- Continuing as Lead System Engineer after the merger of PT Bringin Inti Teknologi (bitcorp.) into Konekta.
 
 ### PT Bringin Inti Teknologi (bitcorp.)
 

@@ -91,14 +91,14 @@ disableAliases = true
   dateformNum = "2006-01-02"
   dateformNumTime = "2006-01-02 15:04 -0700"
 
-  description = "DevSecOps Engineer at Konekta. Secure CI/CD pipelines, Kubernetes platforms and observability for banking, payment and enterprise production."
+  description = "Lead System Engineer at Konekta. Kubernetes platforms, CI/CD, security and observability for banking, payment and enterprise production."
   images = ["/og-image.png"]
 
   # <title> of the home page; keep it under ~60 characters so search results do not truncate it.
-  homeTitle = "Syarip Muhammad Abdillah | DevSecOps Engineer"
-  homeKicker = "DevSecOps Engineer at Konekta"
-  homeSubtitle = "I build secure delivery pipelines and the Kubernetes platforms they ship to."
-  homeIntro = "For more than six years I have run production infrastructure for banking, payment and enterprise systems, from bare metal to cloud."
+  homeTitle = "Syarip Muhammad Abdillah | Lead System Engineer"
+  homeKicker = "Lead System Engineer at Konekta"
+  homeSubtitle = "I build and run the platforms that banking and payment systems depend on."
+  homeIntro = "More than six years in production infrastructure, from bare metal and Kubernetes to delivery, security and observability."
   homeRecentPosts = 5
   homeCertifications = ["Google Cloud Cybersecurity Certificate", "Fortinet Certified Associate", "CyberArk Certified Trustee", "IBM QRadar SIEM Foundation", "CNSS Certified Network Security Specialist"]
 
@@ -116,10 +116,10 @@ disableAliases = true
   # Used by JSON-LD structured data, meta author and Twitter cards.
   [params.author]
     name = "Syarip Muhammad Abdillah"
-    jobTitle = "DevSecOps Engineer"
+    jobTitle = "Lead System Engineer"
     worksFor = "PT Indonesia Digital Koneksi (Konekta)"
     twitter = "@_syarifabdillah"
-    bio = "DevSecOps Engineer at Konekta with 6+ years of experience running infrastructure for banking, payment and enterprise production: secure CI/CD, Kubernetes and observability."
+    bio = "Lead System Engineer at Konekta with 6+ years of experience running infrastructure for banking, payment and enterprise production: Kubernetes, CI/CD, DevSecOps and observability."
     profiles = [
       { name = "LinkedIn", url = "https://www.linkedin.com/in/syarifabdillah/" },
       { name = "GitHub", url = "https://github.com/sectenzorg" },
@@ -149,31 +149,22 @@ disableAliases = true
     value = "ISO 27001"
     label = "aligned security practices, hardening and threat monitoring"
 
-  # Home page: the pipeline in the hero. `gate = true` marks a security check.
-  [[params.homePipeline]]
-    name = "Commit"
-    tools = "GitLab CI/CD"
-  [[params.homePipeline]]
-    name = "Static analysis"
-    tools = "SonarQube, Semgrep"
-    gate = true
-  [[params.homePipeline]]
-    name = "Image scan"
-    tools = "Trivy, Aqua Security"
-    gate = true
-  [[params.homePipeline]]
-    name = "Registry"
-    tools = "Harbor"
-  [[params.homePipeline]]
-    name = "Deploy"
-    tools = "Kubernetes"
-  [[params.homePipeline]]
-    name = "Dynamic test"
-    tools = "OWASP ZAP"
-    gate = true
-  [[params.homePipeline]]
-    name = "Observe"
-    tools = "Prometheus, Grafana, Loki"
+  # Home page: the platform illustration, top layer first. The art is assets/svg/stack.svg (tools/stack/build.py).
+  [[params.homeStack]]
+    name = "Observability"
+    tools = "Prometheus, Grafana"
+  [[params.homeStack]]
+    name = "Security"
+    tools = "Trivy, SonarQube"
+  [[params.homeStack]]
+    name = "Delivery"
+    tools = "GitLab CI/CD, Harbor"
+  [[params.homeStack]]
+    name = "Platform"
+    tools = "Kubernetes, Traefik"
+  [[params.homeStack]]
+    name = "Infrastructure"
+    tools = "Linux, VMware, GCP"
 
   # Home page: selected work. Keep it in step with "Selected Project Experience" on the resume.
   [[params.homeWork]]

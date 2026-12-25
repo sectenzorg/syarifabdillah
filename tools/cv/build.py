@@ -19,7 +19,7 @@ TARGET = ROOT / "static" / "Syarip_Muhammad_Abdillah_CV_ATS.pdf"
 METADATA = {
     "/Title": "Syarip Muhammad Abdillah - ATS CV",
     "/Author": "Syarip Muhammad Abdillah",
-    "/Subject": "DevSecOps Engineer: Kubernetes, Infrastructure & Platform Engineering, DevOps / SRE",
+    "/Subject": "Lead System Engineer: Infrastructure & Platform Engineering, DevOps / SRE, Kubernetes, DevSecOps",
     "/Keywords": "DevSecOps, Kubernetes, Infrastructure, Platform Engineering, DevOps, SRE, CI/CD, "
                  "GitLab, Harbor, Observability, Prometheus, Grafana, Linux, GCP, AWS, High Availability",
     "/Creator": "tools/cv/build.py",

@@ -16,22 +16,14 @@
                 <div class="social">{{ partial "social-icons.html" $p.social }}</div>
             </div>
 
-            <figure class="pipeline">
-                <figcaption>
-                    <span class="pipeline__title">From commit to production</span>
-                    <span class="pipeline__key"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg> Security gate</span>
-                </figcaption>
-                <svg width="0" height="0" class="visually-hidden" aria-hidden="true"><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="currentColor"/><path d="M8.4 12l2.6 2.6 4.8-5" fill="none" stroke="#0a1733" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
-                <ol>
-                    {{- range $p.homePipeline }}
-                    <li{{ if .gate }} class="is-gate"{{ end }}>
-                        <span class="pipeline__node" aria-hidden="true">{{ if .gate }}<svg viewBox="0 0 24 24"><use href="#shield"/></svg>{{ end }}</span>
-                        <span class="pipeline__name">{{ .name }}{{ if .gate }}<span class="visually-hidden"> (security gate)</span>{{ end }}</span>
-                        <span class="pipeline__tools">{{ .tools }}</span>
-                    </li>
+            <div class="stack">
+                {{ (resources.Get "svg/stack.svg").Content | safeHTML }}
+                <ul aria-label="Layers of the platforms I run, top to bottom">
+                    {{- range $p.homeStack }}
+                    <li><strong>{{ .name }}</strong><span>{{ .tools }}</span></li>
                     {{- end }}
-                </ol>
-            </figure>
+                </ul>
+            </div>
         </div>
     </section>
 

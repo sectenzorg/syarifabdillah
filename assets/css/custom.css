@@ -53,17 +53,17 @@
   --radius-lg: 20px;
   --header-h: 68px;
 
-  /* Navy panels look the same in both themes. */
+  /* Same in both themes: code blocks and the contact band. */
   --panel: #0a1733;
-  --panel-rule: #24365e;
-  --panel-ink: #f2f6ff;
-  --panel-muted: #a9b9d9;
-  --panel-gate: #62e0ad;
+  --band: #1d4ed8;
+  --band-ink: #ffffff;
+  --band-text: #dfe9ff;
 }
 
 body {
   --bg: #ffffff;
   --tint: #edf4ff;
+  --sky: #dceaff;
   --surface: #f5f8fd;
   --ink: #0a1530;
   --text: #2b3750;
@@ -79,6 +79,7 @@ body {
 body.dark-theme {
   --bg: #0a101d;
   --tint: #0e182b;
+  --sky: #12244a;
   --surface: #111b2e;
   --ink: #eef3fb;
   --text: #c5cfe0;
@@ -280,9 +281,9 @@ time {
 }
 
 .btn--ghost {
-  border-color: #5b719f;
+  border-color: #8fb0ff;
   background: transparent;
-  color: var(--panel-ink);
+  color: var(--band-ink);
 }
 
 .btn--ghost:hover {
@@ -395,15 +396,16 @@ time {
 
 /* Home: hero -------------------------------------------------------------- */
 .hero {
-  background: var(--tint);
+  overflow: hidden;
+  background: linear-gradient(var(--sky), var(--bg));
 }
 
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-  gap: clamp(40px, 6vw, 80px);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
   align-items: center;
-  padding-block: clamp(48px, 7vw, 88px);
+  padding-block: clamp(40px, 5vw, 64px);
 }
 
 .hero__role {
@@ -463,128 +465,79 @@ time {
   height: 21px;
 }
 
-/* The pipeline: the line runs through the center of each node. */
-.pipeline {
-  margin: 0;
-  padding: 28px 30px 14px;
-  border-radius: var(--radius-lg);
-  background: var(--panel);
-  color: var(--panel-ink);
+/* The platform illustration. Labels sit at the right corner of each plate: the
+   positions are percentages of the art's height, printed by tools/stack/build.py. */
+.stack {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
 }
 
-.dark-theme .pipeline,
-.dark-theme .contact {
-  box-shadow: inset 0 0 0 1px var(--panel-rule);
+.stack__art {
+  display: block;
+  width: 100%;
+  overflow: visible;
 }
 
-.pipeline figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 16px;
-  margin-bottom: 14px;
+.stack__floor {
+  fill: none;
+  stroke: var(--control);
+  stroke-width: 1;
+  opacity: 0.6;
 }
 
-.pipeline__title {
+.stack__lead {
+  fill: none;
+  stroke: var(--control);
+  stroke-width: 1.5;
+}
+
+.stack ul {
+  position: relative;
+  list-style: none;
+}
+
+.stack li {
+  position: absolute;
+  left: 10px;
+  right: 0;
+  transform: translateY(-0.8em);
+  line-height: 1.35;
+}
+
+.stack li:nth-child(1) { top: 24.85%; }
+.stack li:nth-child(2) { top: 38.52%; }
+.stack li:nth-child(3) { top: 52.19%; }
+.stack li:nth-child(4) { top: 65.85%; }
+.stack li:nth-child(5) { top: 79.52%; }
+
+.stack strong {
+  display: block;
+  color: var(--ink);
   font-family: var(--font-display);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-body);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.pipeline__key {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--panel-gate);
+.stack li span {
+  display: block;
+  color: var(--muted);
   font-size: var(--fs-sm);
-  font-weight: 500;
-}
-
-.pipeline__key svg {
-  width: 17px;
-  height: 17px;
-}
-
-.pipeline ol {
-  list-style: none;
-}
-
-.pipeline li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 26px minmax(0, 8.2em) minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
-  min-height: 50px;
-}
-
-.pipeline li::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 12px;
-  width: 2px;
-  background: var(--panel-rule);
-}
-
-.pipeline li:first-child::before {
-  top: 50%;
-}
-
-.pipeline li:last-child::before {
-  bottom: 50%;
-}
-
-.pipeline__node {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  background: var(--panel);
-}
-
-.pipeline__node:empty::after {
-  content: "";
-  width: 12px;
-  height: 12px;
-  border: 2px solid #7fa9ff;
-  border-radius: 50%;
-}
-
-.pipeline__node svg {
-  width: 26px;
-  height: 26px;
-  color: var(--panel-gate);
-}
-
-.pipeline__name {
-  font-weight: 600;
-}
-
-.pipeline__tools {
-  color: var(--panel-muted);
-  font-size: var(--fs-sm);
-  line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pipeline li {
-    animation: stage 0.45s ease-out both;
+  .stack__layer {
+    animation: settle 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
-  .pipeline li:nth-child(2) { animation-delay: 0.09s; }
-  .pipeline li:nth-child(3) { animation-delay: 0.18s; }
-  .pipeline li:nth-child(4) { animation-delay: 0.27s; }
-  .pipeline li:nth-child(5) { animation-delay: 0.36s; }
-  .pipeline li:nth-child(6) { animation-delay: 0.45s; }
-  .pipeline li:nth-child(7) { animation-delay: 0.54s; }
+  .stack__layer:nth-of-type(2) { animation-delay: 0.08s; }
+  .stack__layer:nth-of-type(3) { animation-delay: 0.16s; }
+  .stack__layer:nth-of-type(4) { animation-delay: 0.24s; }
+  .stack__layer:nth-of-type(5) { animation-delay: 0.32s; }
 
-  @keyframes stage {
-    from { opacity: 0.15; }
+  @keyframes settle {
+    from { transform: translateY(-36px); opacity: 0; }
   }
 }
 
@@ -733,13 +686,13 @@ time {
   gap: 40px clamp(32px, 6vw, 80px);
   padding: clamp(28px, 5vw, 60px);
   border-radius: var(--radius-lg);
-  background: var(--panel);
-  color: var(--panel-muted);
+  background: var(--band);
+  color: var(--band-text);
 }
 
 .contact h2,
 .contact h3 {
-  color: var(--panel-ink);
+  color: var(--band-ink);
 }
 
 .contact h3 {
@@ -763,12 +716,16 @@ time {
 }
 
 .contact__link {
-  color: #a9c8ff;
+  color: #fff;
   font-weight: 600;
 }
 
 .contact__link:hover {
-  color: #fff;
+  color: var(--band-text);
+}
+
+.contact :focus-visible {
+  outline-color: #fff;
 }
 
 /* Article rows (home, documentation, tags) -------------------------------- */
@@ -1664,8 +1621,8 @@ pre code {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pipeline {
-    max-width: 560px;
+  .stack {
+    max-width: 520px;
   }
 
   .writing__side {
@@ -1743,18 +1700,22 @@ pre code {
 }
 
 @media (max-width: 480px) {
-  .pipeline {
-    padding: 22px 20px 10px;
+  .stack {
+    grid-template-columns: minmax(0, 1fr) 148px;
   }
 
-  .pipeline li {
-    grid-template-columns: 26px minmax(0, 1fr);
-    gap: 0 14px;
-    padding-block: 9px;
+  .stack li {
+    left: 6px;
+    line-height: 1.25;
   }
 
-  .pipeline__node {
-    grid-row: 1 / span 2;
+  .stack strong {
+    font-size: var(--fs-md);
+  }
+
+  .stack li span {
+    font-size: 0.8125rem;
+    white-space: nowrap;
   }
 
   .hero .actions .btn {

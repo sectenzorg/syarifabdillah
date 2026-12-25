@@ -10,7 +10,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 
 - **Design:** white, sky and navy with a blue accent (`#1d4ed8` light, `#82b1ff` dark), self-hosted Space Grotesk, Inter and Fira Code variable fonts (no third-party requests).
 - **Dark/light mode without flash:** follows the visitor's system preference until they pick a theme; the choice is applied before first paint.
-- **Home page:** hero with a delivery pipeline and its security gates (`params.homePipeline`), key facts (`params.homeStats`), selected work (`params.homeWork`), recent articles, contact and certifications (`params.homeCertifications`).
+- **Home page:** hero with a layered illustration of the platform (`params.homeStack`), key facts (`params.homeStats`), selected work (`params.homeWork`), recent articles, contact and certifications (`params.homeCertifications`).
 - **Documentation search:** press `/` to focus; instant client-side search over titles, tags and summaries, with topic filters (configured in `params.docFilters`) and deep links: `/posts/?q=kubernetes` for a search, `/posts/?topic=Kubernetes` for a topic filter.
 - **Articles:** breadcrumbs, sticky "On this page" sidebar (collapsed on small screens; other pages opt in with `sidebar: true`), syntax highlighting, copy-code buttons, heading anchor links, share bar, author box, tags, related articles and previous/next navigation.
 - **Optimized images:** post images are served as responsive, lazy-loaded WebP (`srcset`, explicit `width`/`height`) by a Markdown render hook.
@@ -45,6 +45,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 | `assets/js/` | Site scripts (bundled, minified and fingerprinted) |
 | `static/_headers` | Security and cache headers |
 | `tools/cv/cv.html` | Source of the ATS CV (`static/Syarip_Muhammad_Abdillah_CV_ATS.pdf`); rebuild with `python tools/cv/build.py` (needs Chrome or Edge and `pypdf`). Keep it in step with `content/resume/index.md` |
+| `tools/stack/build.py` | Draws `assets/svg/stack.svg`, the illustration in the hero and the share image |
 | `tools/og/og.html` | Source of the default share image (`static/og-image.png`); rebuild with `python tools/og/build.py` |
 
 ---
