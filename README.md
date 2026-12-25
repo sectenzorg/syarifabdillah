@@ -8,7 +8,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 
 ## Features
 
-- **Design:** white, sky and navy with one blue accent (`#0066ff`, `--blue` in `custom.css`), self-hosted Space Grotesk, Inter and Fira Code variable fonts (no third-party requests).
+- **Design:** white, sky and navy with one blue accent (`#0066ff`, `--blue` in `custom.css`; `#4d94ff` for text in dark mode), self-hosted Space Grotesk, Inter and Fira Code variable fonts (no third-party requests).
 - **Dark/light mode without flash:** follows the visitor's system preference until they pick a theme; the choice is applied before first paint.
 - **Home page:** hero with a layered illustration of the platform (`params.homeStack`), key facts (`params.homeStats`), selected work (`params.homeWork`), recent articles, contact and certifications (`params.homeCertifications`).
 - **Documentation search:** press `/` to focus; instant client-side search over titles, tags and descriptions, with topic filters (`params.topics`) and deep links: `/posts/?q=kubernetes` for a search, `/posts/?topic=Kubernetes` for a topic.
