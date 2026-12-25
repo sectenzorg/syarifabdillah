@@ -53,39 +53,39 @@
   --header-h: 68px;
 
   /* Same in both themes: code blocks and the contact band. */
-  --panel: #0a1733;
+  --panel: #0a2233;
 
   /* The one brand blue: logo, buttons, links, icons and the contact band. */
-  --blue: #3585f9;
-  --blue-hover: #1c67d8;
+  --blue: #0099e5;
+  --blue-hover: #0077b3;
 }
 
 body {
   --bg: #ffffff;
-  --tint: #edf4ff;
-  --sky: #dceaff;
-  --surface: #f5f8fd;
-  --ink: #0a1530;
-  --text: #2b3750;
-  --muted: #55637d;
-  --rule: #dce4f0;
-  --control: #bccae0;
+  --tint: #edf9ff;
+  --sky: #dcf4ff;
+  --surface: #f5fafd;
+  --ink: #0a1f30;
+  --text: #2b4150;
+  --muted: #556e7d;
+  --rule: #dceaf0;
+  --control: #bcd4e0;
   --accent: var(--blue);
-  --accent-hover: #1c67d8;
+  --accent-hover: #0077b3;
 }
 
 body.dark-theme {
-  --bg: #0a101d;
-  --tint: #0e182b;
-  --sky: #12244a;
-  --surface: #111b2e;
-  --ink: #eef3fb;
-  --text: #c5cfe0;
-  --muted: #92a0b8;
-  --rule: #202d45;
-  --control: #3a4a69;
+  --bg: #0a151d;
+  --tint: #0e202b;
+  --sky: #12334a;
+  --surface: #11232e;
+  --ink: #eef7fb;
+  --text: #c5d6e0;
+  --muted: #92aab8;
+  --rule: #203745;
+  --control: #3a5769;
   --accent: var(--blue);
-  --accent-hover: #76adfc;
+  --accent-hover: #5cc3f7;
 }
 
 /* Base -------------------------------------------------------------------- */
@@ -271,13 +271,13 @@ time {
 }
 
 .btn--light:hover {
-  border-color: #d9e6ff;
-  background: #d9e6ff;
+  border-color: #d9f0ff;
+  background: #d9f0ff;
   color: var(--panel);
 }
 
 .btn--ghost {
-  border-color: #c5dcff;
+  border-color: #c5ecff;
   background: transparent;
   color: #fff;
 }
@@ -577,6 +577,23 @@ time {
   }
 }
 
+@container (max-width: 300px) {
+  .stack strong {
+    font-size: var(--fs-sm);
+    line-height: 1rem;
+  }
+
+  .stack__tools svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+
+  .stack__tools li {
+    line-height: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .stack__layer {
     animation: settle 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -752,6 +769,7 @@ time {
 
 .contact p {
   max-width: 28em;
+  font-weight: 500;
   margin: 14px 0 28px;
   font-size: var(--fs-body);
 }
@@ -763,6 +781,7 @@ time {
 
 .contact li {
   padding-block: 4px;
+  font-weight: 500;
   font-size: var(--fs-md);
 }
 
@@ -1282,7 +1301,7 @@ code {
   overflow-x: auto;
   border-radius: var(--radius);
   background: var(--panel);
-  color: #e3ebfa;
+  color: #e3f1fa;
   font-size: var(--fs-sm);
   line-height: 1.7;
   tab-size: 2;
@@ -1301,10 +1320,10 @@ pre code {
   top: 10px;
   right: 10px;
   padding: 4px 11px;
-  border: 1px solid #3b5283;
+  border: 1px solid #3b6683;
   border-radius: 7px;
-  background: #132650;
-  color: #d5e2fb;
+  background: #133750;
+  color: #d5ecfb;
   font-family: var(--font-main);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -1326,9 +1345,9 @@ pre code {
 }
 
 /* Syntax colors (Hugo's Chroma classes) */
-.chroma :is(.c, .c1, .cm, .ch, .cs) { color: #94a6cb; font-style: italic; }
+.chroma :is(.c, .c1, .cm, .ch, .cs) { color: #94b5cb; font-style: italic; }
 .chroma .cp { color: #ffb68a; }
-.chroma :is(.k, .kc, .kd, .kn, .kr, .kt, .nt, .ow) { color: #8dbbff; }
+.chroma :is(.k, .kc, .kd, .kn, .kr, .kt, .nt, .ow) { color: #8ddaff; }
 .chroma :is(.s, .s1, .s2, .sb, .sd, .se, .sh, .si, .sr, .ss, .l, .ld) { color: #8ce5bd; }
 .chroma :is(.m, .mi, .mf, .mh, .mo, .il) { color: #ffcb8a; }
 .chroma :is(.nb, .nf, .bp) { color: #c9b6ff; }
