@@ -3,5 +3,45 @@
 {{ . | printf "%-110s" }} {{ $p.RelPermalink }} 301!
 {{- end -}}
 {{- end }}
-# Tags that were merged or removed. Existing tag pages win, because this rule is not forced.
-/tags/* /tags/ 301
+# Tags that were merged or removed. Listed one by one: Netlify ignores
+# "/tags/* /tags/" because the target matches its own pattern.
+/tags/apache-flink /tags/ 301
+/tags/apache-storm /tags/ 301
+/tags/api-gateway /tags/ 301
+/tags/business /tags/ 301
+/tags/cloud-computing /tags/ 301
+/tags/cloud-hosting /tags/ 301
+/tags/communication /tags/ 301
+/tags/containerization /tags/ 301
+/tags/data-management /tags/ 301
+/tags/data-storage /tags/ 301
+/tags/database-systems /tags/ 301
+/tags/design-pattern /tags/ 301
+/tags/development-tools /tags/ 301
+/tags/development /tags/ 301
+/tags/dockerfile /tags/ 301
+/tags/empower /tags/ 301
+/tags/graphql /tags/ 301
+/tags/it-infrastructure /tags/ 301
+/tags/leaders /tags/ 301
+/tags/load-balancer /tags/ 301
+/tags/message-broker /tags/ 301
+/tags/monitoring-tools /tags/ 301
+/tags/monitoring /tags/ 301
+/tags/on-premises-hosting /tags/ 301
+/tags/proxmox-ve /tags/ 301
+/tags/rest /tags/ 301
+/tags/reverse-proxy /tags/ 301
+/tags/scalable /tags/ 301
+/tags/scale-out /tags/ 301
+/tags/scale-up /tags/ 301
+/tags/service-level-agreements /tags/ 301
+/tags/service-oriented /tags/ 301
+/tags/site-reliability-engineering /tags/ 301
+/tags/stress-testing /tags/ 301
+/tags/theory /tags/ 301
+/tags/time-series /tags/ 301
+/tags/transitioning /tags/ 301
+/tags/virtual-machine /tags/ 301
+/tags/web-architecture /tags/ 301
+/tags/xcp-ng /tags/ 301
