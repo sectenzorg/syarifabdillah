@@ -56,6 +56,7 @@
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
 
+  var footer = document.querySelector(".footer");
   var ticking = false;
   function onScroll() {
     var doc = document.documentElement;
@@ -64,15 +65,20 @@
       var height = doc.scrollHeight - doc.clientHeight;
       progressBar.style.transform = "scaleX(" + (height > 0 ? top / height : 0) + ")";
     }
+    // Stay above the footer instead of covering its links.
+    var overlap = footer ? Math.max(0, doc.clientHeight - footer.getBoundingClientRect().top) : 0;
+    backToTop.style.transform = overlap ? "translateY(" + -overlap + "px)" : "";
     backToTop.classList.toggle("show", top > 300);
     ticking = false;
   }
-  window.addEventListener("scroll", function () {
+  function requestUpdate() {
     if (!ticking) {
       ticking = true;
       window.requestAnimationFrame(onScroll);
     }
-  }, { passive: true });
+  }
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
   onScroll();
 
   // 2. Copy buttons on code blocks.

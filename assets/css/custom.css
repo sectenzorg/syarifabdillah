@@ -55,7 +55,7 @@
   /* Same in both themes: code blocks and the contact band. */
   --panel: #0a1733;
 
-  /* The one brand blue: logo, buttons, links, icons and the contact band. */
+  /* The one brand blue: buttons, links, icons and the contact band. */
   --blue: #0066ff;
   --blue-hover: #0052cc;
 }
@@ -318,12 +318,11 @@ time {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-code);
   font-size: var(--fs-lg);
   font-weight: 600;
-  letter-spacing: -0.015em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -332,8 +331,23 @@ time {
   color: var(--ink);
 }
 
-.logo__mark {
+.logo__cursor {
   flex: none;
+  width: 9px;
+  height: 1.15em;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo__cursor {
+    animation: cursor-blink 1.1s steps(1) infinite;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .header__right {
