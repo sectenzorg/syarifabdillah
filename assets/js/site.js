@@ -50,7 +50,7 @@
   backToTop.type = "button";
   backToTop.id = "back-to-top";
   backToTop.setAttribute("aria-label", "Back to top");
-  backToTop.textContent = "↑ Top";
+  backToTop.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
   document.body.appendChild(backToTop);
   backToTop.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -65,10 +65,9 @@
       var height = doc.scrollHeight - doc.clientHeight;
       progressBar.style.transform = "scaleX(" + (height > 0 ? top / height : 0) + ")";
     }
-    // Stay above the footer instead of covering its links.
-    var overlap = footer ? Math.max(0, doc.clientHeight - footer.getBoundingClientRect().top) : 0;
-    backToTop.style.transform = overlap ? "translateY(" + -overlap + "px)" : "";
-    backToTop.classList.toggle("show", top > 300);
+    // The footer has its own "Back to top" link, so hide the button once it is in view.
+    var atFooter = footer && footer.getBoundingClientRect().top < doc.clientHeight;
+    backToTop.classList.toggle("show", top > 300 && !atFooter);
     ticking = false;
   }
   function requestUpdate() {
