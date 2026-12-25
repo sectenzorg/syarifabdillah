@@ -6,7 +6,10 @@
     "@type" "Person"
     "@id" $personID
     "name" $a.name
+    "alternateName" $a.alternateName
     "url" $site.Home.Permalink
+    "mainEntityOfPage" $site.Home.Permalink
+    "address" (dict "@type" "PostalAddress" "addressLocality" "Jakarta" "addressCountry" "ID")
     "jobTitle" $a.jobTitle
     "description" $site.Params.description
     "image" (index $site.Params.images 0 | absURL)
@@ -26,9 +29,18 @@
       "@id" (printf "%s#website" $site.Home.Permalink)
       "url" $site.Home.Permalink
       "name" $site.Title
+      "alternateName" "syarifabdillah.my.id"
       "description" $site.Params.description
       "inLanguage" "en"
       "publisher" (dict "@id" $personID)
+  ) -}}
+  {{- $graph = $graph | append (dict
+      "@type" "ProfilePage"
+      "@id" (printf "%s#profile" $site.Home.Permalink)
+      "url" $site.Home.Permalink
+      "name" $site.Params.homeTitle
+      "isPartOf" (dict "@id" (printf "%s#website" $site.Home.Permalink))
+      "mainEntity" (dict "@id" $personID)
   ) -}}
 {{- else if and $p.IsPage (in (slice "/about/" "/resume/") $p.RelPermalink) -}}
   {{- $graph = $graph | append $person -}}

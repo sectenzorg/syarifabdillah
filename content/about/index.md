@@ -1,6 +1,7 @@
 ---
 title: About
 date: 2026-08-12T00:00:00+07:00
+lastmod: 2026-12-25T00:00:00+07:00
 draft: false
 pageClass: about
 author: Syarip Muhammad Abdillah

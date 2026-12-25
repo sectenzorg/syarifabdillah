@@ -1,3 +1,5 @@
+# One address for search engines: the Netlify subdomain is a copy of the site.
+https://syarifabdillah.netlify.app/* https://syarifabdillah.my.id/:splat 301!
 {{- range $p := .Site.Pages -}}
 {{- range .Aliases }}
 {{ . | printf "%-110s" }} {{ $p.RelPermalink }} 301!

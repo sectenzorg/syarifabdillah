@@ -58,7 +58,7 @@ def servers(z):
 def pods(z):
     s = ""
     for i, (x, y) in enumerate(edge(1.55)):
-        c = ("#ffffff", "#c6dafd", "#a5c3f8") if i % 5 in (1, 4) else ("#8db7ff", "#6397f5", "#4c82e6")
+        c = ("#ffffff", "#c6dafd", "#a5c3f8") if i % 5 in (1, 4) else ("#a9ccff", "#82b3fb", "#6aa1f2")
         s += box(x, y, z, 1.0, 1.0, 1.0, c)
     return s
 
@@ -85,15 +85,15 @@ def charts(z):
     for i, h in enumerate((1.0, 1.7, 1.3, 2.4, 3.3)):
         s += box(0.9 + i * 1.75, 2.2, z, 1.05, 1.05, h, ("#cfe0ff", "#aac8ff", "#8fb4fb"))
     for i, h in enumerate((0.7, 1.2, 2.0, 1.5, 2.6)):
-        c = ("#7ff0c2", "#48cf9b", "#35b584") if i == 4 else ("#4f8dff", "#2f6df0", "#1d4ed8")
+        c = ("#7ff0c2", "#48cf9b", "#35b584") if i == 4 else ("#6ea8ff", "#3585f9", "#2769cc")
         s += box(0.9 + i * 1.75, 6.2, z, 1.05, 1.05, h, c)
     return s
 
 
 LAYERS = [
     (("#1c3470", "#112350", "#0b193c"), servers),
-    (("#1d4ed8", "#173ea9", "#12318a"), pods),
-    (("#4f8dff", "#3573ec", "#2a60cf"), delivery),
+    (("#3585f9", "#2769cc", "#1f57ad"), pods),
+    (("#86b8fe", "#639df0", "#5089dc"), delivery),
     (("#5fdcaa", "#3fc190", "#30a77a"), wall),
     (("#ffffff", "#d3e2fb", "#b9cff3"), charts),
 ]

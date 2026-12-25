@@ -54,9 +54,10 @@
 
   /* Same in both themes: code blocks and the contact band. */
   --panel: #0a1733;
-  --band: #1d4ed8;
-  --band-ink: #ffffff;
-  --band-text: #dfe9ff;
+
+  /* The one brand blue: logo, buttons, links, icons and the contact band. */
+  --blue: #3585f9;
+  --blue-hover: #1c67d8;
 }
 
 body {
@@ -69,10 +70,8 @@ body {
   --muted: #55637d;
   --rule: #dce4f0;
   --control: #bccae0;
-  --accent: #1d4ed8;
-  --accent-hover: #173ea9;
-  --solid: #1d4ed8;
-  --solid-hover: #173ea9;
+  --accent: var(--blue);
+  --accent-hover: #1c67d8;
 }
 
 body.dark-theme {
@@ -85,10 +84,8 @@ body.dark-theme {
   --muted: #92a0b8;
   --rule: #202d45;
   --control: #3a4a69;
-  --accent: #82b1ff;
-  --accent-hover: #adcbff;
-  --solid: #2563eb;
-  --solid-hover: #1d4ed8;
+  --accent: var(--blue);
+  --accent-hover: #76adfc;
 }
 
 /* Base -------------------------------------------------------------------- */
@@ -210,7 +207,7 @@ time {
   z-index: 100;
   padding: 10px 16px;
   border-radius: var(--radius);
-  background: var(--solid);
+  background: var(--blue);
   color: #fff;
   font-weight: 600;
 }
@@ -255,15 +252,15 @@ time {
 
 .btn--primary,
 .cv-download-btn {
-  border-color: var(--solid);
-  background: var(--solid);
+  border-color: var(--blue);
+  background: var(--blue);
   color: #fff;
 }
 
 .btn--primary:hover,
 .cv-download-btn:hover {
-  border-color: var(--solid-hover);
-  background: var(--solid-hover);
+  border-color: var(--blue-hover);
+  background: var(--blue-hover);
   color: #fff;
 }
 
@@ -280,9 +277,9 @@ time {
 }
 
 .btn--ghost {
-  border-color: #8fb0ff;
+  border-color: #c5dcff;
   background: transparent;
-  color: var(--band-ink);
+  color: #fff;
 }
 
 .btn--ghost:hover {
@@ -401,8 +398,8 @@ time {
 
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: clamp(32px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.27fr);
+  gap: clamp(28px, 3vw, 40px);
   align-items: center;
   padding-block: clamp(40px, 5vw, 64px);
 }
@@ -467,9 +464,12 @@ time {
 /* The platform illustration. Labels sit at the right corner of each plate: the
    positions are percentages of the art's height, printed by tools/stack/build.py. */
 .stack {
-  position: relative;
+  container-type: inline-size;
+}
+
+.stack__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 168px;
+  grid-template-columns: minmax(0, 1fr) 236px;
 }
 
 .stack__art {
@@ -491,24 +491,23 @@ time {
   stroke-width: 1.5;
 }
 
-.stack ul {
+.stack__labels {
   position: relative;
   list-style: none;
 }
 
-.stack li {
+.stack__labels > li {
   position: absolute;
   left: 10px;
   right: 0;
-  transform: translateY(-0.8em);
-  line-height: 1.35;
+  transform: translateY(-0.75rem);
 }
 
-.stack li:nth-child(1) { top: 24.85%; }
-.stack li:nth-child(2) { top: 38.52%; }
-.stack li:nth-child(3) { top: 52.19%; }
-.stack li:nth-child(4) { top: 65.85%; }
-.stack li:nth-child(5) { top: 79.52%; }
+.stack__labels > li:nth-child(1) { top: 24.85%; }
+.stack__labels > li:nth-child(2) { top: 38.52%; }
+.stack__labels > li:nth-child(3) { top: 52.19%; }
+.stack__labels > li:nth-child(4) { top: 65.85%; }
+.stack__labels > li:nth-child(5) { top: 79.52%; }
 
 .stack strong {
   display: block;
@@ -516,13 +515,66 @@ time {
   font-family: var(--font-display);
   font-size: var(--fs-body);
   font-weight: 600;
+  line-height: 1.5rem;
   letter-spacing: -0.01em;
 }
 
-.stack li span {
-  display: block;
+.stack__tools {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 1px 8px;
+  list-style: none;
+}
+
+.stack__tools li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: var(--muted);
-  font-size: var(--fs-sm);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.stack__tools svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+/* Narrow: the plates are closer together, so show the logos only. */
+@container (max-width: 530px) {
+  .stack__grid {
+    grid-template-columns: minmax(0, 1fr) 122px;
+  }
+
+  .stack__labels > li {
+    transform: translateY(-0.6rem);
+  }
+
+  .stack strong {
+    font-size: var(--fs-md);
+    line-height: 1.2rem;
+  }
+
+  .stack__tools {
+    display: flex;
+    gap: 9px;
+  }
+
+  .stack__tools svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .stack__tools span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -685,13 +737,13 @@ time {
   gap: 40px clamp(32px, 6vw, 80px);
   padding: clamp(28px, 5vw, 60px);
   border-radius: var(--radius-lg);
-  background: var(--band);
-  color: var(--band-text);
+  background: var(--blue);
+  color: #fff;
 }
 
 .contact h2,
 .contact h3 {
-  color: var(--band-ink);
+  color: #fff;
 }
 
 .contact h3 {
@@ -720,7 +772,8 @@ time {
 }
 
 .contact__link:hover {
-  color: var(--band-text);
+  color: #fff;
+  text-decoration-thickness: 2px;
 }
 
 .contact :focus-visible {
@@ -885,8 +938,8 @@ kbd {
 }
 
 .doc-tag-btn.active {
-  border-color: var(--solid);
-  background: var(--solid);
+  border-color: var(--blue);
+  background: var(--blue);
   color: #fff;
 }
 
@@ -1615,7 +1668,7 @@ pre code {
   }
 
   .stack {
-    max-width: 520px;
+    max-width: 600px;
   }
 
   .writing__side {
@@ -1693,24 +1746,6 @@ pre code {
 }
 
 @media (max-width: 480px) {
-  .stack {
-    grid-template-columns: minmax(0, 1fr) 148px;
-  }
-
-  .stack li {
-    left: 6px;
-    line-height: 1.25;
-  }
-
-  .stack strong {
-    font-size: var(--fs-md);
-  }
-
-  .stack li span {
-    font-size: 0.8125rem;
-    white-space: nowrap;
-  }
-
   .hero .actions .btn {
     flex: 1 1 auto;
   }

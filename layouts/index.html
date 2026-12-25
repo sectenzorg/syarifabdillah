@@ -17,12 +17,21 @@
             </div>
 
             <div class="stack">
-                {{ (resources.Get "svg/stack.svg").Content | safeHTML }}
-                <ul aria-label="Layers of the platforms I run, top to bottom">
-                    {{- range $p.homeStack }}
-                    <li><strong>{{ .name }}</strong><span>{{ .tools }}</span></li>
-                    {{- end }}
-                </ul>
+                <div class="stack__grid">
+                    {{ (resources.Get "svg/stack.svg").Content | safeHTML }}
+                    <ul class="stack__labels" aria-label="Layers of the platforms I run, top to bottom">
+                        {{- range $p.homeStack }}
+                        <li>
+                            <strong>{{ .name }}</strong>
+                            <ul class="stack__tools">
+                                {{- range .tools }}
+                                <li title="{{ .name }}">{{ (resources.Get (printf "icons/stack/%s.svg" .icon)).Content | safeHTML }}<span>{{ .name }}</span></li>
+                                {{- end }}
+                            </ul>
+                        </li>
+                        {{- end }}
+                    </ul>
+                </div>
             </div>
         </div>
     </section>

@@ -87,7 +87,7 @@ disableAliases = true
 [params]
   dateform = "Jan 2, 2006"
 
-  description = "Lead System Engineer at Konekta. Kubernetes platforms, CI/CD, security and observability for banking, payment and enterprise production."
+  description = "Syarip Muhammad Abdillah is a Lead System Engineer at Konekta in Jakarta, working on Kubernetes, CI/CD, security and observability for banking and payments."
   images = ["/og-image.png"]
 
   # <title> of the home page; keep it under ~60 characters so search results do not truncate it.
@@ -115,6 +115,8 @@ disableAliases = true
   # Used by JSON-LD structured data, meta author and Twitter cards.
   [params.author]
     name = "Syarip Muhammad Abdillah"
+    # Other spellings people search for (structured data only).
+    alternateName = ["Syarip Abdillah", "Syarif Abdillah", "Syarif Muhammad Abdillah", "syarifabdillah"]
     jobTitle = "Lead System Engineer"
     worksFor = "PT Indonesia Digital Koneksi (Konekta)"
     twitter = "@_syarifabdillah"
@@ -149,21 +151,47 @@ disableAliases = true
     label = "aligned security practices, hardening and threat monitoring"
 
   # Home page: the platform illustration, top layer first. The art is assets/svg/stack.svg (tools/stack/build.py).
+  # Four tools per layer; `icon` is a file in assets/icons/stack/ (logos from simpleicons.org, CC0).
   [[params.homeStack]]
     name = "Observability"
-    tools = "Prometheus, Grafana"
+    tools = [
+      { name = "Prometheus", icon = "prometheus" },
+      { name = "Grafana", icon = "grafana" },
+      { name = "ELK Stack", icon = "elasticstack" },
+      { name = "Uptime Kuma", icon = "uptimekuma" },
+    ]
   [[params.homeStack]]
     name = "Security"
-    tools = "Trivy, SonarQube"
+    tools = [
+      { name = "Trivy", icon = "trivy" },
+      { name = "SonarQube", icon = "sonarqube" },
+      { name = "OWASP ZAP", icon = "zap" },
+      { name = "ModSecurity", icon = "owasp" },
+    ]
   [[params.homeStack]]
     name = "Delivery"
-    tools = "GitLab CI/CD, Harbor"
+    tools = [
+      { name = "GitLab CI/CD", icon = "gitlab" },
+      { name = "Harbor", icon = "harbor" },
+      { name = "GitHub Actions", icon = "githubactions" },
+      { name = "Ansible", icon = "ansible" },
+    ]
   [[params.homeStack]]
     name = "Platform"
-    tools = "Kubernetes, Traefik"
+    tools = [
+      { name = "Kubernetes", icon = "kubernetes" },
+      { name = "Docker", icon = "docker" },
+      { name = "Traefik", icon = "traefikproxy" },
+      { name = "Kong", icon = "kong" },
+    ]
   [[params.homeStack]]
     name = "Infrastructure"
-    tools = "Linux, VMware, GCP"
+    tools = [
+      { name = "Linux", icon = "linux" },
+      { name = "Nutanix", icon = "nutanix" },
+      { name = "Proxmox", icon = "proxmox" },
+      { name = "Google Cloud", icon = "googlecloud" },
+    ]
 
   # Home page: selected work. Keep it in step with "Selected Project Experience" on the resume.
   [[params.homeWork]]
