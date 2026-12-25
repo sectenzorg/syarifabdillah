@@ -120,6 +120,35 @@
     });
   });
 
+  // Table of contents: mark the section being read.
+  var tocLinks = {};
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    tocLinks[decodeURIComponent(a.hash.slice(1))] = a;
+  });
+  var tocHeads = Array.prototype.filter.call(
+    document.querySelectorAll(".post-content h2[id], .post-content h3[id]"),
+    function (h) { return tocLinks[h.id]; }
+  );
+  if (tocHeads.length) {
+    var current = null;
+    var mark = function () {
+      var active = tocHeads[0];
+      tocHeads.forEach(function (h) { if (h.getBoundingClientRect().top < 140) active = h; });
+      var link = tocLinks[active.id];
+      if (link === current) return;
+      if (current) current.removeAttribute("aria-current");
+      link.setAttribute("aria-current", "true");
+      current = link;
+    };
+    var queued = false;
+    window.addEventListener("scroll", function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () { queued = false; mark(); });
+    }, { passive: true });
+    mark();
+  }
+
   // 5. Article search + topic filters (matches title, tags and summary).
   var input = document.getElementById("post-search-input");
   if (input) {
@@ -129,13 +158,19 @@
     var status = document.getElementById("post-search-status");
     var activeKeywords = [];
 
+    // Whole-word match (plural "s" allowed), so "slo" does not match "slow".
+    function hasWord(hay, k) {
+      var esc = k.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&");
+      return new RegExp("(^|[^a-z0-9])" + esc + "s?($|[^a-z0-9])").test(hay);
+    }
+
     function apply() {
       var terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       var shown = 0;
       items.forEach(function (item) {
         var hay = item.getAttribute("data-search") || "";
         var matchText = terms.every(function (t) { return hay.indexOf(t) !== -1; });
-        var matchTopic = !activeKeywords.length || activeKeywords.some(function (k) { return hay.indexOf(k) !== -1; });
+        var matchTopic = !activeKeywords.length || activeKeywords.some(function (k) { return hasWord(hay, k); });
         var visible = matchText && matchTopic;
         item.hidden = !visible;
         if (visible) shown++;

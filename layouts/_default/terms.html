@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $terms := .Data.Terms -}}
 {{- $articles := where .Site.RegularPages "Section" .Site.Params.contentTypeName -}}
-<main class="posts list-page terms-page">
+<main class="wrap list-page terms-page">
     <header class="list-head">
         <h1>{{ .Title }}</h1>
         <p class="list-lead">{{ len $terms }} tags across {{ len $articles }} articles. The most used ones are listed first.</p>

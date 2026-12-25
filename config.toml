@@ -20,7 +20,12 @@ disableAliases = true
   pagerSize = 100
 
 [markup]
+  [markup.highlight]
+    # Colors come from the .chroma rules in custom.css.
+    noClasses = false
   [markup.goldmark]
+    [markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
     [markup.goldmark.renderer]
       unsafe = true
   [markup.tableOfContents]
@@ -86,15 +91,16 @@ disableAliases = true
   dateformNum = "2006-01-02"
   dateformNumTime = "2006-01-02 15:04 -0700"
 
-  description = "Lead System Engineer specializing in Infrastructure & Platform Engineering, Kubernetes, DevOps / SRE, and DevSecOps."
+  description = "DevSecOps Engineer at Konekta. Secure CI/CD pipelines, Kubernetes platforms and observability for banking, payment and enterprise production."
   images = ["/og-image.png"]
 
   # <title> of the home page; keep it under ~60 characters so search results do not truncate it.
-  homeTitle = "Syarip Muhammad Abdillah | Lead System Engineer, DevOps & SRE"
-  homeKicker = "Lead System Engineer · DevOps / SRE"
-  homeSubtitle = "Infrastructure and platform engineering for banking, payment and enterprise production."
-  homeIntro = "I build and run Kubernetes platforms, observability stacks and CI/CD pipelines. The documentation section collects my notes on these topics."
+  homeTitle = "Syarip Muhammad Abdillah | DevSecOps Engineer"
+  homeKicker = "DevSecOps Engineer at Konekta"
+  homeSubtitle = "I build secure delivery pipelines and the Kubernetes platforms they ship to."
+  homeIntro = "For more than six years I have run production infrastructure for banking, payment and enterprise systems, from bare metal to cloud."
   homeRecentPosts = 5
+  homeCertifications = ["Google Cloud Cybersecurity Certificate", "Fortinet Certified Associate", "CyberArk Certified Trustee", "IBM QRadar SIEM Foundation", "CNSS Certified Network Security Specialist"]
 
   # Directory name of your blog content (default is `content/posts`)
   contentTypeName = "posts"
@@ -110,10 +116,10 @@ disableAliases = true
   # Used by JSON-LD structured data, meta author and Twitter cards.
   [params.author]
     name = "Syarip Muhammad Abdillah"
-    jobTitle = "Lead System Engineer"
-    worksFor = "PT Bringin Inti Teknologi (bitcorp.)"
+    jobTitle = "DevSecOps Engineer"
+    worksFor = "PT Indonesia Digital Koneksi (Konekta)"
     twitter = "@_syarifabdillah"
-    bio = "Lead System Engineer with 6+ years of experience running infrastructure and platforms for banking, payment and enterprise production environments: Kubernetes, observability, CI/CD and DevSecOps."
+    bio = "DevSecOps Engineer at Konekta with 6+ years of experience running infrastructure for banking, payment and enterprise production: secure CI/CD, Kubernetes and observability."
     profiles = [
       { name = "LinkedIn", url = "https://www.linkedin.com/in/syarifabdillah/" },
       { name = "GitHub", url = "https://github.com/sectenzorg" },
@@ -127,56 +133,79 @@ disableAliases = true
       "https://x.com/_syarifabdillah",
     ]
     knowsAbout = [
-      "Kubernetes", "Docker", "DevOps", "SRE", "DevSecOps",
+      "DevSecOps", "Kubernetes", "Docker", "DevOps", "SRE", "Application Security",
       "Infrastructure Engineering", "Platform Engineering", "Observability",
       "Prometheus", "Grafana", "Grafana Alloy", "Loki", "Linux", "GCP", "AWS",
     ]
 
-  # Home page: facts under the hero (value "articles" is replaced by the article count) and topic cards.
+  # Home page: facts under the hero.
   [[params.homeStats]]
-    label = "Experience"
+    value = "1,000,000"
+    label = "users in the scale test of a national platform I helped take to production"
+  [[params.homeStats]]
     value = "6+ years"
+    label = "running infrastructure for banking, payment and enterprise systems"
   [[params.homeStats]]
-    label = "Industries"
-    value = "Banking, payment, enterprise"
-  [[params.homeStats]]
-    label = "Articles"
-    value = "articles"
+    value = "ISO 27001"
+    label = "aligned security practices, hardening and threat monitoring"
 
-  [[params.homeFocus]]
-    name = "Kubernetes"
-    topic = "Kubernetes"
-    desc = "Bare-metal clusters, OpenShift and developer tooling."
-  [[params.homeFocus]]
-    name = "Observability"
-    topic = "Observability"
-    desc = "Prometheus, Grafana, logging and service levels."
-  [[params.homeFocus]]
-    name = "CI/CD"
-    topic = "CI/CD"
-    desc = "GitLab CI pipelines, runners and build speed."
-  [[params.homeFocus]]
-    name = "Containers"
-    topic = "Containers"
-    desc = "Docker, Podman, LXC and Dockerfile practice."
-  [[params.homeFocus]]
-    name = "Architecture"
-    topic = "Architecture"
-    desc = "Microservices, APIs, messaging and stream processing."
-  [[params.homeFocus]]
-    name = "Infrastructure"
-    topic = "Infrastructure"
-    desc = "Virtualization, storage, high availability and DR."
+  # Home page: the pipeline in the hero. `gate = true` marks a security check.
+  [[params.homePipeline]]
+    name = "Commit"
+    tools = "GitLab CI/CD"
+  [[params.homePipeline]]
+    name = "Static analysis"
+    tools = "SonarQube, Semgrep"
+    gate = true
+  [[params.homePipeline]]
+    name = "Image scan"
+    tools = "Trivy, Aqua Security"
+    gate = true
+  [[params.homePipeline]]
+    name = "Registry"
+    tools = "Harbor"
+  [[params.homePipeline]]
+    name = "Deploy"
+    tools = "Kubernetes"
+  [[params.homePipeline]]
+    name = "Dynamic test"
+    tools = "OWASP ZAP"
+    gate = true
+  [[params.homePipeline]]
+    name = "Observe"
+    tools = "Prometheus, Grafana, Loki"
 
-  # Topic filter buttons on /posts/. Each matches any keyword in an article's title, tags or summary.
+  # Home page: selected work. Keep it in step with "Selected Project Experience" on the resume.
+  [[params.homeWork]]
+    name = "National-scale platform"
+    desc = "Took the infrastructure from initial setup to production and supported its successful scale test for 1,000,000 users."
+    tools = "Kubernetes, GitLab CI/CD, Harbor, Grafana Alloy, Trivy"
+  [[params.homeWork]]
+    name = "Payment and EDC infrastructure"
+    desc = "Reverse proxy, load balancing, WAF, monitoring and hardening for payment and card-terminal systems."
+    tools = "HAProxy, NGINX, Traefik, ModSecurity"
+  [[params.homeWork]]
+    name = "SOC and threat monitoring"
+    desc = "Deployed and supported the detection, centralized logging and alerting stack behind security operations."
+    tools = "Wazuh, IDS/IPS, Kafka, ELK Stack"
+  [[params.homeWork]]
+    name = "Anti-money-laundering graph platform"
+    desc = "Deployment and operations of a graph database for AML workloads on virtual machines and bare metal."
+    tools = "TigerGraph, Linux"
+
+  # Topic filter buttons on /posts/. A keyword matches whole words (plural "s" allowed)
+  # in an article's title, tags or summary.
   [[params.docFilters]]
     name = "All"
+  [[params.docFilters]]
+    name = "Security"
+    keywords = ["security", "devsecops", "dast", "sast", "owasp"]
   [[params.docFilters]]
     name = "Kubernetes"
     keywords = ["kubernetes", "openshift", "k8s"]
   [[params.docFilters]]
     name = "Containers"
-    keywords = ["docker", "podman", "lxc", "container"]
+    keywords = ["docker", "dockerfile", "podman", "lxc", "container", "containerization"]
   [[params.docFilters]]
     name = "CI/CD"
     keywords = ["gitlab", "ci/cd", "pipeline", "devops"]
@@ -185,17 +214,16 @@ disableAliases = true
     keywords = ["observability", "prometheus", "grafana", "monitoring", "logging", "time-series"]
   [[params.docFilters]]
     name = "Architecture"
-    keywords = ["microservice", "monolith", "api", "architecture", "load balancer", "messaging", "stream processing"]
+    keywords = ["microservice", "monolith", "monolithic", "api", "architecture", "load balancer", "messaging", "stream processing"]
   [[params.docFilters]]
     name = "Infrastructure"
-    keywords = ["virtualization", "proxmox", "bare metal", "storage", "high-availability", "high availability", "disaster recovery", "hosting", "cloud"]
+    keywords = ["virtualization", "proxmox", "bare metal", "storage", "hosting", "cloud"]
   [[params.docFilters]]
-    name = "Security & Reliability"
-    keywords = ["security", "dast", "sla", "slo", "load testing", "reliability"]
-
-  [params.logo]
-    logoText = "> $ cd ~"
-    logoHomeLink = "/"
+    name = "Reliability"
+    keywords = ["sla", "slo", "sli", "reliability", "load testing", "high-availability", "high availability", "disaster recovery"]
+  [[params.docFilters]]
+    name = "Teams"
+    keywords = ["teams", "leaders", "collaboration"]
 
   # Social icons
   [[params.social]]

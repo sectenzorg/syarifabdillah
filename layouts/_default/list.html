@@ -1,20 +1,20 @@
 {{ define "main" }}
     {{- $pages := .RegularPagesRecursive -}}
-    <main class="posts list-page">
+    <main class="wrap list-page">
         <header class="list-head">
             {{- if eq .Kind "term" }}
             <p class="list-kicker"><a href="{{ "tags/" | relURL }}">Tags</a></p>
             {{- end }}
             <h1>{{ .Title }}</h1>
             {{- if eq .Section .Site.Params.contentTypeName }}
-            <p class="list-lead">{{ len $pages }} articles on Kubernetes, containers, CI/CD, observability, architecture and infrastructure.</p>
+            <p class="list-lead">{{ len $pages }} articles on security, Kubernetes, CI/CD, observability and infrastructure.</p>
             {{- else if eq .Kind "term" }}
             <p class="list-lead">{{ len $pages }} article{{ if ne (len $pages) 1 }}s{{ end }} tagged “{{ .Title }}”.</p>
             {{- end }}
         </header>
 
         {{ if .Content }}
-            <div class="content">{{ .Content }}</div>
+            <div class="post-content">{{ .Content }}</div>
         {{ end }}
 
         {{- if eq .Section .Site.Params.contentTypeName }}

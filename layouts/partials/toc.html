@@ -1,9 +1,10 @@
 {{- if and (ne .Params.toc false) (gt (len .Fragments.Headings) 0) (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
-{{- $n := strings.Count "<li>" (string .TableOfContents) }}
-<details class="toc-container"{{ if le $n 10 }} open{{ end }}>
-    <summary class="toc-title">Contents <span class="toc-count">{{ $n }} sections</span></summary>
-    <div class="toc-content">
-        {{ .TableOfContents }}
-    </div>
+<details class="toc" open>
+    <summary>On this page</summary>
+    {{ .TableOfContents }}
 </details>
+<script>
+/* Sidebar on wide screens, collapsed above the article on small ones. */
+if (window.matchMedia("(max-width: 1023px)").matches) { document.querySelector(".toc").open = false; }
+</script>
 {{- end }}

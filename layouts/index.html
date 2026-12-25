@@ -1,72 +1,104 @@
 {{ define "main" }}
-{{- $posts := where .Site.RegularPages "Section" .Site.Params.contentTypeName }}
-<main role="main" class="posts home">
+{{- $p := .Site.Params }}
+{{- $posts := where .Site.RegularPages "Section" $p.contentTypeName }}
+<main class="home">
     <section class="hero" aria-labelledby="hero-title">
-        {{- with .Site.Params.homeKicker }}
-        <p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span>{{ . }}</p>
-        {{- end }}
-
-        <h1 id="hero-title" class="index-title">{{ .Site.Title }}</h1>
-        {{- with .Site.Params.homeSubtitle }}
-        <p class="index-subtitle">{{ . }}</p>
-        {{- end }}
-
-        {{- with .Site.Params.homeIntro }}
-        <p class="index-intro">{{ . | markdownify }}</p>
-        {{- end }}
-
-        <div class="index-cta">
-            <a class="cta-btn cta-primary" href="{{ "resume/" | relURL }}">View Resume</a>
-            <a class="cta-btn" href="{{ "posts/" | relURL }}">Read Documentation</a>
-        </div>
-
-        {{- with .Site.Params.social }}
-        <div class="index-social">
-            {{ partial "social-icons.html" . }}
-        </div>
-        {{- end }}
-
-        {{- with .Site.Params.homeStats }}
-        <dl class="hero-stats">
-            {{- range . }}
-            <div class="hero-stat">
-                <dt>{{ .label }}</dt>
-                <dd>{{ if eq .value "articles" }}{{ len $posts }}{{ else }}{{ .value }}{{ end }}</dd>
+        <div class="wrap hero__grid">
+            <div class="hero__text">
+                <p class="hero__role">{{ $p.homeKicker }}</p>
+                <h1 id="hero-title">{{ .Site.Title }}</h1>
+                <p class="hero__lead">{{ $p.homeSubtitle }}</p>
+                <p class="hero__intro">{{ $p.homeIntro }}</p>
+                <div class="actions">
+                    <a class="btn btn--primary" href="{{ "resume/" | relURL }}">View resume</a>
+                    <a class="btn" href="{{ "posts/" | relURL }}">Read documentation</a>
+                </div>
+                <div class="social">{{ partial "social-icons.html" $p.social }}</div>
             </div>
-            {{- end }}
-        </dl>
-        {{- end }}
+
+            <figure class="pipeline">
+                <figcaption>
+                    <span class="pipeline__title">From commit to production</span>
+                    <span class="pipeline__key"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg> Security gate</span>
+                </figcaption>
+                <svg width="0" height="0" class="visually-hidden" aria-hidden="true"><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="currentColor"/><path d="M8.4 12l2.6 2.6 4.8-5" fill="none" stroke="#0a1733" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+                <ol>
+                    {{- range $p.homePipeline }}
+                    <li{{ if .gate }} class="is-gate"{{ end }}>
+                        <span class="pipeline__node" aria-hidden="true">{{ if .gate }}<svg viewBox="0 0 24 24"><use href="#shield"/></svg>{{ end }}</span>
+                        <span class="pipeline__name">{{ .name }}{{ if .gate }}<span class="visually-hidden"> (security gate)</span>{{ end }}</span>
+                        <span class="pipeline__tools">{{ .tools }}</span>
+                    </li>
+                    {{- end }}
+                </ol>
+            </figure>
+        </div>
     </section>
 
-    {{- with .Site.Params.homeFocus }}
-    <section class="home-block" aria-labelledby="focus-title">
-        <h2 id="focus-title" class="section-title">What I work on</h2>
-        <ul class="focus-grid">
-            {{- range . }}
+    <section class="wrap facts" aria-label="Key facts">
+        <ul>
+            {{- range $p.homeStats }}
+            <li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>
+            {{- end }}
+        </ul>
+    </section>
+
+    <section class="wrap block" aria-labelledby="work-title">
+        <div class="block__head">
+            <h2 id="work-title">Selected work</h2>
+            <a class="more" href="{{ "resume/" | relURL }}#selected-project-experience">All projects <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="work">
+            {{- range $p.homeWork }}
             <li>
-                <a class="focus-card" href="{{ "posts/" | relURL }}?topic={{ .topic | urlquery }}">
-                    <span class="focus-name">{{ .name }}</span>
-                    <span class="focus-desc">{{ .desc }}</span>
-                </a>
+                <h3>{{ .name }}</h3>
+                <p>{{ .desc }}</p>
+                <p class="work__tools">{{ .tools }}</p>
             </li>
             {{- end }}
         </ul>
     </section>
-    {{- end }}
 
-    {{- with first (.Site.Params.homeRecentPosts | default 5) $posts.ByDate.Reverse }}
-    <section class="home-block split" aria-labelledby="recent-title">
-        <div class="split__head">
-            <h2 id="recent-title" class="section-title">Recent writing</h2>
-            <p class="section-note">Notes from running infrastructure in production.</p>
-            <a class="section-more" href="{{ "posts/" | relURL }}">All {{ len $posts }} articles <span aria-hidden="true">→</span></a>
+    <section class="wrap block writing" aria-labelledby="recent-title">
+        <div class="writing__side">
+            <h2 id="recent-title">Writing</h2>
+            <p>{{ len $posts }} articles, by topic:</p>
+            <ul class="pills">
+                {{- range $p.docFilters }}{{ if .keywords }}
+                <li><a href="{{ "posts/" | relURL }}?topic={{ .name | urlquery }}">{{ .name }}</a></li>
+                {{- end }}{{ end }}
+            </ul>
+            <a class="more" href="{{ "posts/" | relURL }}">All articles <span aria-hidden="true">→</span></a>
         </div>
-        <ul class="rows">
-            {{- range . }}
+        <ul class="rows rows--compact">
+            {{- range first ($p.homeRecentPosts | default 5) $posts.ByDate.Reverse }}
             {{ partial "article-row.html" . }}
             {{- end }}
         </ul>
     </section>
-    {{- end }}
+
+    <section class="wrap block" aria-labelledby="contact-title">
+        <div class="contact">
+            <div>
+                <h2 id="contact-title">Get in touch</h2>
+                <p>Email is the fastest way to reach me. I am based in Jakarta, Indonesia.</p>
+                <div class="actions">
+                    {{- range first 1 $p.social }}
+                    <a class="btn btn--light" href="{{ .url }}">Send an email</a>
+                    {{- end }}
+                    <a class="btn btn--ghost" href="{{ (index $p.author.profiles 0).url }}" target="_blank" rel="noopener me">LinkedIn</a>
+                </div>
+            </div>
+            <div>
+                <h3>Certifications</h3>
+                <ul>
+                    {{- range $p.homeCertifications }}
+                    <li>{{ . }}</li>
+                    {{- end }}
+                </ul>
+                <a class="contact__link" href="{{ (index $p.author.profiles 2).url }}" target="_blank" rel="noopener me">Verify on Credly <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </section>
 </main>
 {{ end }}

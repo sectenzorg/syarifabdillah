@@ -6,6 +6,10 @@
 {{- if or (not $alt) (not (strings.Contains $alt " ")) }}{{ $alt = .Page.Title }}{{ end -}}
 {{- $res := .Page.Resources.Get (strings.TrimPrefix "./" .Destination) -}}
 {{- $first := eq .Ordinal 0 -}}
+{{- /* Article lead images are share cards that repeat the title: they feed og:image (partials/og-image.html)
+     and are not shown in the page, unless the article sets `leadImage: true`. */ -}}
+{{- $hide := and $first (eq .Page.Section "posts") (not .Page.Params.leadImage) -}}
+{{- if not $hide -}}
 {{- if and $res (in (slice "image/png" "image/jpeg" "image/webp") $res.MediaType.Type) -}}
   {{- $widths := slice 480 800 1200 1600 -}}
   {{- $srcset := slice -}}
@@ -27,4 +31,5 @@
        {{ if $first }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
 {{- else -}}
   <img src="{{ $src }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}
 {{- end -}}

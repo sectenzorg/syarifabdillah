@@ -3,6 +3,7 @@ title: 'Understanding High-Availability Configurations: Active-Active vs. Active
 description: "Active-active and active-passive high availability compared: how failover works, fault tolerance, cost, complexity and common use cases."
 date: 2024-10-01
 lastmod: 2026-12-22
+leadImage: true
 slug: understanding-high-availability-configurations-active-active-vs-active-passive
 aliases:
     - /posts/understanding-high-availability-configurations---active-active-vs.-active-passive/

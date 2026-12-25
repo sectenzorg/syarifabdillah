@@ -22,7 +22,7 @@ Docker lets developers package applications and their dependencies into lightwei
 ### 1. Start with a small base image
 Use Alpine Linux or other minimal base images to reduce the size of your Docker image and include only the necessary binaries and libraries.
 #### Example
-```
+```text
 FROM node:16.20.0 image size ~ 332.68 MB
 FROM node:16.20.0-alpine image size ~ 40.4MB
 ```
@@ -30,7 +30,7 @@ FROM node:16.20.0-alpine image size ~ 40.4MB
 ### 2. Create multi-line arguments
 Combine multiple RUN commands into a single command using the backslash character to minimize the number of intermediate image layers.
 #### Example
-```
+```dockerfile
 RUN apt-get update
 RUN apt-get -y install nginx
 RUN apt-get -y install wget
@@ -38,7 +38,7 @@ RUN apt-get -y install nano
 ```
 The commands above can be combined into one to reduce the number of layers.
 
-```
+```dockerfile
 RUN apt-get update \
     && apt-get -y install nginx \
     && apt-get -y install wget \
@@ -54,7 +54,7 @@ Docker caches intermediate layers, so order your instructions from least to most
 ### 5. Order steps by changing content frequency
 Put the most frequently changing steps at the end of your Dockerfile, so unchanged layers come from the build cache and rebuilds during development are faster.
 #### Example
-```
+```dockerfile
 FROM debian
 COPY . /app
 RUN apt-get update\
@@ -63,7 +63,7 @@ CMD [“java”, “-jar”, “/app/app.jar”]
 ```
 You can write the Dockerfile above as
 
-```
+```dockerfile
 FROM debian
 RUN apt-get update\
     && apt-get -y install openjdk-8
@@ -74,7 +74,7 @@ CMD [“java”, “-jar”, “/app/app.jar”]
 ### 6. Prefer COPY over ADD
 Use the COPY instruction instead of ADD when copying files into your container to avoid unnecessary unpacking and potential security risks.
 #### Example
-```
+```dockerfile
 ADD /foo.tar.gz /tmp/
 ```
 
@@ -84,7 +84,7 @@ Skip extra packages. Each one adds dependencies, image size, and build time. Use
 ### 8. Use specific tags for official images
 Instead of relying on the "latest" tag, use specific tags for official images so your builds stay consistent and the base image does not change under you.
 #### Example
-```
+```dockerfile
 FROM ubuntu
 COPY . /app
 RUN apt-get update\
@@ -93,7 +93,7 @@ CMD [“java”, “-jar”, “/app/app.jar”]
 ```
 Instead use this image
 
-```
+```dockerfile
 FROM ubuntu
 RUN apt-get update\
     && apt-get -y install openjdk-8
@@ -113,7 +113,7 @@ Create a .dockerignore file to exclude files and directories the build does not 
 ### 12. Utilize multi-stage builds
 Use multi-stage builds to separate build dependencies from the runtime environment. The final image only contains what the application needs to run, without build artifacts and libraries.
 #### Example
-```
+```dockerfile
 # Stage 1: Build the application
 FROM maven:3.8.4-openjdk-11 AS builder
 WORKDIR /app
@@ -131,7 +131,7 @@ CMD ["java", "-jar", "app.jar"]
 ### 13. Run containers as non-root user
 Run your application as a non-root user: create a dedicated user inside the container and set the file system permissions it needs.
 #### Example
-```
+```dockerfile
 FROM alpine:3.12 as builder
 WORKDIR /build
 COPY . .

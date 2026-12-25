@@ -1,41 +1,45 @@
-    {{- $isPost := eq .Section .Site.Params.contentTypeName -}}
-    <main class="post{{ with .Params.pageClass }} page-{{ . }}{{ end }}">
-        <article>
+{{- $isPost := eq .Section .Site.Params.contentTypeName -}}
+{{- $hasToc := or $isPost .Params.sidebar -}}
+<main class="wrap post{{ if $isPost }} post--article{{ end }}{{ with .Params.pageClass }} page-{{ . }}{{ end }}">
+    <article>
+        <header class="post-head">
             {{- if $isPost }}
-                {{ partial "breadcrumbs.html" . }}
+            {{ partial "breadcrumbs.html" . }}
             {{- end }}
             <h1 class="post-title">{{ .Title | markdownify }}</h1>
-
             {{- if and $isPost (not .Params.hideMeta) }}
-                {{ partial "post-meta.html" . }}
+            {{ partial "post-meta.html" . }}
+            {{- end }}
+        </header>
+
+        <div class="post-layout{{ if $hasToc }} post-layout--toc{{ end }}">
+            {{- if $hasToc }}
+            <div class="post-side">{{ partial "toc.html" . }}</div>
             {{- end }}
 
-            {{- with .Params.cover }}
-                {{- with $.Resources.GetMatch . }}
-                    {{- $c := .Resize "1200x webp q78" }}
-                    <img src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" class="post-cover" alt="{{ $.Title }}" fetchpriority="high">
-                {{- else }}
-                    <img src="{{ . | absURL }}" class="post-cover" alt="{{ $.Title }}">
+            <div class="post-main">
+                {{- with .Params.cover }}
+                    {{- with $.Resources.GetMatch . }}
+                        {{- $c := .Resize "1200x webp q78" }}
+                <img src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" class="post-cover" alt="{{ $.Title }}" fetchpriority="high">
+                    {{- else }}
+                <img src="{{ . | absURL }}" class="post-cover" alt="{{ $.Title }}">
+                    {{- end }}
                 {{- end }}
-            {{- end }}
-
-            {{- if $isPost }}
-                {{ partial "toc.html" . }}
-            {{- end }}
-
-            <div class="post-content">
-                {{ .Content }}
-
+                <div class="post-content">
+                    {{ .Content }}
+                </div>
                 {{- if $isPost }}
-                    {{ partial "share-bar.html" . }}
-                    {{ partial "author-box.html" . }}
+                {{ partial "post-tags.html" . }}
+                {{ partial "share-bar.html" . }}
+                {{ partial "author-box.html" . }}
                 {{- end }}
             </div>
-        </article>
+        </div>
+    </article>
 
-        {{- if $isPost }}
-            {{ partial "post-tags.html" . }}
-            {{ partial "related-posts.html" . }}
-            {{ partial "post-nav.html" . }}
-        {{- end }}
-    </main>
+    {{- if $isPost }}
+    {{ partial "related-posts.html" . }}
+    {{ partial "post-nav.html" . }}
+    {{- end }}
+</main>

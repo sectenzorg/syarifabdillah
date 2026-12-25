@@ -1,9 +1,12 @@
 <footer class="footer">
-    <div class="footer__inner">
-        <div class="footer__content">
-            <span>&copy; {{ now.Format "2006" }} <a href="{{ "" | relURL }}">{{ .Site.Title }}</a></span>
-            <span><a href="{{ "tags/" | relURL }}">Tags</a> · <a href="{{ "index.xml" | relURL }}">RSS</a></span>
-            <span>Made with <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></span>
-        </div>
+    <div class="wrap footer__inner">
+        <p>&copy; {{ now.Format "2006" }} {{ .Site.Title }}</p>
+        <ul>
+            {{- range .Site.Menus.main }}
+            <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+            {{- end }}
+            <li><a href="{{ "tags/" | relURL }}">Tags</a></li>
+            <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+        </ul>
     </div>
 </footer>

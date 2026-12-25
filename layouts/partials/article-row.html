@@ -8,7 +8,7 @@
             {{- with .Description }}
             <span class="row__desc">{{ . }}</span>
             {{- end }}
-            <span class="row__meta">{{ .ReadingTime }} min read{{ with first 3 $shown }} · {{ delimit . ", " }}{{ end }}</span>
         </span>
+        <span class="row__meta"><span>{{ .ReadingTime }} min read</span>{{ with first 2 $shown }}<span>{{ delimit . ", " }}</span>{{ end }}</span>
     </a>
 </li>

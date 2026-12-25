@@ -4,11 +4,12 @@ date: 2026-08-12T00:00:00+07:00
 draft: false
 pageClass: resume
 author: Syarip Muhammad Abdillah
-description: "Resume of Syarip Muhammad Abdillah - Lead System Engineer specializing in Infrastructure, Platform Engineering, DevOps / SRE, Kubernetes, and DevSecOps."
+description: "Resume of Syarip Muhammad Abdillah - DevSecOps Engineer with 6+ years in secure CI/CD, Kubernetes, platform engineering and observability."
+sidebar: true
 ---
 <div class="resume-head">
   <p class="resume-name">Syarip Muhammad Abdillah</p>
-  <p class="resume-role">Lead System Engineer · Infrastructure &amp; Platform Engineering · DevOps / SRE · Kubernetes · DevSecOps</p>
+  <p class="resume-role">DevSecOps Engineer · Kubernetes · Infrastructure &amp; Platform Engineering · DevOps&nbsp;/&nbsp;SRE</p>
   <ul class="resume-contact">
     <li><span>Location</span>Jakarta, Indonesia</li>
     <li><span>Email</span><a href="mailto:abdillahsyarip@gmail.com">abdillahsyarip@gmail.com</a></li>
@@ -24,7 +25,7 @@ description: "Resume of Syarip Muhammad Abdillah - Lead System Engineer speciali
 
 ## Professional Profile
 
-Lead System Engineer specializing in infrastructure and platform engineering, with 6+ years of experience supporting mission-critical banking, payment, and enterprise production environments. Strong background in Kubernetes, Linux, CI/CD, Harbor, observability, DevSecOps, hybrid cloud, high availability, incident response, and infrastructure automation. Experienced in improving infrastructure reliability, operating cloud-native platforms, strengthening secure operations, and driving continuous improvement across production services. Took a national-scale platform from initial setup to production-ready operations and supported its successful scale test for 1,000,000 users, delivering Kubernetes, GitLab CI/CD, Harbor, monitoring, log management, and DevSecOps controls.
+DevSecOps Engineer with 6+ years of experience supporting mission-critical banking, payment, and enterprise production environments, previously as Lead System Engineer. Strong background in DevSecOps, Kubernetes, Linux, CI/CD, Harbor, observability, hybrid cloud, high availability, incident response, and infrastructure automation. Experienced in improving infrastructure reliability, operating cloud-native platforms, strengthening secure operations, and driving continuous improvement across production services. Took a national-scale platform from initial setup to production-ready operations and supported its successful scale test for 1,000,000 users, delivering Kubernetes, GitLab CI/CD, Harbor, monitoring, log management, and DevSecOps controls.
 
 ## Key Achievements
 
@@ -46,12 +47,19 @@ Lead System Engineer specializing in infrastructure and platform engineering, wi
 
 ## Professional Experience
 
+### PT Indonesia Digital Koneksi (Konekta)
+
+<p class="job-place">Jakarta, Indonesia</p>
+<p class="job-role"><strong>DevSecOps Engineer</strong><span>November 2026 – Present</span></p>
+
+- Joined through the merger of PT Bringin Inti Teknologi (bitcorp.) into Konekta, continuing from the Lead System Engineer role.
+
 ### PT Bringin Inti Teknologi (bitcorp.)
 
 <p class="job-place">Jakarta, Indonesia</p>
-<p class="job-role"><strong>Lead System Engineer</strong><span>January 2025 – Present</span></p>
+<p class="job-role"><strong>Lead System Engineer</strong><span>January 2025 – November 2026</span></p>
 
-- Lead infrastructure and platform engineering support for banking, payment, and enterprise-grade production environments, focusing on reliability, security, operational readiness, and continuous improvement.
+- Led infrastructure and platform engineering support for banking, payment, and enterprise-grade production environments, focusing on reliability, security, operational readiness, and continuous improvement.
 - Built and operationalized the infrastructure of a national-scale platform using Kubernetes, GitLab CI/CD, Harbor registry, Uptime Kuma, Grafana, Loki, Grafana Alloy, Prometheus, Node Exporter, SonarQube, OWASP ZAP, Semgrep, Aqua Security, and Trivy.
 - Supported a successful large-scale test for 1,000,000 users by strengthening deployment readiness, observability, platform health checks, and cross-team operational coordination.
 - Managed and supported TigerGraph platform deployment for Anti-Money Laundering (AML) workloads across VM and bare-metal environments.
@@ -121,12 +129,12 @@ Verified digital badges: [credly.com/users/syarifabdillah](https://credly.com/us
 
 ## Education
 
-- **Universitas Budi Luhur** — *Master of Computer Science* (2025 – 2027)
-- **Universitas Terbuka** — *Bachelor of Information System*, GPA 3.55 (2021 – 2025)
-- **SMK Wikrama Bogor** — *Computer and Network Engineering* (2017 – 2020)
+- **Universitas Budi Luhur** Master of Computer Science, 2025 – 2027 (in progress)
+- **Universitas Terbuka** Bachelor of Information System, GPA 3.55, 2021 – 2025
+- **SMK Wikrama Bogor** Computer and Network Engineering, 2017 – 2020
 
 ## Honors & Languages
 
-- **Best Graduate** — Computer and Network Engineering, SMK Wikrama Bogor, 2020
-- **2nd Place** — LKS IT Network System Administration, Bogor City, 2019
-- **Languages:** Indonesian (Native / Full Professional), English (Limited Working, used for professional communication)
+- **Best Graduate** Computer and Network Engineering, SMK Wikrama Bogor, 2020
+- **2nd Place** LKS IT Network System Administration, Bogor City, 2019
+- **Languages** Indonesian (Native / Full Professional), English (Limited Working, used for professional communication)

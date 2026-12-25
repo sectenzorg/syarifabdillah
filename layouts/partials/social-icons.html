@@ -1,3 +1,3 @@
 {{ range . -}}
-    &nbsp; <a href="{{ .url }}" target="_blank" rel="noopener me" aria-label="{{ .title | default (.name | humanize) }}" title="{{ .title | default (.name | humanize) }}">{{ if .svg }}{{ .svg | safeHTML }}{{ else }}{{ partial "svg.html" . }}{{ end }}</a> &nbsp;
-{{- end -}}
+<a href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} target="_blank"{{ end }} rel="noopener me" aria-label="{{ .title | default (.name | humanize) }}" title="{{ .title | default (.name | humanize) }}">{{ if .svg }}{{ .svg | safeHTML }}{{ else }}{{ partial "svg.html" . }}{{ end }}</a>
+{{ end -}}

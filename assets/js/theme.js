@@ -6,7 +6,7 @@
 
   function sync() {
     var dark = document.body.classList.contains("dark-theme");
-    if (meta) meta.setAttribute("content", dark ? "#0d1117" : "#ffffff");
+    if (meta) meta.setAttribute("content", dark ? "#0a101d" : "#ffffff");
     if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
   }
 

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Source of static/og-image.png (1200x630). Rebuild with: python tools/og/build.py -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400 800; src: url("../../static/fonts/inter-latin-var.woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 500 700; src: url("../../static/fonts/space-grotesk-latin-var.woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; padding: 76px 80px; background: #0a1733; color: #a9b9d9; font: 500 28px/1.4 "Inter"; display: flex; flex-direction: column; }
+  .site { display: flex; align-items: center; gap: 16px; color: #f2f6ff; font-size: 26px; }
+  h1 { margin-top: 62px; color: #fff; font: 600 88px/1.02 "Space Grotesk"; letter-spacing: -0.035em; }
+  .role { margin-top: 24px; font-size: 34px; color: #a9c8ff; }
+  ol { display: flex; justify-content: space-between; margin-top: auto; padding: 0; list-style: none; position: relative; font-size: 23px; }
+  ol::before { content: ""; position: absolute; top: 18px; left: 10px; right: 60px; height: 3px; background: #24365e; }
+  li { position: relative; }
+  li svg { display: block; width: 38px; height: 38px; margin-bottom: 12px; background: #0a1733; }
+  .gate { color: #62e0ad; }
+</style>
+<div class="site"><svg viewBox="0 0 64 64" width="48" height="48"><rect width="64" height="64" rx="15" fill="#1d4ed8"/><path d="M17 21l13 11-13 11M34 43h14" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>syarifabdillah.my.id</div>
+<h1>Syarip Muhammad<br>Abdillah</h1>
+<p class="role">DevSecOps Engineer at Konekta</p>
+<ol id="p"></ol>
+<script>
+  const dot = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#0a1733" stroke="#7fa9ff" stroke-width="2.4"/></svg>';
+  const shield = '<svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="#62e0ad"/><path d="M8.4 12l2.6 2.6 4.8-5" fill="none" stroke="#0a1733" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.getElementById("p").innerHTML = [["Commit"], ["Static analysis", 1], ["Image scan", 1], ["Registry"], ["Deploy"], ["Dynamic test", 1], ["Observe"]]
+    .map(([n, g]) => `<li class="${g ? "gate" : ""}">${g ? shield : dot}${n}</li>`).join("");
+</script>
+</html>

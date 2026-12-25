@@ -1,27 +1,19 @@
-// Mobile menu
+// Mobile menu. CSS hides it on small screens unless it has the "open" class.
 (function () {
   var trigger = document.querySelector(".menu-trigger");
   var menu = document.querySelector(".menu");
-  var query = getComputedStyle(document.body).getPropertyValue("--phoneWidth").trim() || "(max-width: 684px)";
-  var mq = window.matchMedia(query);
+  if (!trigger || !menu) return;
 
-  function update() {
-    var mobile = mq.matches;
-    if (trigger) {
-      trigger.classList.toggle("hidden", !mobile);
-      trigger.setAttribute("aria-expanded", "false");
-    }
-    if (menu) menu.classList.toggle("hidden", mobile);
+  function set(open) {
+    menu.classList.toggle("open", open);
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  update();
-  if (mq.addEventListener) mq.addEventListener("change", update);
-  else window.addEventListener("resize", update);
-
-  if (trigger && menu) {
-    trigger.addEventListener("click", function () {
-      var hidden = menu.classList.toggle("hidden");
-      trigger.setAttribute("aria-expanded", hidden ? "false" : "true");
-    });
-  }
+  trigger.addEventListener("click", function () { set(!menu.classList.contains("open")); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.classList.contains("open")) { set(false); trigger.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (!menu.contains(e.target) && !trigger.contains(e.target)) set(false);
+  });
 })();
