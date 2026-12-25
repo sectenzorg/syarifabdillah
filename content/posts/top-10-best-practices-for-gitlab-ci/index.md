@@ -79,7 +79,7 @@ Child pipelines run independently from the main pipeline, which makes them harde
 Multi-project pipelines trigger workflows in other projects, but give you limited control and limited access to artifacts. A mono-repo usually removes the need for them.
 
 ## Conclusion
-In short: use versioned public images, prefer a mono-repo, keep CI YAML local and commands visible, control triggers with `rules`, reuse code with `extends` instead of anchors, use artifacts and cache for what each is meant for, split jobs sensibly, keep `needs` chains simple, and avoid downstream pipelines. If you have other tips, share them in the comments.
+In short: use versioned public images, prefer a mono-repo, keep CI YAML local and commands visible, control triggers with `rules`, reuse code with `extends` instead of anchors, use artifacts and cache for what each is meant for, split jobs sensibly, keep `needs` chains simple, and avoid downstream pipelines. If you have other tips, send me an [email](mailto:abdillahsyarip@gmail.com) or a message on [LinkedIn](https://www.linkedin.com/in/syarifabdillah/).
 
 ### References
 - GitLab CI/CD Documentation: [GitLab CI/CD](https://docs.gitlab.com/ee/ci/)
