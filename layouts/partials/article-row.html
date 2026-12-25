@@ -1,14 +1,12 @@
-{{- $tags := slice }}{{ range .Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end -}}
-{{- $shown := slice }}{{ range .Params.tags }}{{ if ne (lower .) "theory" }}{{ $shown = $shown | append . }}{{ end }}{{ end -}}
-<li class="post-item row" data-search="{{ lower .Title }} {{ delimit $tags " " }} {{ .Summary | plainify | lower | truncate 300 "" }}">
+{{- $tags := .Params.tags | default slice -}}
+{{- $specific := complement .Site.Params.topics $tags -}}
+<li class="post-item row" data-topics="{{ lower (delimit $tags "|") }}" data-search="{{ lower .Title }} {{ lower (delimit $tags " ") }} {{ lower .Description }}">
     <a href="{{ .RelPermalink }}">
-        <time class="row__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        <time class="row__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format .Site.Params.dateform }}</time>
         <span class="row__main">
             <span class="row__title">{{ .Title }}</span>
-            {{- with .Description }}
-            <span class="row__desc">{{ . }}</span>
-            {{- end }}
+            <span class="row__desc">{{ .Description }}</span>
         </span>
-        <span class="row__meta"><span>{{ .ReadingTime }} min read</span>{{ with first 2 $shown }}<span>{{ delimit . ", " }}</span>{{ end }}</span>
+        <span class="row__meta"><span>{{ .ReadingTime }} min read</span><span>{{ delimit (first 2 ($specific | default $tags)) ", " }}</span></span>
     </a>
 </li>

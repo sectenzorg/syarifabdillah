@@ -149,20 +149,14 @@
     mark();
   }
 
-  // 5. Article search + topic filters (matches title, tags and summary).
+  // 5. Article search + topic filters (matches title, tags and description).
   var input = document.getElementById("post-search-input");
   if (input) {
     var items = Array.prototype.slice.call(document.querySelectorAll(".post-item"));
     var groups = Array.prototype.slice.call(document.querySelectorAll(".posts-group"));
     var buttons = Array.prototype.slice.call(document.querySelectorAll(".doc-tag-btn"));
     var status = document.getElementById("post-search-status");
-    var activeKeywords = [];
-
-    // Whole-word match (plural "s" allowed), so "slo" does not match "slow".
-    function hasWord(hay, k) {
-      var esc = k.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&");
-      return new RegExp("(^|[^a-z0-9])" + esc + "s?($|[^a-z0-9])").test(hay);
-    }
+    var activeTopic = "";
 
     function apply() {
       var terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -170,7 +164,8 @@
       items.forEach(function (item) {
         var hay = item.getAttribute("data-search") || "";
         var matchText = terms.every(function (t) { return hay.indexOf(t) !== -1; });
-        var matchTopic = !activeKeywords.length || activeKeywords.some(function (k) { return hasWord(hay, k); });
+        var topics = (item.getAttribute("data-topics") || "").split("|");
+        var matchTopic = !activeTopic || topics.indexOf(activeTopic) !== -1;
         var visible = matchText && matchTopic;
         item.hidden = !visible;
         if (visible) shown++;
@@ -179,7 +174,7 @@
         g.hidden = !g.querySelector(".post-item:not([hidden])");
       });
       if (status) {
-        var filtered = terms.length || activeKeywords.length;
+        var filtered = terms.length || activeTopic;
         status.textContent = filtered ? (shown ? shown + " article" + (shown === 1 ? "" : "s") + " found" : "No articles match your search.") : "";
       }
     }
@@ -187,15 +182,14 @@
     input.addEventListener("input", apply);
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var kw = btn.getAttribute("data-keywords") || "";
-        activeKeywords = kw ? kw.toLowerCase().split(",") : [];
+        activeTopic = btn.getAttribute("data-topic") || "";
         buttons.forEach(function (b) {
           var on = b === btn;
           b.classList.toggle("active", on);
           b.setAttribute("aria-pressed", on ? "true" : "false");
         });
         var url = new URL(location.href);
-        if (kw) url.searchParams.set("topic", btn.textContent.trim());
+        if (activeTopic) url.searchParams.set("topic", btn.textContent.trim());
         else url.searchParams.delete("topic");
         history.replaceState(null, "", url);
         apply();

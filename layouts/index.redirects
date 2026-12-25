@@ -3,3 +3,5 @@
 {{ . | printf "%-110s" }} {{ $p.RelPermalink }} 301!
 {{- end -}}
 {{- end }}
+# Tags that were merged or removed. Existing tag pages win, because this rule is not forced.
+/tags/* /tags/ 301

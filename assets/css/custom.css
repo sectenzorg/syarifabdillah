@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Stylesheet of syarifabdillah.my.id. It is the only one: the theme's SCSS is
-   not loaded. Colors, type and spacing are the variables below; .dark-theme
-   (on <body>) switches the palette.
+   Stylesheet of syarifabdillah.my.id. Colors, type and
+   spacing are the variables below; .dark-theme (on <body>) switches the palette.
    ========================================================================== */
 
 /* Self-hosted fonts (SIL Open Font License 1.1, see static/fonts/LICENSE.md). */
@@ -1167,12 +1166,6 @@ kbd {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: #fff;
-}
-
-.post-cover {
-  display: block;
-  margin-bottom: 32px;
-  border-radius: var(--radius);
 }
 
 .post-content table {

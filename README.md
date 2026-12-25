@@ -11,7 +11,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 - **Design:** white, sky and navy with a blue accent (`#1d4ed8` light, `#82b1ff` dark), self-hosted Space Grotesk, Inter and Fira Code variable fonts (no third-party requests).
 - **Dark/light mode without flash:** follows the visitor's system preference until they pick a theme; the choice is applied before first paint.
 - **Home page:** hero with a layered illustration of the platform (`params.homeStack`), key facts (`params.homeStats`), selected work (`params.homeWork`), recent articles, contact and certifications (`params.homeCertifications`).
-- **Documentation search:** press `/` to focus; instant client-side search over titles, tags and summaries, with topic filters (configured in `params.docFilters`) and deep links: `/posts/?q=kubernetes` for a search, `/posts/?topic=Kubernetes` for a topic filter.
+- **Documentation search:** press `/` to focus; instant client-side search over titles, tags and descriptions, with topic filters (`params.topics`) and deep links: `/posts/?q=kubernetes` for a search, `/posts/?topic=Kubernetes` for a topic.
 - **Articles:** breadcrumbs, sticky "On this page" sidebar (collapsed on small screens; other pages opt in with `sidebar: true`), syntax highlighting, copy-code buttons, heading anchor links, share bar, author box, tags, related articles and previous/next navigation.
 - **Optimized images:** post images are served as responsive, lazy-loaded WebP (`srcset`, explicit `width`/`height`) by a Markdown render hook.
 - **SEO:** canonical URLs, Open Graph and Twitter cards with per-article preview images, JSON-LD (`Person`, `WebSite`, `TechArticle`, `BreadcrumbList`), sitemap, `robots.txt`, RSS with full content and `llms.txt`. Tag pages with a single article are `noindex` and left out of the sitemap.
@@ -25,9 +25,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 ## Tech Stack
 
 - **Static site generator:** Hugo Extended **v0.173.0** (same version locally, on Netlify and in CI)
-- **Sass:** Dart Sass **2.3.0** on `PATH` (Hugo no longer bundles LibSass; CI and `tools/netlify-build.sh` install the version in `DART_SASS_VERSION`). The site no longer compiles any SCSS, so this is only needed if SCSS is added again
-- **Theme base:** Hello Friend NG, vendored in `themes/` and customized through project-level overrides in `layouts/` and `assets/`
-- **Styling:** `assets/css/custom.css`, the only stylesheet (minified and inlined at build time; the theme SCSS is not loaded)
+- **Styling:** `assets/css/custom.css`, the only stylesheet (minified and inlined at build time)
 - **Hosting:** Netlify (`netlify.toml`)
 
 ---
@@ -36,7 +34,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 
 | Path | Purpose |
 | --- | --- |
-| `content/posts/<Article>/index.md` | Articles as page bundles; images live in the bundle's `images/` folder |
+| `content/posts/<url-name>/` | One folder per article: `index.md`, its images, and an optional `cover.png` for link previews |
 | `layouts/partials/head.html` | Meta tags, Open Graph, fonts, inlined CSS |
 | `layouts/partials/structured-data.html` | JSON-LD |
 | `layouts/partials/single-main.html` | Article and page layout (meta, TOC, share bar, tags, related, nav) |
@@ -52,15 +50,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 
 ## Writing a New Article
 
-```bash
-hugo new content "posts/My New Article/index.md"
-```
-
-Fill in `title`, `description` (about 150 characters), `tags` and optionally `cover`, then put images in the bundle's `images/` folder and reference them with `![alt text](./images/file.png)`. Keep source images at most about 1600 px wide; Hugo generates the WebP sizes. When you update a published article, set `lastmod`.
-
-The first image of an article is its share card: it is used for link previews and hidden on the page. Set `leadImage: true` to show it. Give every code block a language (` ```bash `, ` ```yaml `) so it is highlighted.
-
-If you rename an article's URL, add the old path under `aliases:` so it is redirected with a 301.
+See [WRITING.md](WRITING.md) (in Indonesian). In short: `hugo new content posts/my-article/index.md`, fill in the description and at least one topic, write, remove `draft: true`, push.
 
 ---
 
@@ -86,4 +76,4 @@ The site is generated in `public/`. Pull requests are built and link-checked by 
 
 ## License
 
-Content © [Syarip Muhammad Abdillah](https://syarifabdillah.my.id). Theme based on Hello Friend NG.
+Content © [Syarip Muhammad Abdillah](https://syarifabdillah.my.id). Icons from [Feather](https://feathericons.com) (MIT). Fonts: see `static/fonts/LICENSE.md`.

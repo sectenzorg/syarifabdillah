@@ -28,8 +28,9 @@
         </div>
 
         <div class="doc-tags-filter" role="group" aria-label="Filter by topic">
-            {{- range .Site.Params.docFilters }}
-            <button type="button" class="doc-tag-btn{{ if not .keywords }} active{{ end }}" data-keywords="{{ delimit (.keywords | default slice) "," }}" aria-pressed="{{ if not .keywords }}true{{ else }}false{{ end }}">{{ .name }}</button>
+            <button type="button" class="doc-tag-btn active" data-topic="" aria-pressed="true">All</button>
+            {{- range .Site.Params.topics }}
+            <button type="button" class="doc-tag-btn" data-topic="{{ lower . }}" aria-pressed="false">{{ . }}</button>
             {{- end }}
         </div>
 

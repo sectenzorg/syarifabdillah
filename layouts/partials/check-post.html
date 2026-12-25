@@ -1,0 +1,3 @@
+{{- /* Warns about incomplete articles. CI builds with --panicOnWarning, so these stop a release. */ -}}
+{{- if not .Description }}{{ warnf "%s: add a description" .File.Path }}{{ end -}}
+{{- if not (intersect (.Params.tags | default slice) .Site.Params.topics) }}{{ warnf "%s: add at least one topic to tags (%s)" .File.Path (delimit .Site.Params.topics ", ") }}{{ end -}}

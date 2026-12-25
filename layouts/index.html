@@ -56,9 +56,9 @@
             <h2 id="recent-title">Writing</h2>
             <p>{{ len $posts }} articles, by topic:</p>
             <ul class="pills">
-                {{- range $p.docFilters }}{{ if .keywords }}
-                <li><a href="{{ "posts/" | relURL }}?topic={{ .name | urlquery }}">{{ .name }}</a></li>
-                {{- end }}{{ end }}
+                {{- range $p.topics }}
+                <li><a href="{{ "posts/" | relURL }}?topic={{ . | urlquery }}">{{ . }}</a></li>
+                {{- end }}
             </ul>
             <a class="more" href="{{ "posts/" | relURL }}">All articles <span aria-hidden="true">→</span></a>
         </div>

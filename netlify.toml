@@ -1,13 +1,10 @@
 [build]
 publish = "public"
-command = "bash tools/netlify-build.sh --gc --minify"
+command = "hugo --gc --minify"
 
 [build.environment]
 # Keep in sync with the local Hugo version (see README).
 HUGO_VERSION = "0.173.0"
-# Hugo 0.173+ compiles SCSS with Dart Sass. Netlify does not provide it:
-# tools/netlify-build.sh installs this version before running Hugo.
-DART_SASS_VERSION = "2.3.0"
 HUGO_ENV = "production"
 HUGO_ENABLEGITINFO = "false"
 
@@ -15,10 +12,10 @@ HUGO_ENABLEGITINFO = "false"
 HUGO_ENV = "production"
 
 [context.deploy-preview]
-command = "bash tools/netlify-build.sh --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
+command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
 
 [context.branch-deploy]
-command = "bash tools/netlify-build.sh --gc --minify -b $DEPLOY_PRIME_URL"
+command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
 
 # Cache Hugo's processed images between builds (WebP variants of post images).
 [[plugins]]

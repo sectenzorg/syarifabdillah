@@ -1,5 +1,4 @@
 baseURL = "https://syarifabdillah.my.id/"
-theme = "hello-friend-ng"
 locale = "en-us"
 defaultContentLanguage = "en"
 
@@ -87,9 +86,6 @@ disableAliases = true
 
 [params]
   dateform = "Jan 2, 2006"
-  dateformShort = "Jan 2"
-  dateformNum = "2006-01-02"
-  dateformNumTime = "2006-01-02 15:04 -0700"
 
   description = "Lead System Engineer at Konekta. Kubernetes platforms, CI/CD, security and observability for banking, payment and enterprise production."
   images = ["/og-image.png"]
@@ -100,6 +96,9 @@ disableAliases = true
   homeSubtitle = "I build and run the platforms that banking and payment systems depend on."
   homeIntro = "More than six years in production infrastructure, from bare metal and Kubernetes to delivery, security and observability."
   homeRecentPosts = 5
+
+  # Topics: the filter buttons on /posts/ and the home page. Every article needs at least one of them in `tags`.
+  topics = ["Security", "Kubernetes", "Containers", "CI/CD", "Observability", "Architecture", "Infrastructure", "Reliability", "Teams"]
   homeCertifications = ["Google Cloud Cybersecurity Certificate", "Fortinet Certified Associate", "CyberArk Certified Trustee", "IBM QRadar SIEM Foundation", "CNSS Certified Network Security Specialist"]
 
   # Directory name of your blog content (default is `content/posts`)
@@ -184,38 +183,6 @@ disableAliases = true
     desc = "Deployment and operations of a graph database for AML workloads on virtual machines and bare metal."
     tools = "TigerGraph, Linux"
 
-  # Topic filter buttons on /posts/. A keyword matches whole words (plural "s" allowed)
-  # in an article's title, tags or summary.
-  [[params.docFilters]]
-    name = "All"
-  [[params.docFilters]]
-    name = "Security"
-    keywords = ["security", "devsecops", "dast", "sast", "owasp"]
-  [[params.docFilters]]
-    name = "Kubernetes"
-    keywords = ["kubernetes", "openshift", "k8s"]
-  [[params.docFilters]]
-    name = "Containers"
-    keywords = ["docker", "dockerfile", "podman", "lxc", "container", "containerization"]
-  [[params.docFilters]]
-    name = "CI/CD"
-    keywords = ["gitlab", "ci/cd", "pipeline", "devops"]
-  [[params.docFilters]]
-    name = "Observability"
-    keywords = ["observability", "prometheus", "grafana", "monitoring", "logging", "time-series"]
-  [[params.docFilters]]
-    name = "Architecture"
-    keywords = ["microservice", "monolith", "monolithic", "api", "architecture", "load balancer", "messaging", "stream processing"]
-  [[params.docFilters]]
-    name = "Infrastructure"
-    keywords = ["virtualization", "proxmox", "bare metal", "storage", "hosting", "cloud"]
-  [[params.docFilters]]
-    name = "Reliability"
-    keywords = ["sla", "slo", "sli", "reliability", "load testing", "high-availability", "high availability", "disaster recovery"]
-  [[params.docFilters]]
-    name = "Teams"
-    keywords = ["teams", "leaders", "collaboration"]
-
   # Social icons
   [[params.social]]
     name = "email"
@@ -236,13 +203,11 @@ disableAliases = true
     name = "x"
     title = "X"
     url = "https://x.com/_syarifabdillah"
-    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="feather" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45z"/></svg>'
 
   [[params.social]]
     name = "credly"
     title = "Credly certifications"
     url = "https://credly.com/users/syarifabdillah"
-    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>'
 
 [menu]
   [[menu.main]]

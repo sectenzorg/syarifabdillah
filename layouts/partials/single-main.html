@@ -1,4 +1,5 @@
 {{- $isPost := eq .Section .Site.Params.contentTypeName -}}
+{{- if $isPost }}{{ partial "check-post.html" . }}{{ end -}}
 {{- $hasToc := or $isPost .Params.sidebar -}}
 <main class="wrap post{{ if $isPost }} post--article{{ end }}{{ with .Params.pageClass }} page-{{ . }}{{ end }}">
     <article>
@@ -18,14 +19,6 @@
             {{- end }}
 
             <div class="post-main">
-                {{- with .Params.cover }}
-                    {{- with $.Resources.GetMatch . }}
-                        {{- $c := .Resize "1200x webp q78" }}
-                <img src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" class="post-cover" alt="{{ $.Title }}" fetchpriority="high">
-                    {{- else }}
-                <img src="{{ . | absURL }}" class="post-cover" alt="{{ $.Title }}">
-                    {{- end }}
-                {{- end }}
                 <div class="post-content">
                     {{ .Content }}
                 </div>

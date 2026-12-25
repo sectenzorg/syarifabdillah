@@ -1,12 +1,2 @@
 {{- $js := slice (resources.Get "js/menu.js") (resources.Get "js/theme.js") (resources.Get "js/site.js") | resources.Concat "js/bundle.js" | resources.Minify | resources.Fingerprint "sha384" }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
-
-{{- with .Site.Config.Services.GoogleAnalytics.ID }}
-    {{ template "_internal/google_analytics.html" $ }}
-{{- end }}
-
-{{- range .Site.Params.customJS }}
-    {{- if gt (len .) 0 }}
-    <script src="{{ . }}" defer></script>
-    {{- end }}
-{{- end }}
