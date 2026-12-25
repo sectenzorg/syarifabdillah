@@ -1,8 +1,0 @@
-{{- /* Returns a dict {url, width, height} for social previews: `cover.*` in the page bundle, else the site default. */ -}}
-{{- $result := dict "url" (index .Site.Params.images 0 | absURL) "width" 1200 "height" 630 -}}
-{{- with and .IsPage (.Resources.GetMatch "cover.*") -}}
-  {{- $og := .Process "jpg q82" -}}
-  {{- if gt .Width 1200 -}}{{- $og = .Resize "1200x jpg q82" -}}{{- end -}}
-  {{- $result = dict "url" $og.Permalink "width" $og.Width "height" $og.Height -}}
-{{- end -}}
-{{- return $result -}}

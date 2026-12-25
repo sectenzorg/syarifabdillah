@@ -14,7 +14,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 - **Documentation search:** press `/` to focus; instant client-side search over titles, tags and descriptions, with topic filters (`params.topics`) and deep links: `/posts/?q=kubernetes` for a search, `/posts/?topic=Kubernetes` for a topic.
 - **Articles:** breadcrumbs, sticky "On this page" sidebar (collapsed on small screens; other pages opt in with `sidebar: true`), syntax highlighting, copy-code buttons, heading anchor links, share bar, author box, tags, related articles and previous/next navigation.
 - **Optimized images:** post images are served as responsive, lazy-loaded WebP (`srcset`, explicit `width`/`height`) by a Markdown render hook.
-- **SEO:** canonical URLs, Open Graph and Twitter cards with per-article preview images, JSON-LD (`Person`, `WebSite`, `TechArticle`, `BreadcrumbList`), sitemap, `robots.txt`, RSS with full content and `llms.txt`. Tag pages with a single article are `noindex` and left out of the sitemap.
+- **SEO:** canonical URLs, Open Graph and Twitter cards with one shared preview image, JSON-LD (`Person`, `WebSite`, `TechArticle`, `BreadcrumbList`), sitemap, `robots.txt`, RSS with full content and `llms.txt`. Tag pages with a single article are `noindex` and left out of the sitemap.
 - **Search engine verification:** set `params.verification.google` / `.bing` in `config.toml`.
 - **Security:** HSTS, strict CSP (same-origin only), Permissions-Policy and others via Netlify `_headers`; `/.well-known/security.txt` (renew `Expires` before 2027-12-31).
 - **Accessibility:** skip link, keyboard-operable controls, visible focus styles, `prefers-reduced-motion` support.
@@ -34,7 +34,7 @@ Personal site, resume and technical articles of Syarip Muhammad Abdillah, built 
 
 | Path | Purpose |
 | --- | --- |
-| `content/posts/<url-name>/` | One folder per article: `index.md`, its images, and an optional `cover.png` for link previews |
+| `content/posts/<url-name>/` | One folder per article: `index.md` and its images |
 | `layouts/partials/head.html` | Meta tags, Open Graph, fonts, inlined CSS |
 | `layouts/partials/structured-data.html` | JSON-LD |
 | `layouts/partials/single-main.html` | Article and page layout (meta, TOC, share bar, tags, related, nav) |

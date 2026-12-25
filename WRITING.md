@@ -29,7 +29,7 @@ draft: true
 - Pakai `##` untuk bagian dan `###` untuk subbagian. Daftar isi dibuat otomatis.
 - Beri nama bahasa pada blok kode (`bash`, `yaml`, `dockerfile`, `json`) supaya berwarna.
 - Gambar: simpan di folder artikel, lalu tulis `![Penjelasan gambar](diagram.png)`. Ukuran dan format WebP diurus otomatis.
-- Gambar preview link (opsional): simpan sebagai `cover.png`, 1200x630. Gambar ini tidak tampil di halaman. Tanpa file ini, dipakai gambar preview umum situs.
+- Gambar preview saat link dibagikan tidak perlu dibuat. Semua halaman memakai `static/og-image.png`.
 
 ## 4. Lihat hasilnya
 

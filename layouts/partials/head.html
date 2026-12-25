@@ -17,7 +17,8 @@
 {{- $title := cond .IsHome (.Site.Params.homeTitle | default .Site.Title) (printf "%s | %s" .Title .Site.Title) -}}
 {{- /* Thin pages (404, tags with a single article) stay out of the index but keep link equity. */ -}}
 {{- $noindex := or (eq .Kind "404") (and (eq .Kind "term") (lt (len .Pages) 2)) -}}
-{{- $ogImage := partial "og-image.html" . -}}
+{{- /* One share image for the whole site: static/og-image.png, built by tools/og/build.py. */ -}}
+{{- $ogImage := dict "url" (index .Site.Params.images 0 | absURL) "width" 1200 "height" 630 -}}
 <meta name="author" content="{{ .Params.author | default .Site.Params.author.name | default .Site.Title }}">
 <meta name="description" content="{{ $description }}">
 <meta name="robots" content="{{ if $noindex }}noindex, follow{{ else }}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{{ end }}">
@@ -42,7 +43,7 @@
 <meta property="og:image" content="{{ .url }}">
 {{- with .width }}<meta property="og:image:width" content="{{ . }}">{{ end }}
 {{- with .height }}<meta property="og:image:height" content="{{ . }}">{{ end }}
-<meta property="og:image:alt" content="{{ $.Title | default $.Site.Title }}">
+<meta property="og:image:alt" content="{{ $.Site.Params.author.name }}, {{ $.Site.Params.author.jobTitle }}">
 {{- end }}
 {{- if and .IsPage (eq .Section "posts") }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
